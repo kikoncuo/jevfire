@@ -1,0 +1,6726 @@
+{
+ "rows": 9,
+ "cols": 16,
+ "image_width": 1280,
+ "model": "qwen4-35b-a3b",
+ "mode": "llamacpp_parallel_categorical_scoring",
+ "rss_mb_loaded": 6917.8,
+ "footprint_mb_loaded": 2083.0,
+ "accuracy": {
+  "cases": 24,
+  "hits": 13,
+  "cell_in_box": 20,
+  "action_ok": 24,
+  "decisions": [
+   {
+    "file": "pc_ede36f9b-1154-4f76-b7f8-c15d7d3f9b6e.png",
+    "instruction": "close",
+    "box": [
+     0.9479166666666666,
+     0.14444444444444443,
+     0.99375,
+     0.2074074074074074
+    ],
+    "target_cell": [
+     2,
+     16
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 4785.8,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9850205166030576,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999932854218604,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9850205166030576,
+         "logprob": -0.015099523589015007
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 9.440922021540998e-05,
+         "logprob": -9.267878532409668
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 3.533747848940199e-05,
+         "logprob": -10.25057315826416
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0011447711350524511,
+         "logprob": -6.772557258605957
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.013704965563185206,
+         "logprob": -4.290003776550293
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.8207349980884012,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999772416991227,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.08631464153723949,
+         "logprob": -2.4497787952423096
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.8207349980884012,
+         "logprob": -0.19757775962352753
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0028098561257239043,
+         "logprob": -5.874644756317139
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.03726677155329125,
+         "logprob": -3.2896759510040283
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.037560419615975296,
+         "logprob": -3.281827211380005
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 2.8300242989221707e-05,
+         "logprob": -10.472662925720215
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 6.297506853532439e-07,
+         "logprob": -14.27796459197998
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 8.20608335608046e-05,
+         "logprob": -9.408072471618652
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.0152023222521335,
+         "logprob": -4.1863298416137695
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.5252305529269395,
+       "abstained": false,
+       "candidate_probability_mass": 0.98349795257756,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.5252305529269395,
+         "logprob": -0.6605576872825623
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.09308628092678006,
+         "logprob": -2.3908681869506836
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0008319337390338827,
+         "logprob": -7.108397483825684
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.01823524013016542,
+         "logprob": -4.021039009094238
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 7.852967468619609e-05,
+         "logprob": -9.468673706054688
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 7.596281057112593e-05,
+         "logprob": -9.501906394958496
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 1.989298589862214e-06,
+         "logprob": -13.144368171691895
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.00032496514510003537,
+         "logprob": -8.048432350158691
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.006830152892702847,
+         "logprob": -5.003047943115234
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00011590260406864545,
+         "logprob": -9.079400062561035
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 1.4073379351461907e-05,
+         "logprob": -11.187865257263184
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 1.9909963719406786e-05,
+         "logprob": -10.840929985046387
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0005605670138539446,
+         "logprob": -7.503201484680176
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 2.3354174113404186e-05,
+         "logprob": -10.681374549865723
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0006855083813374706,
+         "logprob": -7.301989555358887
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.35388507693898663,
+         "logprob": -1.0554227828979492
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 4785.806,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3413,
+      "completion_tokens": 3,
+      "total_tokens": 3416
+     }
+    }
+   },
+   {
+    "file": "pc_54779155-8627-4cac-8ea6-98277cfe0647.png",
+    "instruction": "access the personal account interface",
+    "box": [
+     0.8104166666666667,
+     0.007407407407407408,
+     0.85,
+     0.08333333333333333
+    ],
+    "target_cell": [
+     1,
+     14
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 14
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 5579.5,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 14"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9984429021322833,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999988518008317,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9984429021322833,
+         "logprob": -0.0015594596043229103
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 7.406775487328234e-05,
+         "logprob": -9.510531425476074
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.5073362402044396e-05,
+         "logprob": -10.007220268249512
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0014313504339192732,
+         "logprob": -6.549138069152832
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 6.60631652212965e-06,
+         "logprob": -11.927485466003418
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9965734640636487,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999927469921929,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9965734640636487,
+         "logprob": -0.00343967298977077
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.003181083298476175,
+         "logprob": -5.750540733337402
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 7.564989056798477e-05,
+         "logprob": -9.489401817321777
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0001676107631975598,
+         "logprob": -8.693873405456543
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 9.910995344947514e-07,
+         "logprob": -13.824458122253418
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 8.231562381182167e-07,
+         "logprob": -14.010127067565918
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.801210241473306e-08,
+         "logprob": -17.390636444091797
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.4024884590189069e-07,
+         "logprob": -15.779854774475098
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.094673888142839e-07,
+         "logprob": -15.378705024719238
+        }
+       ]
+      },
+      "col": {
+       "value": "column 14",
+       "selected_value": "column 14",
+       "probability": 0.9982972487807336,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999750084360379,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0005390839015575129,
+         "logprob": -7.525664329528809
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.0002966968412475814,
+         "logprob": -8.122824668884277
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 1.4101622052201642e-05,
+         "logprob": -11.169245719909668
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 9.817372279604273e-05,
+         "logprob": -9.22879695892334
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 8.910391338224039e-07,
+         "logprob": -13.930902481079102
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 2.791978736673777e-06,
+         "logprob": -12.788784980773926
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 1.8579857673736265e-07,
+         "logprob": -15.498627662658691
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 4.295537770946095e-06,
+         "logprob": -12.357958793640137
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.7390292514980467e-07,
+         "logprob": -15.564793586730957
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 2.3811526516699802e-07,
+         "logprob": -15.25053596496582
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 9.827577792847671e-06,
+         "logprob": -11.530343055725098
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 1.0185841229246246e-06,
+         "logprob": -13.79712200164795
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 1.4681949431380432e-05,
+         "logprob": -11.12891674041748
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.9982972487807336,
+         "logprob": -0.0017291944241151214
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.000698078959492695,
+         "logprob": -7.267203330993652
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 2.2511688364699052e-05,
+         "logprob": -10.70150089263916
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5579.509,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3425,
+      "completion_tokens": 3,
+      "total_tokens": 3428
+     }
+    }
+   },
+   {
+    "file": "pc_1f371830-d909-41ac-a340-921a594f05b0.png",
+    "instruction": "undo",
+    "box": [
+     0.0020833333333333333,
+     0.0,
+     0.035416666666666666,
+     0.05555555555555555
+    ],
+    "target_cell": [
+     1,
+     1
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 8321.5,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999892116194262,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999993442817032,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999892116194262,
+         "logprob": -1.1444157280493528e-05
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 7.705247139689974e-07,
+         "logprob": -14.076194763183594
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.791072528037911e-07,
+         "logprob": -14.551342010498047
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.7312122975807248e-06,
+         "logprob": -13.26668930053711
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 7.807536309472179e-06,
+         "logprob": -11.760421752929688
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.6645592293740056,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999968766529368,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.6645592293740056,
+         "logprob": -0.40863439440727234
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.32821352367491935,
+         "logprob": -1.1140940189361572
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.00463577610472117,
+         "logprob": -5.373954772949219
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0025847049272619944,
+         "logprob": -5.958147048950195
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 3.932870542962373e-06,
+         "logprob": -12.446144104003906
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 2.420500037266362e-06,
+         "logprob": -12.931539535522461
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.956884013569732e-08,
+         "logprob": -17.3365478515625
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.4907568208463245e-07,
+         "logprob": -15.718814849853516
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.3390398945988173e-07,
+         "logprob": -15.26835823059082
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.9936421115929265,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999966806944621,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.9936421115929265,
+         "logprob": -0.0063815051689744
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.005420560702123568,
+         "logprob": -5.217559337615967
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0007834539545316586,
+         "logprob": -7.151801586151123
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.00014718803650920874,
+         "logprob": -8.823802947998047
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 3.0218164242316155e-06,
+         "logprob": -12.70965576171875
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 9.251675181754066e-07,
+         "logprob": -13.893294334411621
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 8.897944305963675e-09,
+         "logprob": -18.53744888305664
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 2.6129764774356997e-07,
+         "logprob": -15.157608985900879
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 2.727117109458901e-09,
+         "logprob": -19.72002410888672
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 7.28656130727016e-08,
+         "logprob": -16.43465232849121
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 4.6255374590000223e-08,
+         "logprob": -16.88909149169922
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 3.1962627286584134e-09,
+         "logprob": -19.56128692626953
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 3.9363402189722525e-07,
+         "logprob": -14.747847557067871
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 1.9105533655777933e-09,
+         "logprob": -20.075876235961914
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 1.374323892022867e-08,
+         "logprob": -18.10272216796875
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 1.9342021929306876e-06,
+         "logprob": -13.155818939208984
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 8321.509,
+     "backend_requests": 4,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4539,
+      "completion_tokens": 4,
+      "total_tokens": 4543
+     }
+    }
+   },
+   {
+    "file": "pc_80ab83db-da70-4a1d-b10e-a438a59b2197.png",
+    "instruction": "set the screen timeout.",
+    "box": [
+     0.31145833333333334,
+     0.32407407407407407,
+     0.5010416666666667,
+     0.387037037037037
+    ],
+    "target_cell": [
+     4,
+     7
+    ],
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 9182.5,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 3",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9974594450292159,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999818004448465,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9974594450292159,
+         "logprob": -0.00256198737770319
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.000134432457713228,
+         "logprob": -8.914466857910156
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.519348114271338e-05,
+         "logprob": -10.588943481445312
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0010994200497456872,
+         "logprob": -6.812990665435791
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0012815089821823754,
+         "logprob": -6.659735202789307
+        }
+       ]
+      },
+      "row": {
+       "value": "row 3",
+       "selected_value": "row 3",
+       "probability": 0.8396433895740274,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999984791684401,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0027345128590449434,
+         "logprob": -5.901803493499756
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.014546737300348465,
+         "logprob": -4.2303900718688965
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.8396433895740274,
+         "logprob": -0.17477953433990479
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.1427270460453651,
+         "logprob": -1.9468227624893188
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0003135496136850054,
+         "logprob": -8.067554473876953
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 3.114329608535357e-05,
+         "logprob": -10.376913070678711
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 4.660349605253467e-08,
+         "logprob": -16.881591796875
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 3.444328769438187e-06,
+         "logprob": -12.57878303527832
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.3037917832949697e-07,
+         "logprob": -15.85282039642334
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.25956936624932214,
+       "abstained": false,
+       "candidate_probability_mass": 0.9997046684035577,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0817494419921928,
+         "logprob": -2.504391670227051
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.2385711684967403,
+         "logprob": -1.4333829879760742
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.25956936624932214,
+         "logprob": -1.3490266799926758
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.21264171242264313,
+         "logprob": -1.548442006111145
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.022358433790134975,
+         "logprob": -3.800847053527832
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.015129107878883075,
+         "logprob": -4.19143009185791
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.010378081640140605,
+         "logprob": -4.568354606628418
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.15797217905020403,
+         "logprob": -1.845631718635559
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0007253513185238298,
+         "logprob": -7.22914981842041
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00020742616997508623,
+         "logprob": -8.481030464172363
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.00020597435230549,
+         "logprob": -8.488054275512695
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 1.4541633376612175e-05,
+         "logprob": -11.138790130615234
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 6.701461810866318e-05,
+         "logprob": -9.610895156860352
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 3.88866574699421e-06,
+         "logprob": -12.45773983001709
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.00013703209260878778,
+         "logprob": -8.895590782165527
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0002692796290934515,
+         "logprob": -8.22005558013916
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 9182.514,
+     "backend_requests": 4,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4555,
+      "completion_tokens": 4,
+      "total_tokens": 4559
+     }
+    }
+   },
+   {
+    "file": "pc_f9867d85-5680-44ac-9bea-23acf5c9cc71.png",
+    "instruction": "recycle bin",
+    "box": [
+     0.0,
+     0.0,
+     0.08229166666666667,
+     0.15555555555555556
+    ],
+    "target_cell": [
+     1,
+     1
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 6481.8,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999579197573957,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999940386488433,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999579197573957,
+         "logprob": -4.804249692824669e-05
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 4.295238918245045e-06,
+         "logprob": -12.358009338378906
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.903620815910043e-07,
+         "logprob": -15.052143096923828
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 3.6564305458346846e-05,
+         "logprob": -10.21644401550293
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 9.303361460785443e-07,
+         "logprob": -13.887725830078125
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9878061224381464,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999998984415258,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9878061224381464,
+         "logprob": -0.012268934398889542
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.01214010946944129,
+         "logprob": -4.411240577697754
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 3.753824945448025e-05,
+         "logprob": -10.190150260925293
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 1.330122588028882e-05,
+         "logprob": -11.227654457092285
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.5419210660679841e-06,
+         "logprob": -13.382481575012207
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.2344135441996723e-06,
+         "logprob": -13.604914665222168
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 1.2940811435703676e-08,
+         "logprob": -18.162879943847656
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.3363234045931574e-07,
+         "logprob": -15.828173637390137
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.70931527066416e-09,
+         "logprob": -18.98116683959961
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.9984128279021391,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999641999592127,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.9984128279021391,
+         "logprob": -0.001624233671464026
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.001579985267641639,
+         "logprob": -6.450375556945801
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 6.007276143461313e-07,
+         "logprob": -14.325160026550293
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 2.15350520466581e-06,
+         "logprob": -13.048449516296387
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 7.877641476023311e-07,
+         "logprob": -14.054102897644043
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 2.4428955366087412e-06,
+         "logprob": -12.922362327575684
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 1.4310557988634606e-09,
+         "logprob": -20.36488914489746
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 1.2436300446531816e-07,
+         "logprob": -15.900096893310547
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 6.343870728220167e-09,
+         "logprob": -18.875812530517578
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 6.023189002482336e-09,
+         "logprob": -18.927684783935547
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 3.2824507020693024e-08,
+         "logprob": -17.232126235961914
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 1.2025029075429166e-07,
+         "logprob": -15.93372631072998
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 7.930466329491519e-09,
+         "logprob": -18.652589797973633
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 6.335889770403146e-09,
+         "logprob": -18.877071380615234
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 3.957043372297342e-08,
+         "logprob": -17.04521942138672
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 8.568650084224905e-07,
+         "logprob": -13.97002124786377
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 6481.742,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3419,
+      "completion_tokens": 3,
+      "total_tokens": 3422
+     }
+    }
+   },
+   {
+    "file": "pc_09e2a811-2e5f-4cfc-9d6c-97acda34edf7.png",
+    "instruction": "gradient option",
+    "box": [
+     0.778125,
+     0.5592592592592592,
+     0.9583333333333334,
+     0.6074074074074074
+    ],
+    "target_cell": [
+     6,
+     14
+    ],
+    "answer": {
+     "action": "click",
+     "row": 6,
+     "col": 13
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 6378.6,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 6",
+      "col": "column 13"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999441365356138,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999998350907635,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999441365356138,
+         "logprob": -5.6029934057733044e-05
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 3.4234163523135196e-05,
+         "logprob": -10.282286643981934
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 5.88909172621671e-06,
+         "logprob": -12.04240894317627
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.4867742415460482e-05,
+         "logprob": -11.116316795349121
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 8.724667213956743e-07,
+         "logprob": -13.95194149017334
+        }
+       ]
+      },
+      "row": {
+       "value": "row 6",
+       "selected_value": "row 6",
+       "probability": 0.8442787308810303,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999578031461315,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.001055742363533331,
+         "logprob": -6.853553295135498
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.038880062732837485,
+         "logprob": -3.2473158836364746
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0014025102290181081,
+         "logprob": -6.569533824920654
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0008408944276096179,
+         "logprob": -7.0810866355896
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.11341325070467023,
+         "logprob": -2.1767592430114746
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.8442787308810303,
+         "logprob": -0.16931478679180145
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 5.796223102248189e-05,
+         "logprob": -9.75576114654541
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.1991861104383146e-05,
+         "logprob": -11.331324577331543
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.885456917399728e-05,
+         "logprob": -9.740483283996582
+        }
+       ]
+      },
+      "col": {
+       "value": "column 13",
+       "selected_value": "column 13",
+       "probability": 0.6080068050668532,
+       "abstained": false,
+       "candidate_probability_mass": 0.9984177971693114,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.008241368464066815,
+         "logprob": -4.800172328948975
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.005886504884552245,
+         "logprob": -5.13667631149292
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0008639569442734914,
+         "logprob": -7.05557107925415
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.001198308914169486,
+         "logprob": -6.728427410125732
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 5.355102051501256e-05,
+         "logprob": -9.836459159851074
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.00044267044528526275,
+         "logprob": -7.724268436431885
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 6.714077493433044e-06,
+         "logprob": -11.912887573242188
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 6.850978345777704e-05,
+         "logprob": -9.590117454528809
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.379665336098247e-05,
+         "logprob": -11.192667961120605
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0006458901092925284,
+         "logprob": -7.34646463394165
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 4.12319586206305e-05,
+         "logprob": -10.097880363464355
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 6.662549469751881e-05,
+         "logprob": -9.618006706237793
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.6080068050668532,
+         "logprob": -0.49915266036987305
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.2689228426835681,
+         "logprob": -1.3149142265319824
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.10517600033819383,
+         "logprob": -2.2537035942077637
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.00036522316159969486,
+         "logprob": -7.916585445404053
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 6378.561,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3416,
+      "completion_tokens": 3,
+      "total_tokens": 3419
+     }
+    }
+   },
+   {
+    "file": "pc_02a8e358-8282-498b-b82e-c0f2b1b8d26a.png",
+    "instruction": "search for files on disk e:",
+    "box": [
+     0.6395833333333333,
+     0.08333333333333333,
+     0.9989583333333333,
+     0.14444444444444443
+    ],
+    "target_cell": [
+     2,
+     14
+    ],
+    "answer": {
+     "action": "type",
+     "row": 2,
+     "col": 16
+    },
+    "expected_action": "type",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 9626.8,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "type",
+      "row": "row 2",
+      "col": "column 16"
+     },
+     "fields": {
+      "action": {
+       "value": "type",
+       "selected_value": "type",
+       "probability": 0.8357895549639263,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999284084671677,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.15795012461510205,
+         "logprob": -1.8455475568771362
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0004179728506250753,
+         "logprob": -7.780165672302246
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.8357895549639263,
+         "logprob": -0.17945002019405365
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.005165887625578977,
+         "logprob": -5.265749931335449
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0006764599447675421,
+         "logprob": -7.298708915710449
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.9999280913884486,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999981179274304,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 3.766037521814145e-05,
+         "logprob": -10.186903953552246
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.9999280913884486,
+         "logprob": -7.37932714400813e-05
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 3.0433219424160755e-05,
+         "logprob": -10.399977684020996
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 3.774809243917911e-06,
+         "logprob": -12.487162590026855
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 7.57227371688469e-09,
+         "logprob": -18.698774337768555
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 2.9473812885601295e-08,
+         "logprob": -17.339765548706055
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 6.930687136189895e-11,
+         "logprob": -23.392478942871094
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 2.0141675161900268e-09,
+         "logprob": -20.023061752319336
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.0781041256700288e-09,
+         "logprob": -20.64806365966797
+        }
+       ]
+      },
+      "col": {
+       "value": "column 16",
+       "selected_value": "column 16",
+       "probability": 0.6274256956560419,
+       "abstained": false,
+       "candidate_probability_mass": 0.4101870024021006,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.06400467856811322,
+         "logprob": -3.6399412155151367
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.021537574885335777,
+         "logprob": -4.729098320007324
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0021659358974634836,
+         "logprob": -7.026044845581055
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.003944844261825324,
+         "logprob": -6.426487922668457
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 1.4210108659348113e-05,
+         "logprob": -12.052699089050293
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0014952448905905006,
+         "logprob": -7.396607398986816
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 8.079752390403158e-06,
+         "logprob": -12.617291450500488
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.00046407543288213724,
+         "logprob": -8.566605567932129
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.00030954888917998175,
+         "logprob": -8.971536636352539
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.002984041353008507,
+         "logprob": -6.705618858337402
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.008611460628294444,
+         "logprob": -5.645803451538086
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0418481880201424,
+         "logprob": -4.064848899841309
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.17124358946995286,
+         "logprob": -2.6558103561401367
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.01250330491762631,
+         "logprob": -5.272904396057129
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.04143952726849331,
+         "logprob": -4.074662208557129
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.6274256956560419,
+         "logprob": -1.3572721481323242
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 9626.783,
+     "backend_requests": 4,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4556,
+      "completion_tokens": 4,
+      "total_tokens": 4560
+     }
+    }
+   },
+   {
+    "file": "pc_6a8d5384-ca12-4ae2-b14c-4c9dc08d4896.png",
+    "instruction": "input a url",
+    "box": [
+     0.050520833333333334,
+     0.030555555555555555,
+     0.8583333333333333,
+     0.06296296296296296
+    ],
+    "target_cell": [
+     1,
+     8
+    ],
+    "answer": {
+     "action": "type",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "type",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 8059.7,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "type",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "type",
+       "selected_value": "type",
+       "probability": 0.9996085167317752,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999834829946654,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 5.760294651824821e-05,
+         "logprob": -9.761953353881836
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.00012908460261127567,
+         "logprob": -8.955059051513672
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.9996085167317752,
+         "logprob": -0.00040807705954648554
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.00020420888337988505,
+         "logprob": -8.496383666992188
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 5.868357153491235e-07,
+         "logprob": -14.34853744506836
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9998145256365816,
+       "abstained": false,
+       "candidate_probability_mass": 0.9998472492900107,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9998145256365816,
+         "logprob": -0.0003382539434824139
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.00016851128126835145,
+         "logprob": -8.688660621643066
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 5.408068163065454e-06,
+         "logprob": -12.127771377563477
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 7.625922136127839e-06,
+         "logprob": -11.784110069274902
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.5476105853940596e-08,
+         "logprob": -17.984121322631836
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 9.97304659338973e-09,
+         "logprob": -18.423532485961914
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 3.819209375669611e-09,
+         "logprob": -19.38337516784668
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 7.95055388549569e-09,
+         "logprob": -18.650177001953125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 3.891872935115703e-06,
+         "logprob": -12.456772804260254
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.5978546298402061,
+       "abstained": false,
+       "candidate_probability_mass": 0.9434087259604974,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.5978546298402061,
+         "logprob": -0.5726633071899414
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.059187947449276815,
+         "logprob": -2.8852930068969727
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.07545617483555787,
+         "logprob": -2.642458915710449
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.053736558235282554,
+         "logprob": -2.981917381286621
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.19169729869831778,
+         "logprob": -1.710093379020691
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.01494836802736007,
+         "logprob": -4.261408805847168
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.003337258097287973,
+         "logprob": -5.760861396789551
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0014195240793189233,
+         "logprob": -6.615689277648926
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 9.749497878116145e-05,
+         "logprob": -9.293965339660645
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 1.2094553259826819e-05,
+         "logprob": -11.381011009216309
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 4.7058795386120264e-05,
+         "logprob": -10.022368431091309
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 4.5300972732935975e-06,
+         "logprob": -12.363022804260254
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 7.293851719014069e-05,
+         "logprob": -9.584149360656738
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 3.6413652123174535e-06,
+         "logprob": -12.58140754699707
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 2.7677949986254835e-05,
+         "logprob": -10.553130149841309
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.002096804480302808,
+         "logprob": -6.2255964279174805
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 8059.634,
+     "backend_requests": 4,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4540,
+      "completion_tokens": 4,
+      "total_tokens": 4544
+     }
+    }
+   },
+   {
+    "file": "pc_01c641cb-aa78-4bae-80ea-dda820dd00eb.png",
+    "instruction": "paste option",
+    "box": [
+     0.11354166666666667,
+     0.26666666666666666,
+     0.16666666666666666,
+     0.40185185185185185
+    ],
+    "target_cell": [
+     4,
+     3
+    ],
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 18794.7,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 4",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9998004537176678,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999209980147203,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9998004537176678,
+         "logprob": -0.0002785713004413992
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 3.770960723134237e-05,
+         "logprob": -10.185674667358398
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 1.7898110636593762e-06,
+         "logprob": -13.233479499816895
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.00015494873081923504,
+         "logprob": -8.77249526977539
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 5.0981332179805525e-06,
+         "logprob": -12.186715126037598
+        }
+       ]
+      },
+      "row": {
+       "value": "row 4",
+       "selected_value": "row 4",
+       "probability": 0.98624090505238,
+       "abstained": false,
+       "candidate_probability_mass": 0.9994618340782628,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.002718247763004134,
+         "logprob": -5.908306121826172
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.0007787702274689134,
+         "logprob": -7.158332824707031
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.01026145615939043,
+         "logprob": -4.579898834228516
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.98624090505238,
+         "logprob": -0.014392939396202564
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 3.4683724874961926e-07,
+         "logprob": -14.874948501586914
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 3.4895980568340305e-08,
+         "logprob": -17.171432495117188
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 4.064127058454511e-08,
+         "logprob": -17.019020080566406
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 4.050445122171416e-08,
+         "logprob": -17.02239227294922
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.5791880536251865e-07,
+         "logprob": -15.661723136901855
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.4991316842768875,
+       "abstained": false,
+       "candidate_probability_mass": 0.9927495279440121,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.05411513553045144,
+         "logprob": -2.9239182472229004
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.42062782627260986,
+         "logprob": -0.8732837438583374
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.4991316842768875,
+         "logprob": -0.7021622061729431
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.026091822919891292,
+         "logprob": -3.6534101963043213
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 2.578013883173538e-05,
+         "logprob": -10.573183059692383
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 2.759714795964866e-06,
+         "logprob": -12.807660102844238
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 1.341784271832711e-07,
+         "logprob": -15.831372261047363
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 7.053582772411186e-07,
+         "logprob": -14.171836853027344
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.2002691454422661e-06,
+         "logprob": -13.640241622924805
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 1.632903810635444e-07,
+         "logprob": -15.63501262664795
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 9.174128448992052e-07,
+         "logprob": -13.908985137939453
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 2.260741812956203e-08,
+         "logprob": -17.61226463317871
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 4.7625717377163766e-07,
+         "logprob": -14.564584732055664
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 7.983956771625409e-09,
+         "logprob": -18.653108596801758
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 2.3684328393153023e-08,
+         "logprob": -17.56572914123535
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 1.3401045792662469e-06,
+         "logprob": -13.53003978729248
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 18794.657,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6832,
+      "completion_tokens": 6,
+      "total_tokens": 6838
+     }
+    }
+   },
+   {
+    "file": "pc_17b94559-9897-4b8e-ae34-c47ce5b5d46f.png",
+    "instruction": "switch to home",
+    "box": [
+     0.0033444816053511705,
+     0.05825242718446602,
+     0.2525083612040134,
+     0.09816612729234088
+    ],
+    "target_cell": [
+     1,
+     3
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 20074.3,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999987136630193,
+       "abstained": false,
+       "candidate_probability_mass": 0.999999736615828,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999987136630193,
+         "logprob": -1.5497220147153712e-06
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.8322794981869472e-07,
+         "logprob": -15.512535095214844
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.2607557048110616e-07,
+         "logprob": -15.302396774291992
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 4.368439297203018e-07,
+         "logprob": -14.64369010925293
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 4.401895306350966e-07,
+         "logprob": -14.63606071472168
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9995442757969623,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000000467250982,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9995442757969623,
+         "logprob": -0.00045578135177493095
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.0003817499472956902,
+         "logprob": -7.870744705200195
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 4.435339959105987e-05,
+         "logprob": -10.023321151733398
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 2.79993877996676e-05,
+         "logprob": -10.483327865600586
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 5.352546648142744e-07,
+         "logprob": -14.440523147583008
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 8.52754247648018e-07,
+         "logprob": -13.974794387817383
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 3.4612647825625596e-08,
+         "logprob": -17.179046630859375
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 3.281869788572193e-08,
+         "logprob": -17.232267379760742
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.660280932218803e-07,
+         "logprob": -15.611108779907227
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.9976655124391215,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999955909886387,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.9976655124391215,
+         "logprob": -0.0023416257463395596
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.0013367416711185594,
+         "logprob": -6.61752462387085
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0007578890165148051,
+         "logprob": -7.184978008270264
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.00019246472560300486,
+         "logprob": -8.555602073669434
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 5.2725702128095035e-06,
+         "logprob": -12.152997016906738
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 7.721470635947219e-06,
+         "logprob": -11.771510124206543
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 4.4240566562215524e-08,
+         "logprob": -16.93362808227539
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 3.6343973781655006e-07,
+         "logprob": -14.827656745910645
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.3236536720986394e-08,
+         "logprob": -18.140289306640625
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 3.027978502505851e-08,
+         "logprob": -17.312789916992188
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 6.670965115601423e-08,
+         "logprob": -16.522920608520508
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 3.131379567383916e-07,
+         "logprob": -14.9766263961792
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 6.811129833384155e-07,
+         "logprob": -14.199542045593262
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 3.323649727541974e-08,
+         "logprob": -17.219621658325195
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 3.885859038769381e-06,
+         "logprob": -12.458170890808105
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 2.8966854039903895e-05,
+         "logprob": -10.449362754821777
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 20074.244,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4499,
+      "completion_tokens": 3,
+      "total_tokens": 4502
+     }
+    }
+   },
+   {
+    "file": "pc_44159aab-93c3-4ef6-8841-67a11225ca3f.png",
+    "instruction": "log in use google",
+    "box": [
+     0.013157894736842105,
+     0.319755600814664,
+     0.9539473684210527,
+     0.43584521384928715
+    ],
+    "target_cell": [
+     4,
+     8
+    ],
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 71668.7,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 4",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9998712938060715,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999991255834668,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9998712938060715,
+         "logprob": -0.00012958889419678599
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 5.01286385144826e-05,
+         "logprob": -9.900918960571289
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 6.333524285061199e-07,
+         "logprob": -14.272239685058594
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 7.761099418027417e-05,
+         "logprob": -9.463802337646484
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 3.332088051203813e-07,
+         "logprob": -14.914497375488281
+        }
+       ]
+      },
+      "row": {
+       "value": "row 4",
+       "selected_value": "row 4",
+       "probability": 0.9998869231022918,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999606037591191,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.00010046908159312716,
+         "logprob": -9.205699920654297
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 1.2468897366792173e-05,
+         "logprob": -11.292312622070312
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 9.41809563698743e-08,
+         "logprob": -16.17808723449707
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.9998869231022918,
+         "logprob": -0.00015248030831571668
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 3.491205326031458e-08,
+         "logprob": -17.170473098754883
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 3.3736148656675475e-09,
+         "logprob": -19.507320404052734
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 5.035871813344355e-10,
+         "logprob": -21.409303665161133
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 7.999416231254966e-10,
+         "logprob": -20.946521759033203
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.1485949841450944e-09,
+         "logprob": -19.08458137512207
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.5407165264339839,
+       "abstained": false,
+       "candidate_probability_mass": 0.9708232928830901,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.5407165264339839,
+         "logprob": -0.6444709300994873
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.31558249579906417,
+         "logprob": -1.182945966720581
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.040293597490326766,
+         "logprob": -3.241173505783081
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.09511901480497402,
+         "logprob": -2.382237195968628
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.004219207355145954,
+         "logprob": -5.497718811035156
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 5.079404807867416e-05,
+         "logprob": -9.917342185974121
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 1.0926884778825452e-06,
+         "logprob": -13.75648021697998
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 3.17211166291536e-05,
+         "logprob": -10.388138771057129
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.7265660437599342e-05,
+         "logprob": -10.9964017868042
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 6.438269874720381e-06,
+         "logprob": -11.982861518859863
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 8.297754225161715e-06,
+         "logprob": -11.72913646697998
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 8.660681681834653e-06,
+         "logprob": -11.686327934265137
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 7.444101609689944e-05,
+         "logprob": -9.535114288330078
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 1.1110713515359654e-06,
+         "logprob": -13.73979663848877
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 6.202243638554101e-06,
+         "logprob": -12.020210266113281
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0038631335660132063,
+         "logprob": -5.585887432098389
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 71668.545,
+     "backend_requests": 4,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 7911,
+      "completion_tokens": 4,
+      "total_tokens": 7915
+     }
+    }
+   },
+   {
+    "file": "pc_57bf0c6a-5cdb-43c9-a807-7b1d83f5ab08.png",
+    "instruction": "get start",
+    "box": [
+     0.5863874345549738,
+     0.8383685800604229,
+     0.7120418848167539,
+     0.8836858006042296
+    ],
+    "target_cell": [
+     8,
+     11
+    ],
+    "answer": {
+     "action": "click",
+     "row": 8,
+     "col": 10
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 21431.0,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 8",
+      "col": "column 10"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999979579528848,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999998962797199,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999979579528848,
+         "logprob": -2.145769485650817e-06
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 8.663452256089644e-07,
+         "logprob": -13.958982467651367
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 1.494131240130813e-07,
+         "logprob": -15.716550827026367
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 9.481859704832982e-07,
+         "logprob": -13.868715286254883
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 7.81027949971515e-08,
+         "logprob": -16.3652400970459
+        }
+       ]
+      },
+      "row": {
+       "value": "row 8",
+       "selected_value": "row 8",
+       "probability": 0.7998645062507188,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999576255677874,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.030296885406268025,
+         "logprob": -3.4967527389526367
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.13200892861949898,
+         "logprob": -2.024928092956543
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0038414790477875943,
+         "logprob": -5.5619401931762695
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.001626997250807,
+         "logprob": -6.4210615158081055
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0018563498814788448,
+         "logprob": -6.289185523986816
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0006965017603813077,
+         "logprob": -7.269482612609863
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 3.074361374760118e-05,
+         "logprob": -10.389870643615723
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.7998645062507188,
+         "logprob": -0.22335530817508698
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.029777608169311773,
+         "logprob": -3.514040946960449
+        }
+       ]
+      },
+      "col": {
+       "value": "column 10",
+       "selected_value": "column 10",
+       "probability": 0.42559044878484237,
+       "abstained": false,
+       "candidate_probability_mass": 0.9984114813268015,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.1686970458646329,
+         "logprob": -1.7812405824661255
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.0744190947731444,
+         "logprob": -2.599632501602173
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.007999274571683389,
+         "logprob": -4.829994201660156
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.024026889972145884,
+         "logprob": -3.7301714420318604
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.0006420071393709722,
+         "logprob": -7.352500915527344
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.022294217746324625,
+         "logprob": -3.8050177097320557
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0061886508124007885,
+         "logprob": -5.086627960205078
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.20983557236903577,
+         "logprob": -1.5630208253860474
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0004141632379783152,
+         "logprob": -7.790840148925781
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.42559044878484237,
+         "logprob": -0.8558675646781921
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.05334687351804614,
+         "logprob": -2.9325296878814697
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0005476034226667799,
+         "logprob": -7.51154899597168
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0011245408372748903,
+         "logprob": -6.791970252990723
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 2.231109824960252e-05,
+         "logprob": -10.712016105651855
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 9.33702032324155e-05,
+         "logprob": -9.28052806854248
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.004757935648970715,
+         "logprob": -5.349531173706055
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 21425.693,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4136,
+      "completion_tokens": 3,
+      "total_tokens": 4139
+     }
+    }
+   },
+   {
+    "file": "pc_85012b9e-3058-4501-a9c7-6415d31c7699.png",
+    "instruction": "change adapter options",
+    "box": [
+     0.2753743760399334,
+     0.6362660944206009,
+     0.6364392678868552,
+     0.6963519313304721
+    ],
+    "target_cell": [
+     6,
+     8
+    ],
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 6
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 21682.5,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 7",
+      "col": "column 6"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999826112259794,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999997457939528,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999826112259794,
+         "logprob": -1.764313128660433e-05
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 7.2536548300657835e-06,
+         "logprob": -11.834005355834961
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.068875177835753e-06,
+         "logprob": -13.088505744934082
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 7.621458646127899e-06,
+         "logprob": -11.78454303741455
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 4.4478536653173994e-07,
+         "logprob": -14.6256742477417
+        }
+       ]
+      },
+      "row": {
+       "value": "row 7",
+       "selected_value": "row 7",
+       "probability": 0.5862470625369203,
+       "abstained": false,
+       "candidate_probability_mass": 0.9997114787895748,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.018006000961339415,
+         "logprob": -4.017338752746582
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.003682137699722895,
+         "logprob": -5.604550361633301
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 8.529955698562047e-05,
+         "logprob": -9.369629859924316
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.00035556739465555074,
+         "logprob": -7.942084312438965
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 6.392761609090552e-05,
+         "logprob": -9.658047676086426
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0011196777318763001,
+         "logprob": -6.7950029373168945
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.5862470625369203,
+         "logprob": -0.5343025326728821
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.3903899373777862,
+         "logprob": -0.9408977627754211
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.0389124622811916e-05,
+         "logprob": -9.896023750305176
+        }
+       ]
+      },
+      "col": {
+       "value": "column 6",
+       "selected_value": "column 6",
+       "probability": 0.4852510135364331,
+       "abstained": false,
+       "candidate_probability_mass": 0.99970141384033,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.4292866267786271,
+         "logprob": -0.8459290862083435
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.06560347019537052,
+         "logprob": -2.7244253158569336
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.004115785758612852,
+         "logprob": -5.493224143981934
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0015449335566976477,
+         "logprob": -6.4730730056762695
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.0022311762057437446,
+         "logprob": -6.105525016784668
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.4852510135364331,
+         "logprob": -0.723387598991394
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.005350292529977486,
+         "logprob": -5.230902671813965
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0019879231124155647,
+         "logprob": -6.220963478088379
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 5.960474082301484e-05,
+         "logprob": -9.728074073791504
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0026838587955793063,
+         "logprob": -5.920798301696777
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0006466347907266504,
+         "logprob": -7.344027519226074
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0001917949341687075,
+         "logprob": -8.559382438659668
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0004085670960728102,
+         "logprob": -7.803153038024902
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 8.417515940605017e-06,
+         "logprob": -11.685494422912598
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 5.142377471901898e-05,
+         "logprob": -9.87570858001709
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.000578476678091924,
+         "logprob": -7.455410957336426
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 21682.483,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4499,
+      "completion_tokens": 3,
+      "total_tokens": 4502
+     }
+    }
+   },
+   {
+    "file": "pc_66906e9c-dc3c-49e9-aaf0-0e7d5efc97db.png",
+    "instruction": "choose the ken burns",
+    "box": [
+     0.07388059701492537,
+     0.36764705882352944,
+     0.20671641791044776,
+     0.49480968858131485
+    ],
+    "target_cell": [
+     4,
+     3
+    ],
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 21326.5,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 5",
+      "col": "column 2"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9995072699115226,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999997995699694,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9995072699115226,
+         "logprob": -0.0004930519498884678
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0002046479075642449,
+         "logprob": -8.494219779968262
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.834425556488678e-05,
+         "logprob": -9.937163352966309
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.7798431668074984e-05,
+         "logprob": -10.936400413513184
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0002219394936802582,
+         "logprob": -8.413105964660645
+        }
+       ]
+      },
+      "row": {
+       "value": "row 5",
+       "selected_value": "row 5",
+       "probability": 0.9999754566455228,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999998670289708,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 4.862018638271885e-07,
+         "logprob": -14.536642074584961
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 1.7426642052004803e-06,
+         "logprob": -13.260095596313477
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 1.2663518304710727e-06,
+         "logprob": -13.579370498657227
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 2.0969696330406725e-05,
+         "logprob": -10.772432327270508
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.9999754566455228,
+         "logprob": -2.467662670824211e-05
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.2827230071896957e-08,
+         "logprob": -18.171695709228516
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 8.758124376038434e-10,
+         "logprob": -20.85586929321289
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 4.390153851220728e-08,
+         "logprob": -16.941316604614258
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.083566618055853e-08,
+         "logprob": -17.686599731445312
+        }
+       ]
+      },
+      "col": {
+       "value": "column 2",
+       "selected_value": "column 2",
+       "probability": 0.652234853980057,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999989824522879,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.019313653831498127,
+         "logprob": -3.946943998336792
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.652234853980057,
+         "logprob": -0.42735159397125244
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.32670436291523003,
+         "logprob": -1.118700623512268
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0014665078957833235,
+         "logprob": -6.524872303009033
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.000262211083874004,
+         "logprob": -8.24636173248291
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 1.7855399776369748e-05,
+         "logprob": -10.933205604553223
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 4.029734156851115e-08,
+         "logprob": -17.026981353759766
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 3.351104080020662e-07,
+         "logprob": -14.908806800842285
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.2122371024332378e-08,
+         "logprob": -18.228214263916016
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 6.3144968485900135e-09,
+         "logprob": -18.88041877746582
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 7.179476720637017e-08,
+         "logprob": -16.44945526123047
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 1.666045796483593e-08,
+         "logprob": -17.910228729248047
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 2.390705510452609e-08,
+         "logprob": -17.54909324645996
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 8.545676996416221e-10,
+         "logprob": -20.88042640686035
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 2.2147807755366703e-08,
+         "logprob": -17.62552833557129
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 2.5684508017798025e-08,
+         "logprob": -17.477378845214844
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 21326.429,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4862,
+      "completion_tokens": 3,
+      "total_tokens": 4865
+     }
+    }
+   },
+   {
+    "file": "pc_15bd214f-b45f-48f8-8125-21d79373a99e.png",
+    "instruction": "do not disturb mode",
+    "box": [
+     0.7617924528301887,
+     0.10076775431861804,
+     0.97562893081761,
+     0.2236084452975048
+    ],
+    "target_cell": [
+     2,
+     14
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 13
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 17136.4,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 13"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9998707689590944,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999998889454484,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9998707689590944,
+         "logprob": -0.00012935044651385397
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 3.768455940216985e-05,
+         "logprob": -10.186260223388672
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 1.6336636446427563e-05,
+         "logprob": -11.022100448608398
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 6.892781532736342e-05,
+         "logprob": -9.582450866699219
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 6.282029729647828e-06,
+         "logprob": -11.97781753540039
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.9993397618536418,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000001167709758,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0004264277618550269,
+         "logprob": -7.760067462921143
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.9993397618536418,
+         "logprob": -0.0006603394285775721
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.00021885038549750925,
+         "logprob": -8.427122116088867
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 1.4461671498908333e-05,
+         "logprob": -11.14400863647461
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.6872790496779358e-07,
+         "logprob": -15.594978332519531
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.5507311996551743e-07,
+         "logprob": -15.67936897277832
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 3.3341475162632474e-09,
+         "logprob": -19.5190486907959
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.695418210518453e-07,
+         "logprob": -15.590166091918945
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.6505132618579731e-09,
+         "logprob": -20.222179412841797
+        }
+       ]
+      },
+      "col": {
+       "value": "column 13",
+       "selected_value": "column 13",
+       "probability": 0.9078337736822732,
+       "abstained": false,
+       "candidate_probability_mass": 0.9998144983583376,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0014867528665271578,
+         "logprob": -6.511346340179443
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.004181608344146056,
+         "logprob": -5.477244853973389
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0016869368050536047,
+         "logprob": -6.385026454925537
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0008888786269235559,
+         "logprob": -7.025735378265381
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.000678757220559806,
+         "logprob": -7.2954325675964355
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0007976615074713502,
+         "logprob": -7.134011745452881
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.00011077506741011424,
+         "logprob": -9.108194351196289
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 8.681809342945675e-05,
+         "logprob": -9.35188102722168
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.3922392372961716e-05,
+         "logprob": -11.182197570800781
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00031765704856554807,
+         "logprob": -8.054723739624023
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0007188233041236841,
+         "logprob": -7.2380805015563965
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.028641860425124357,
+         "logprob": -3.5530714988708496
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.9078337736822732,
+         "logprob": -0.0968795046210289
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.0393692294728554,
+         "logprob": -3.2349562644958496
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0026483062337501802,
+         "logprob": -5.934020519256592
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.010538238909413626,
+         "logprob": -4.5529303550720215
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 17136.432,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4739,
+      "completion_tokens": 3,
+      "total_tokens": 4742
+     }
+    }
+   },
+   {
+    "file": "pc_9b6669c9-230d-486a-ad4c-256eb9015dcb.png",
+    "instruction": "calculator",
+    "box": [
+     0.6977513227513228,
+     0.5733197556008147,
+     0.7576058201058201,
+     0.6909368635437881
+    ],
+    "target_cell": [
+     6,
+     12
+    ],
+    "answer": {
+     "action": "click",
+     "row": 6,
+     "col": 12
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 12376.8,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 6",
+      "col": "column 12"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9974987839048958,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999999070090262,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9974987839048958,
+         "logprob": -0.0025044423528015614
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.002007044770487094,
+         "logprob": -6.211091995239258
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.00021212318030229305,
+         "logprob": -8.458343505859375
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0002750790896666107,
+         "logprob": -8.19845199584961
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 6.969054648354906e-06,
+         "logprob": -11.874031066894531
+        }
+       ]
+      },
+      "row": {
+       "value": "row 6",
+       "selected_value": "row 6",
+       "probability": 0.9966210667431579,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999954601463736,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.001502886941215496,
+         "logprob": -6.500371932983398
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.00015871885615366624,
+         "logprob": -8.748380661010742
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 3.403745667897254e-05,
+         "logprob": -10.288053512573242
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0001594957457280011,
+         "logprob": -8.743497848510742
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 4.833950778635873e-06,
+         "logprob": -12.239850997924805
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.9966210667431579,
+         "logprob": -0.00338919460773468
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.0015078312199447936,
+         "logprob": -6.497087478637695
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 6.887512351669872e-06,
+         "logprob": -11.885805130004883
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 4.241573990833741e-06,
+         "logprob": -12.370580673217773
+        }
+       ]
+      },
+      "col": {
+       "value": "column 12",
+       "selected_value": "column 12",
+       "probability": 0.952391077620645,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999321055748729,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.00033610074115584827,
+         "logprob": -7.998167514801025
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.0006931800656053013,
+         "logprob": -7.274288654327393
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0015764244515810088,
+         "logprob": -6.452663898468018
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 4.809652587196244e-05,
+         "logprob": -9.942368507385254
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 1.208199561631433e-05,
+         "logprob": -11.323862075805664
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.000633423632575655,
+         "logprob": -7.364439010620117
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.008519989740034338,
+         "logprob": -4.765408039093018
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0006902090006683436,
+         "logprob": -7.278584003448486
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 7.094735258474573e-05,
+         "logprob": -9.553640365600586
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0015767379407113278,
+         "logprob": -6.452465057373047
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.009842656173950035,
+         "logprob": -4.621097564697266
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.952391077620645,
+         "logprob": -0.04884742945432663
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.01444247125131342,
+         "logprob": -4.237649917602539
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.003294643689592762,
+         "logprob": -5.715525150299072
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.004495117313543361,
+         "logprob": -5.404831409454346
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.001376842504550571,
+         "logprob": -6.5880303382873535
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 12376.73,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3896,
+      "completion_tokens": 3,
+      "total_tokens": 3899
+     }
+    }
+   },
+   {
+    "file": "pc_e5c3f9ae-de8d-4457-8bdc-7c0aba699f38.png",
+    "instruction": "select input method",
+    "box": [
+     0.2987249544626594,
+     0.0014326647564469914,
+     0.3670309653916211,
+     0.09598853868194843
+    ],
+    "target_cell": [
+     1,
+     6
+    ],
+    "answer": {
+     "action": "click",
+     "row": 8,
+     "col": 11
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 12181.7,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 8",
+      "col": "column 11"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9856502017103941,
+       "abstained": false,
+       "candidate_probability_mass": 0.999987340969104,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9856502017103941,
+         "logprob": -0.01446641143411398
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.001286902234941306,
+         "logprob": -6.655529975891113
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 9.411151352806701e-05,
+         "logprob": -9.271042823791504
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.012859067190706818,
+         "logprob": -4.3537187576293945
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.00010971735042980648,
+         "logprob": -9.117615699768066
+        }
+       ]
+      },
+      "row": {
+       "value": "row 8",
+       "selected_value": "row 8",
+       "probability": 0.925936570809679,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999879082575907,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.06896635736178815,
+         "logprob": -2.6741485595703125
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.005012150771079325,
+         "logprob": -5.295902252197266
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 5.265241963255016e-05,
+         "logprob": -9.851810455322266
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 5.103731608317216e-06,
+         "logprob": -12.185550689697266
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.8049411553800802e-06,
+         "logprob": -13.224994659423828
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.446655093174131e-07,
+         "logprob": -15.74885368347168
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 3.5135217838587694e-08,
+         "logprob": -17.164073944091797
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.925936570809679,
+         "logprob": -0.07696163654327393
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.5180164330073064e-05,
+         "logprob": -10.589466094970703
+        }
+       ]
+      },
+      "col": {
+       "value": "column 11",
+       "selected_value": "column 11",
+       "probability": 0.9236895321753664,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999290282389647,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.034628889586542505,
+         "logprob": -3.36313796043396
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.00750463894964941,
+         "logprob": -4.89230489730835
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.006951135786356186,
+         "logprob": -4.968921184539795
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0031026566292588703,
+         "logprob": -5.775567531585693
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 7.097843099828536e-05,
+         "logprob": -9.553205490112305
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0004956156582671096,
+         "logprob": -7.609780788421631
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 2.7115726914441994e-05,
+         "logprob": -10.515467643737793
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.012332085913114282,
+         "logprob": -4.3956217765808105
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.00041394523457689034,
+         "logprob": -7.7898478507995605
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0011854013924820954,
+         "logprob": -6.7377448081970215
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.9236895321753664,
+         "logprob": -0.07945024222135544
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0005635687235742911,
+         "logprob": -7.481292247772217
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0028830937786801848,
+         "logprob": -5.848962306976318
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 9.613309247918884e-06,
+         "logprob": -11.552433013916016
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 2.7592821217585036e-05,
+         "logprob": -10.498025894165039
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.006114135883753467,
+         "logprob": -5.097222805023193
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 12181.64,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3779,
+      "completion_tokens": 3,
+      "total_tokens": 3782
+     }
+    }
+   },
+   {
+    "file": "pc_afcc8160-1ef9-4413-8d5e-b3aa88b2a879.png",
+    "instruction": "select the interface",
+    "box": [
+     0.3968609865470852,
+     0.44873817034700314,
+     0.7825112107623319,
+     0.4810725552050473
+    ],
+    "target_cell": [
+     5,
+     10
+    ],
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 8
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 17937.5,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 5",
+      "col": "column 8"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9992613292396241,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999996324947815,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9992613292396241,
+         "logprob": -0.0007393112173303962
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.3246744897258811e-05,
+         "logprob": -11.231759071350098
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.30912990484886e-05,
+         "logprob": -10.052189826965332
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0006774575961940854,
+         "logprob": -7.297163963317871
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 4.875120235986768e-06,
+         "logprob": -12.231366157531738
+        }
+       ]
+      },
+      "row": {
+       "value": "row 5",
+       "selected_value": "row 5",
+       "probability": 0.9994831245328573,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999628310590998,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.00019736069831475608,
+         "logprob": -8.53051471710205
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.00020902975897488433,
+         "logprob": -8.473071098327637
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 3.107927945874781e-05,
+         "logprob": -10.379006385803223
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 7.421834737333817e-05,
+         "logprob": -9.508536338806152
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.9994831245328573,
+         "logprob": -0.0005541787249967456
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 4.0245185726185655e-06,
+         "logprob": -12.423142433166504
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 4.837903857775357e-08,
+         "logprob": -16.844236373901367
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 3.442641841487825e-08,
+         "logprob": -17.184478759765625
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.0800589913348245e-06,
+         "logprob": -13.738532066345215
+        }
+       ]
+      },
+      "col": {
+       "value": "column 8",
+       "selected_value": "column 8",
+       "probability": 0.22928575647557867,
+       "abstained": false,
+       "candidate_probability_mass": 0.9974159271913694,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.08900047811821446,
+         "logprob": -2.421700954437256
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.15844218372625735,
+         "logprob": -1.844952940940857
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.042938617180561994,
+         "logprob": -3.15057110786438
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.08561051579444326,
+         "logprob": -2.4605345726013184
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.14502026916228147,
+         "logprob": -1.9334691762924194
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.021195343521502787,
+         "logprob": -3.8565611839294434
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0030388750316477655,
+         "logprob": -5.798855304718018
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.22928575647557867,
+         "logprob": -1.47537362575531
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.00023384654065065623,
+         "logprob": -8.363432884216309
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.005681000189989892,
+         "logprob": -5.173215389251709
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.004380986572909026,
+         "logprob": -5.433068752288818
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.005125420122759939,
+         "logprob": -5.276130199432373
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.004259167822828672,
+         "logprob": -5.461268901824951
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.0024620006126940277,
+         "logprob": -6.009368419647217
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.003163406578269563,
+         "logprob": -5.758693218231201
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.20016213254941048,
+         "logprob": -1.6112149953842163
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 17937.481,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 5339,
+      "completion_tokens": 3,
+      "total_tokens": 5342
+     }
+    }
+   },
+   {
+    "file": "pc_ed2173e7-c929-4f52-9777-db36a36e0c3e.png",
+    "instruction": "add an people that allowed notifications from",
+    "box": [
+     0.4017991004497751,
+     0.46629986244841815,
+     0.452023988005997,
+     0.5103163686382394
+    ],
+    "target_cell": [
+     5,
+     7
+    ],
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 5
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 20763.7,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 3",
+      "col": "column 5"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9982760363472679,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999551184263575,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9982760363472679,
+         "logprob": -0.0017703339690342546
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.00028465648348950775,
+         "logprob": -8.16427230834961
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.997999718748481e-05,
+         "logprob": -9.903932571411133
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0012895218248246594,
+         "logprob": -6.653528690338135
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 9.980534723048881e-05,
+         "logprob": -9.212333679199219
+        }
+       ]
+      },
+      "row": {
+       "value": "row 3",
+       "selected_value": "row 3",
+       "probability": 0.5761362175150582,
+       "abstained": false,
+       "candidate_probability_mass": 0.9976885903199613,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0004391575445201125,
+         "logprob": -7.732966423034668
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.002907775724293797,
+         "logprob": -5.842680931091309
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.5761362175150582,
+         "logprob": -0.5537252426147461
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.009148993984244994,
+         "logprob": -4.696425437927246
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.4109473072919009,
+         "logprob": -0.8916043639183044
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0003598266198472944,
+         "logprob": -7.932202339172363
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 8.661667153624338e-06,
+         "logprob": -11.658917427062988
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.0955013442840344e-05,
+         "logprob": -11.424027442932129
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 4.1104639538361916e-05,
+         "logprob": -10.101703643798828
+        }
+       ]
+      },
+      "col": {
+       "value": "column 5",
+       "selected_value": "column 5",
+       "probability": 0.4827430053746894,
+       "abstained": false,
+       "candidate_probability_mass": 0.9982342416466574,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.13900452423140838,
+         "logprob": -1.9750161170959473
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.14239730735753878,
+         "logprob": -1.9509015083312988
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.04604316923501822,
+         "logprob": -3.0799431800842285
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.025741074552505436,
+         "logprob": -3.6614346504211426
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.4827430053746894,
+         "logprob": -0.7300381660461426
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.011324717346802009,
+         "logprob": -4.482534885406494
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.010552113461022033,
+         "logprob": -4.553196430206299
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.11232971973161589,
+         "logprob": -2.188084125518799
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.005489085767531726,
+         "logprob": -5.206760883331299
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0091425673201778,
+         "logprob": -4.6965813636779785
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.004764272708745212,
+         "logprob": -5.348377704620361
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.001098430810514722,
+         "logprob": -6.815639972686768
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.008682233310185089,
+         "logprob": -4.748243808746338
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.00035859650887147554,
+         "logprob": -7.935080051422119
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 5.263306543889678e-05,
+         "logprob": -9.853933334350586
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0002765492179349302,
+         "logprob": -8.194889068603516
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 20763.642,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6071,
+      "completion_tokens": 3,
+      "total_tokens": 6074
+     }
+    }
+   },
+   {
+    "file": "pc_1e16b18c-5d91-4155-9e49-4ad5d9453fc7.png",
+    "instruction": "search in emails",
+    "box": [
+     0.8989690721649485,
+     0.0,
+     1.0,
+     0.0791044776119403
+    ],
+    "target_cell": [
+     1,
+     16
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 16
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 27581.3,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 16"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9950916897960058,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999908823571187,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9950916897960058,
+         "logprob": -0.004929513204842806
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0010131268688335596,
+         "logprob": -6.894722938537598
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.00013608087234138778,
+         "logprob": -8.902270317077637
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.0037578169703480447,
+         "logprob": -5.583926200866699
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.28549247110039e-06,
+         "logprob": -13.564377784729004
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.99948084824295,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999995778327907,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.99948084824295,
+         "logprob": -0.0005197087302803993
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.000424924938509329,
+         "logprob": -7.763598442077637
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 1.5847113452166538e-05,
+         "logprob": -11.052523612976074
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 2.2609028228210588e-05,
+         "logprob": -10.697161674499512
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 4.838300973644984e-05,
+         "logprob": -9.936362266540527
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.4824074941364924e-06,
+         "logprob": -13.421843528747559
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.172347762089324e-08,
+         "logprob": -17.644872665405273
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 3.0751441317791953e-07,
+         "logprob": -14.994744300842285
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.576021738933346e-06,
+         "logprob": -12.09703540802002
+        }
+       ]
+      },
+      "col": {
+       "value": "column 16",
+       "selected_value": "column 16",
+       "probability": 0.9933264585214382,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999971465980662,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.006280582924379716,
+         "logprob": -5.070295333862305
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.00027023567888249814,
+         "logprob": -8.216218948364258
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 5.266137406221172e-05,
+         "logprob": -9.851631164550781
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 6.233781100463255e-05,
+         "logprob": -9.682945251464844
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 2.85192958545096e-07,
+         "logprob": -15.07010269165039
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 4.669845799474312e-06,
+         "logprob": -12.27438735961914
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 7.124742871206726e-09,
+         "logprob": -18.759695053100586
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 4.521831451898398e-07,
+         "logprob": -14.60918140411377
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 8.440327331887944e-08,
+         "logprob": -16.287662506103516
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 3.8395923977478324e-08,
+         "logprob": -17.0753173828125
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 1.591442539966012e-07,
+         "logprob": -15.653457641601562
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 3.2907504027953034e-07,
+         "logprob": -14.926982879638672
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 1.5076164456713651e-06,
+         "logprob": -13.404983520507812
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 1.1964880536064285e-08,
+         "logprob": -18.24129295349121
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 1.787437689061227e-07,
+         "logprob": -15.537315368652344
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.9933264585214382,
+         "logprob": -0.006698762532323599
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 27581.238,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 7097,
+      "completion_tokens": 3,
+      "total_tokens": 7100
+     }
+    }
+   },
+   {
+    "file": "pc_1d6fb8dc-8ba5-4c0d-a532-188e5d579686.png",
+    "instruction": "next page",
+    "box": [
+     0.9604208416833667,
+     0.6756548536209553,
+     1.0,
+     0.785824345146379
+    ],
+    "target_cell": [
+     7,
+     16
+    ],
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 16
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 11174.7,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 7",
+      "col": "column 16"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999072997139719,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999998362317758,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999072997139719,
+         "logprob": -9.28683512029238e-05
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 6.128959530951177e-05,
+         "logprob": -9.69990062713623
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 5.308329353611551e-06,
+         "logprob": -12.146233558654785
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 2.602515818349412e-05,
+         "logprob": -10.55644702911377
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 7.720318155802408e-08,
+         "logprob": -16.3768253326416
+        }
+       ]
+      },
+      "row": {
+       "value": "row 7",
+       "selected_value": "row 7",
+       "probability": 0.997453988499222,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999907366819787,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0006767287829619177,
+         "logprob": -7.298249244689941
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.0003155477894679881,
+         "logprob": -8.061209678649902
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.00026751348885683477,
+         "logprob": -8.226349830627441
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 7.590601410117631e-05,
+         "logprob": -9.486023902893066
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 5.8735779934167596e-05,
+         "logprob": -9.742470741271973
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0008088823258466,
+         "logprob": -7.119866371154785
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.997453988499222,
+         "logprob": -0.0025585214607417583
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.00023208839079689442,
+         "logprob": -8.368401527404785
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.00011060892881251499,
+         "logprob": -9.109519004821777
+        }
+       ]
+      },
+      "col": {
+       "value": "column 16",
+       "selected_value": "column 16",
+       "probability": 0.98845147030757,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999746842787337,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.006397320651719789,
+         "logprob": -5.051901340484619
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.003941004302689928,
+         "logprob": -5.5363450050354
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 8.337653170052487e-05,
+         "logprob": -9.392168998718262
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0004577348897457509,
+         "logprob": -7.689245700836182
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 1.4951332489812186e-06,
+         "logprob": -13.413320541381836
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 2.7924550525938237e-05,
+         "logprob": -10.486029624938965
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 3.3443914447637455e-07,
+         "logprob": -14.910836219787598
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 3.865574210334306e-06,
+         "logprob": -12.463425636291504
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.7784726589057208e-07,
+         "logprob": -15.542366027832031
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 2.8047387857788946e-06,
+         "logprob": -12.784225463867188
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 8.510965018804958e-07,
+         "logprob": -13.976765632629395
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 7.446603038413317e-07,
+         "logprob": -14.110363006591797
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 2.263525311147379e-06,
+         "logprob": -12.998612403869629
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 2.8868631641230096e-06,
+         "logprob": -12.755365371704102
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0006257448881117844,
+         "logprob": -7.376593112945557
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.98845147030757,
+         "logprob": -0.011641047894954681
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 11174.701,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 3896,
+      "completion_tokens": 3,
+      "total_tokens": 3899
+     }
+    }
+   },
+   {
+    "file": "pc_bf63137d-d442-4bb9-a145-e07cb48abb64.png",
+    "instruction": "open a blank document",
+    "box": [
+     0.1425255338904364,
+     0.12681638044914134,
+     0.24744661095636025,
+     0.3513870541611625
+    ],
+    "target_cell": [
+     3,
+     4
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 12638.1,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999583376085085,
+       "abstained": false,
+       "candidate_probability_mass": 0.999993978423015,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999583376085085,
+         "logprob": -4.768485450767912e-05
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 3.1771620336251955e-05,
+         "logprob": -10.356943130493164
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 5.480285339023557e-07,
+         "logprob": -14.41694450378418
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 8.068149188426957e-06,
+         "logprob": -11.727592468261719
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.2745934328423179e-06,
+         "logprob": -13.57288932800293
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.9981435824796696,
+       "abstained": false,
+       "candidate_probability_mass": 1.000000090583356,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0007988950942292636,
+         "logprob": -7.1322808265686035
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.9981435824796696,
+         "logprob": -0.001858052215538919
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0007267795806621751,
+         "logprob": -7.226887226104736
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0003296921422844792,
+         "logprob": -8.017351150512695
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 8.677027585439782e-07,
+         "logprob": -13.957416534423828
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.700690988038405e-07,
+         "logprob": -15.587060928344727
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.284410667001249e-09,
+         "logprob": -19.897157669067383
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 7.2658680517420776e-09,
+         "logprob": -18.74007797241211
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 3.3810183131852683e-09,
+         "logprob": -19.505088806152344
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.5784261501270599,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999675704407585,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.01052696853348388,
+         "logprob": -4.553847312927246
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.16474424250371794,
+         "logprob": -1.8033934831619263
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.5784261501270599,
+         "logprob": -0.5474768280982971
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.24596971079722338,
+         "logprob": -1.4025793075561523
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 7.972564879553567e-05,
+         "logprob": -9.436951637268066
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0002051125023746881,
+         "logprob": -8.491984367370605
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 9.824169356762104e-07,
+         "logprob": -13.833282470703125
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 1.044014593154945e-06,
+         "logprob": -13.772469520568848
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.9643456821789412e-08,
+         "logprob": -17.745553970336914
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 3.072000617846092e-07,
+         "logprob": -14.99579906463623
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 8.038305348102423e-07,
+         "logprob": -14.033909797668457
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 2.004664650477445e-07,
+         "logprob": -15.422651290893555
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 1.6240557108686867e-05,
+         "logprob": -11.028031349182129
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 6.390340644026609e-08,
+         "logprob": -16.56592559814453
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 1.3068627749185653e-06,
+         "logprob": -13.547913551330566
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 2.7120992007334978e-05,
+         "logprob": -10.51523494720459
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 12638.077,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 4142,
+      "completion_tokens": 3,
+      "total_tokens": 4145
+     }
+    }
+   },
+   {
+    "file": "pc_3f805781-f2fe-45dc-8bc5-e62d12f1c359.png",
+    "instruction": "turn on auto save",
+    "box": [
+     0.1654970760233918,
+     0.0,
+     0.22280701754385965,
+     0.03915275994865212
+    ],
+    "target_cell": [
+     1,
+     4
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 16058.2,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9997825923655566,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999991948597773,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9997825923655566,
+         "logprob": -0.00021823641145601869
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.616766085264863e-05,
+         "logprob": -11.032498359680176
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 9.521932375817027e-08,
+         "logprob": -16.167083740234375
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 4.238666914079218e-06,
+         "logprob": -12.371262550354004
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.00019690608735302255,
+         "logprob": -8.532784461975098
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9998019824882125,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999988781680178,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9998019824882125,
+         "logprob": -0.00019915895245503634
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.00019692680707227998,
+         "logprob": -8.532679557800293
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 7.520222402350625e-07,
+         "logprob": -14.10050106048584
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 3.0308909595044047e-07,
+         "logprob": -15.00924015045166
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.912145942581504e-09,
+         "logprob": -20.075040817260742
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 3.5120878312736833e-09,
+         "logprob": -19.467056274414062
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.3928577885729515e-09,
+         "logprob": -19.850778579711914
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.3756471946685795e-09,
+         "logprob": -20.404342651367188
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.6400640366161028e-08,
+         "logprob": -17.449878692626953
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.4492876530079959,
+       "abstained": false,
+       "candidate_probability_mass": 0.9978676770021807,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0168720113819791,
+         "logprob": -4.08423376083374
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.09389242615652783,
+         "logprob": -2.3677401542663574
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.4492876530079959,
+         "logprob": -0.8022265434265137
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.39271445988434645,
+         "logprob": -0.9368070960044861
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.04715906720033292,
+         "logprob": -3.056363582611084
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 4.6738593869943035e-05,
+         "logprob": -9.973074913024902
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 2.545478446790138e-06,
+         "logprob": -12.883326530456543
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 3.650272406395746e-06,
+         "logprob": -12.522843360900879
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 3.0647196628342733e-06,
+         "logprob": -12.697689056396484
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 1.3539196644066998e-07,
+         "logprob": -15.81722640991211
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 4.7919093715577e-06,
+         "logprob": -12.250716209411621
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 8.396506916649274e-07,
+         "logprob": -13.992414474487305
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 1.6313464498433676e-06,
+         "logprob": -13.328239440917969
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 7.600278652774441e-08,
+         "logprob": -16.394630432128906
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 3.1483194118334497e-06,
+         "logprob": -12.6707763671875
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 7.760683753974821e-06,
+         "logprob": -11.768574714660645
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 16058.228,
+     "backend_requests": 3,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 5102,
+      "completion_tokens": 3,
+      "total_tokens": 5105
+     }
+    }
+   },
+   {
+    "file": "pc_18a939a5-8f77-4519-9c7a-d62b11e7b878.png",
+    "instruction": "input the email address",
+    "box": [
+     0.15893470790378006,
+     0.18097281831187412,
+     0.8316151202749141,
+     0.24105865522174535
+    ],
+    "target_cell": [
+     2,
+     8
+    ],
+    "answer": {
+     "action": "type",
+     "row": 3,
+     "col": 3
+    },
+    "expected_action": "type",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 32727.9,
+    "raw": {
+     "model": "qwen4-35b-a3b",
+     "mode": "llamacpp_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "type",
+      "row": "row 3",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "type",
+       "selected_value": "type",
+       "probability": 0.9980015872378929,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999841015666834,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.0018698806145751791,
+         "logprob": -6.281896591186523
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 2.3042393532431233e-06,
+         "logprob": -12.980775833129883
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.9980015872378929,
+         "logprob": -0.002016310812905431
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.00012608297974878066,
+         "logprob": -8.978586196899414
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.449284298370561e-07,
+         "logprob": -15.747041702270508
+        }
+       ]
+      },
+      "row": {
+       "value": "row 3",
+       "selected_value": "row 3",
+       "probability": 0.9993410034353349,
+       "abstained": false,
+       "candidate_probability_mass": 0.9999867666817809,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 1.129351151202912e-05,
+         "logprob": -11.391295433044434
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.0005747608293432243,
+         "logprob": -7.461569786071777
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.9993410034353349,
+         "logprob": -0.0006724472041241825
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 7.277206979334539e-05,
+         "logprob": -9.528191566467285
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.382982953454148e-07,
+         "logprob": -15.793866157531738
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 2.4877827155276807e-08,
+         "logprob": -17.509302139282227
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 7.169581189141036e-10,
+         "logprob": -21.05601692199707
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 4.3325780290083424e-09,
+         "logprob": -19.257116317749023
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.9283577501813993e-09,
+         "logprob": -20.06661033630371
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.4163178716698587,
+       "abstained": false,
+       "candidate_probability_mass": 0.999851317196853,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.12541086228943069,
+         "logprob": -2.0763087272644043
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.14949743280269728,
+         "logprob": -1.9006247520446777
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.4163178716698587,
+         "logprob": -0.8764548897743225
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.13112247841640678,
+         "logprob": -2.0317721366882324
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.13182436981975862,
+         "logprob": -2.0264334678649902
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.002741867233463187,
+         "logprob": -5.899264812469482
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.00015313024433923232,
+         "logprob": -8.784370422363281
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.03407322297350976,
+         "logprob": -3.379392147064209
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.003960394144883443,
+         "logprob": -5.53156042098999
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00010764363130150861,
+         "logprob": -9.136833190917969
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.000337039834204311,
+         "logprob": -7.995458126068115
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 6.678316517125608e-05,
+         "logprob": -9.614208221435547
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.00034285321590183634,
+         "logprob": -7.978356838226318
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.00012534604320984385,
+         "logprob": -8.984580993652344
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 1.719616230273961e-05,
+         "logprob": -10.970973014831543
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0039015083535608804,
+         "logprob": -5.5465407371521
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 32727.841,
+     "backend_requests": 4,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 8711,
+      "completion_tokens": 4,
+      "total_tokens": 8715
+     }
+    }
+   }
+  ]
+ },
+ "cold": {
+  "n": 20,
+  "median_ms": 12693.0,
+  "p95_ms": 20876.5,
+  "min_ms": 9292.2,
+  "max_ms": 28561.7,
+  "runs": [
+   {
+    "ms": 9398.76400004141,
+    "usage": {
+     "prompt_tokens": 3425,
+     "completion_tokens": 3,
+     "total_tokens": 3428
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 14
+    }
+   },
+   {
+    "ms": 10310.713874991052,
+    "usage": {
+     "prompt_tokens": 3413,
+     "completion_tokens": 3,
+     "total_tokens": 3416
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 9999.25437499769,
+    "usage": {
+     "prompt_tokens": 3425,
+     "completion_tokens": 3,
+     "total_tokens": 3428
+    },
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 3
+    }
+   },
+   {
+    "ms": 9695.812457997818,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 9500.601582985837,
+    "usage": {
+     "prompt_tokens": 3416,
+     "completion_tokens": 3,
+     "total_tokens": 3419
+    },
+    "answer": {
+     "action": "click",
+     "row": 6,
+     "col": 13
+    }
+   },
+   {
+    "ms": 13391.228000051342,
+    "usage": {
+     "prompt_tokens": 4556,
+     "completion_tokens": 4,
+     "total_tokens": 4560
+    },
+    "answer": {
+     "action": "type",
+     "row": 2,
+     "col": 16
+    }
+   },
+   {
+    "ms": 9292.18570800731,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "type",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 19711.5752910031,
+    "usage": {
+     "prompt_tokens": 6832,
+     "completion_tokens": 6,
+     "total_tokens": 6838
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 2
+    }
+   },
+   {
+    "ms": 13467.999665997922,
+    "usage": {
+     "prompt_tokens": 4499,
+     "completion_tokens": 3,
+     "total_tokens": 4502
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 20876.503792009316,
+    "usage": {
+     "prompt_tokens": 7953,
+     "completion_tokens": 4,
+     "total_tokens": 7957
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 1
+    }
+   },
+   {
+    "ms": 12007.470832963008,
+    "usage": {
+     "prompt_tokens": 4136,
+     "completion_tokens": 3,
+     "total_tokens": 4139
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 10
+    }
+   },
+   {
+    "ms": 13378.486833011266,
+    "usage": {
+     "prompt_tokens": 4499,
+     "completion_tokens": 3,
+     "total_tokens": 4502
+    },
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 6
+    }
+   },
+   {
+    "ms": 14781.131000025198,
+    "usage": {
+     "prompt_tokens": 4862,
+     "completion_tokens": 3,
+     "total_tokens": 4865
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 3
+    }
+   },
+   {
+    "ms": 14542.587541975081,
+    "usage": {
+     "prompt_tokens": 4739,
+     "completion_tokens": 3,
+     "total_tokens": 4742
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 13
+    }
+   },
+   {
+    "ms": 10716.154291993007,
+    "usage": {
+     "prompt_tokens": 3896,
+     "completion_tokens": 3,
+     "total_tokens": 3899
+    },
+    "answer": {
+     "action": "click",
+     "row": 6,
+     "col": 12
+    }
+   },
+   {
+    "ms": 10199.9302500044,
+    "usage": {
+     "prompt_tokens": 3779,
+     "completion_tokens": 3,
+     "total_tokens": 3782
+    },
+    "answer": {
+     "action": "click",
+     "row": 8,
+     "col": 11
+    }
+   },
+   {
+    "ms": 17209.479166951496,
+    "usage": {
+     "prompt_tokens": 5339,
+     "completion_tokens": 3,
+     "total_tokens": 5342
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   },
+   {
+    "ms": 20767.343208019156,
+    "usage": {
+     "prompt_tokens": 6071,
+     "completion_tokens": 3,
+     "total_tokens": 6074
+    },
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 5
+    }
+   },
+   {
+    "ms": 28561.67245900724,
+    "usage": {
+     "prompt_tokens": 7097,
+     "completion_tokens": 3,
+     "total_tokens": 7100
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 16
+    }
+   },
+   {
+    "ms": 10953.553957981057,
+    "usage": {
+     "prompt_tokens": 3896,
+     "completion_tokens": 3,
+     "total_tokens": 3899
+    },
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 16
+    }
+   }
+  ]
+ },
+ "warm": {
+  "n": 20,
+  "median_ms": 9496.2,
+  "p95_ms": 11670.1,
+  "min_ms": 8845.1,
+  "max_ms": 12385.9,
+  "prime_ms": 9546.8,
+  "runs": [
+   {
+    "ms": 9197.260874963831,
+    "usage": {
+     "prompt_tokens": 3425,
+     "completion_tokens": 3,
+     "total_tokens": 3428
+    },
+    "answer": {
+     "action": "plan",
+     "row": 9,
+     "col": 2
+    }
+   },
+   {
+    "ms": 9100.817166967317,
+    "usage": {
+     "prompt_tokens": 3413,
+     "completion_tokens": 3,
+     "total_tokens": 3416
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 2
+    }
+   },
+   {
+    "ms": 9061.872708029114,
+    "usage": {
+     "prompt_tokens": 3425,
+     "completion_tokens": 3,
+     "total_tokens": 3428
+    },
+    "answer": {
+     "action": "plan",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 9405.26345797116,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "plan",
+     "row": 9,
+     "col": 1
+    }
+   },
+   {
+    "ms": 9500.434999994468,
+    "usage": {
+     "prompt_tokens": 3416,
+     "completion_tokens": 3,
+     "total_tokens": 3419
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 8945.708415994886,
+    "usage": {
+     "prompt_tokens": 3431,
+     "completion_tokens": 3,
+     "total_tokens": 3434
+    },
+    "answer": {
+     "action": "type",
+     "row": 3,
+     "col": 8
+    }
+   },
+   {
+    "ms": 9087.225000024773,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "type",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 8845.08837503381,
+    "usage": {
+     "prompt_tokens": 3416,
+     "completion_tokens": 3,
+     "total_tokens": 3419
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   },
+   {
+    "ms": 8916.851750051137,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 2
+    }
+   },
+   {
+    "ms": 9491.88895901898,
+    "usage": {
+     "prompt_tokens": 3422,
+     "completion_tokens": 3,
+     "total_tokens": 3425
+    },
+    "answer": {
+     "action": "plan",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 12385.941083019134,
+    "usage": {
+     "prompt_tokens": 3416,
+     "completion_tokens": 3,
+     "total_tokens": 3419
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 1
+    }
+   },
+   {
+    "ms": 10850.915166025516,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "plan",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 9341.959582990967,
+    "usage": {
+     "prompt_tokens": 3422,
+     "completion_tokens": 3,
+     "total_tokens": 3425
+    },
+    "answer": {
+     "action": "plan",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 9742.39295796724,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "plan",
+     "row": 9,
+     "col": 1
+    }
+   },
+   {
+    "ms": 10858.62516699126,
+    "usage": {
+     "prompt_tokens": 3416,
+     "completion_tokens": 3,
+     "total_tokens": 3419
+    },
+    "answer": {
+     "action": "plan",
+     "row": 2,
+     "col": 16
+    }
+   },
+   {
+    "ms": 11670.148750010412,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "click",
+     "row": 9,
+     "col": 2
+    }
+   },
+   {
+    "ms": 11399.451541015878,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 2
+    }
+   },
+   {
+    "ms": 10947.06379197305,
+    "usage": {
+     "prompt_tokens": 3431,
+     "completion_tokens": 3,
+     "total_tokens": 3434
+    },
+    "answer": {
+     "action": "plan",
+     "row": 8,
+     "col": 2
+    }
+   },
+   {
+    "ms": 10486.308749997988,
+    "usage": {
+     "prompt_tokens": 3419,
+     "completion_tokens": 3,
+     "total_tokens": 3422
+    },
+    "answer": {
+     "action": "plan",
+     "row": 3,
+     "col": 16
+    }
+   },
+   {
+    "ms": 10079.344499972649,
+    "usage": {
+     "prompt_tokens": 3416,
+     "completion_tokens": 3,
+     "total_tokens": 3419
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   }
+  ]
+ },
+ "rss_mb_after": 6933.5,
+ "footprint_mb_after": 9479.0
+}
