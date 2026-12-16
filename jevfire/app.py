@@ -9,7 +9,12 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, HTTPException
 
-from .core import BackendError, DecisionEngine, build_prompts
+from .core import (
+    BackendError,
+    DecisionEngine,
+    PrefillUnsupportedError,
+    build_prompts,
+)
 from .models import DecisionRequest
 
 BACKENDS = ("vllm", "llamacpp", "mlx", "mlxvlm")
@@ -233,8 +238,21 @@ async def health():
 
 @app.post("/v1/decisions")
 async def decisions(request: DecisionRequest):
+    return await _backend_call(app.state.engine.classify, request)
+
+
+@app.post("/v1/prefill")
+async def prefill(request: DecisionRequest):
+    """Cache each field's prompt up to its query; answer once it is cached."""
     try:
-        return await app.state.engine.classify(request)
+        return await _backend_call(app.state.engine.prefill, request)
+    except PrefillUnsupportedError as exc:
+        raise HTTPException(501, str(exc)) from exc
+
+
+async def _backend_call(method, request: DecisionRequest):
+    try:
+        return await method(request)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     except httpx.TimeoutException as exc:

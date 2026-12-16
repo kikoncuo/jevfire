@@ -81,7 +81,7 @@ async def run(args) -> dict:
         await backend.connect()
 
         def prompts(url, phrase):
-            request = screen_request(url, phrase, args.rows, args.cols)
+            request = screen_request(url, phrase, args.rows, args.cols, late=False)
             return [backend.render(c) for c in build_messages(request, labels)]
 
         async def prime(url):

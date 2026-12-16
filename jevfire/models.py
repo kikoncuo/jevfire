@@ -88,6 +88,9 @@ class DecisionRequest(BaseModel):
         },
     )
     context: str = Field(min_length=1, max_length=100000)
+    # Rendered after each field definition, so everything before it is a
+    # prefix the server can compute (``/v1/prefill``) before the query exists.
+    query: str | None = Field(default=None, min_length=1, max_length=100000)
     images: list[ImageInput] | None = Field(default=None, min_length=1, max_length=8)
     fields: dict[str, DecisionField] = Field(
         alias="schema", min_length=1, max_length=64

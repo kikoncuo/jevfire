@@ -112,6 +112,68 @@ min from the external disk. During the run the Mac's free memory went down to
 | Answer cell inside the hand-marked box | 16 / 24 | 20 / 24 |
 | Action as expected | 24 / 24 | 24 / 24 |
 
+### Late query and prefill (llama.cpp, 3 and 5 fields)
+
+`run_late_context_bench.py`, 16 Dec 2026. Same server and weights as above,
+started with `-np 5 --cache-ram 0` (one slot per field; the host-RAM prompt
+cache grew swap by 2.4 GB in a first try and was turned off). Grid 20 x 32,
+screenshots 1280 px wide, a screenshot the server has not seen in every
+decision, 20 decisions per row after 2 warmup. Fields: `action`, `row`, `col`,
+plus `drop_row`, `drop_col` for 5.
+
+- **late**: `POST /v1/prefill` with the request without `query` (before the
+  key), then the decision with the phrase as `query` (after the key).
+- **current**: the phrase at the end of the context, before each field
+  definition. Before the key every slot gets the shared prompt up to the
+  phrase; after the key, the decision.
+- **cold**: the late decision with no prefill (3 decisions).
+
+Tokens the server computed per field (`timings.prompt_n`), min-max. Field `i`
+runs in slot `i`:
+
+| field (slot) | cold decision | prefill, before the key | late, after the key | current, after the key |
+|---|---|---|---|---|
+| action (0) | 1137-1141 | 1124-2350 | 13-19 | 95-101 |
+| row (1) | 1207-1211 | 1194-2420 | 13-19 | 165-171 |
+| col (2) | 1291-1295 | 1278-2504 | 13-19 | 249-255 |
+| drop_row (3) | 1214-1218 | 1201-2427 | 13-19 | 172-178 |
+| drop_col (4) | 1298-1302 | 1285-2511 | 13-19 | 256-262 |
+
+The same in both runs (3 fields are the first three rows). After a prefill
+every field computes only the query and the end of the chat template (13-19
+tokens; the phrases are 1-6 words). Each field's prefill text tokenizes to a
+prefix of its decision text with the server's own tokenizer (`prefix_check`).
+Some prefills computed about twice the prompt (up to 2511 tokens): not
+explained yet.
+
+After the key, median / p95, 20 decisions:
+
+| | 3 fields | 5 fields |
+|---|---|---|
+| late (prefilled, phrase as `query`) | **1.80 / 2.71 s** | **2.04 / 2.71 s** |
+| current order (shared prefix primed) | 2.35 / 3.13 s | 3.79 / 5.45 s |
+| cold, no prefill (n=3) | 9.36 / 9.93 s | 16.41 / 17.85 s |
+| prefill, before the key | 11.8 / 22.8 s | 18.9 / 34.6 s |
+| current order prime, before the key | 11.2 / 20.8 s | 17.2 / 36.3 s |
+
+What limits the late row (5 fields): the slowest field's first call takes
+0.5 s on the wire (0.41 s of it computing). Then 1-3 fields per decision (41
+over 20 decisions) do not have every label among the top 1024 logprobs and
+are scored again over the whole vocabulary. That second call takes 0.92 s
+median, mostly sending back the logprob of every token in the vocabulary, and
+it starts only after the first. Removing it is the next lever.
+
+The whole run was memory-bound: the weights are memory-mapped from a USB disk,
+and with 34% of memory free the server read back 1.2 GB of pages in 30 s. The
+same 13 tokens took 0.14 s right after loading and 0.4-0.8 s during the runs
+(inferred from the page-in rate; not profiled). Prefill timings are inflated
+the most, because five slots process the screenshot at once.
+
+Answers: the late and current orders give the same cell in 7/20 (3 fields) and
+6/20 (5 fields) decisions; inside the box 5 vs 6 and 6 vs 6 of 20. With a
+20 x 32 grid both are far below the 9 x 16 grid above (20/24), so this run says
+nothing for or against either order on accuracy.
+
 ### Both backends side by side
 
 | | llama.cpp | MLX |
@@ -140,6 +202,12 @@ DECISION_MODEL=qwen4-35b-a3b DECISION_TOKENIZER=<MLX model folder> DECISION_MAX_
 DECISION_TOKENIZER=<MLX model folder> \
   python benchmarks/screen/run_prefix_bench.py --cases /tmp/screens \
   --server-pid <pid> --out benchmarks/screen/results/<name>-prefix.json
+
+# llama.cpp, -np 5 --cache-ram 0: prefill + late query vs the current order
+DECISION_BACKEND=llamacpp DECISION_BACKEND_URL=http://127.0.0.1:8081 \
+DECISION_MODEL=qwen4-35b-a3b DECISION_TOKENIZER=<MLX model folder> DECISION_MAX_IMAGES=1 \
+  python benchmarks/screen/run_late_context_bench.py --cases /tmp/screens \
+  --fields 5 --out benchmarks/screen/results/<name>-late-context-5f.json
 ```
 
 For MLX: `APC_ENABLED=1 mlx_vlm.server --port 8082 --model <folder>

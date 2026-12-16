@@ -19,8 +19,12 @@ Every field gets its own prompt:
 Shared system instructions
 Shared user context
 Selected field definition: name, description, label → value options
+Query, when the request has one
 Assistant response prefix supplied by the model's chat template
 ```
+
+Everything above the query is known before the query is, so it can be computed
+ahead of time with `POST /v1/prefill` ([API](api.md#late-query-and-prefill)).
 
 The shared prefix contains instructions and context. JEVfire does **not** put
 the entire schema in that prefix: each suffix contains only its selected field.

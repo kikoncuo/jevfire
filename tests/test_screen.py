@@ -21,10 +21,25 @@ def test_grid_keeps_the_aspect_ratio_and_draws_lines():
     assert gridded.getpixel((80, 400)) == (255, 0, 255)  # first column line
 
 
-def test_request_puts_the_phrase_after_the_image_and_reads_back_numbers():
-    request = screen_request("data:image/png;base64,iVBORw0KGgo=", "close it", 9, 16)
-    assert request.context.endswith("\nclose it")
+URL = "data:image/png;base64,iVBORw0KGgo="
+
+
+def test_request_makes_the_phrase_its_query_and_reads_back_numbers():
+    request = screen_request(URL, "close it", 9, 16)
+    assert request.query == "close it"
+    assert "close it" not in request.context
+    assert screen_request(URL, None, 9, 16) == request.model_copy(
+        update={"query": None}
+    )
     assert list(request.fields) == ["action", "row", "col"]
     assert len(request.fields["col"].values) == 16
     result = {"parsed_json": {"action": "click", "row": "row 3", "col": "column 12"}}
     assert screen_answer(result) == {"action": "click", "row": 3, "col": 12}
+
+
+def test_drag_adds_the_drop_cell_and_the_earlier_order_keeps_the_phrase_early():
+    request = screen_request(URL, "move it", 20, 32, drag=True)
+    assert list(request.fields) == ["action", "row", "col", "drop_row", "drop_col"]
+    assert len(request.fields["drop_col"].values) == 32
+    early = screen_request(URL, "move it", 20, 32, late=False)
+    assert early.query is None and early.context.endswith("said:\nmove it")
