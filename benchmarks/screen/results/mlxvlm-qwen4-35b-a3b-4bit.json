@@ -1,0 +1,6726 @@
+{
+ "rows": 9,
+ "cols": 16,
+ "image_width": 1280,
+ "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+ "mode": "mlx_vlm_parallel_categorical_scoring",
+ "rss_mb_loaded": 158.2,
+ "footprint_mb_loaded": 31744.0,
+ "accuracy": {
+  "cases": 24,
+  "hits": 10,
+  "cell_in_box": 16,
+  "action_ok": 24,
+  "decisions": [
+   {
+    "file": "pc_ede36f9b-1154-4f76-b7f8-c15d7d3f9b6e.png",
+    "instruction": "close",
+    "box": [
+     0.9479166666666666,
+     0.14444444444444443,
+     0.99375,
+     0.2074074074074074
+    ],
+    "target_cell": [
+     2,
+     16
+    ],
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 4
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 4407.5,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 4",
+      "col": "column 4"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9985335392616965,
+       "abstained": false,
+       "candidate_probability_mass": 1.0014686144036662,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9985335392616965,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0011691625717980044,
+         "logprob": -6.75
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 8.92666639284239e-06,
+         "logprob": -11.625
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 2.749606822790347e-05,
+         "logprob": -10.5
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0002608754318848388,
+         "logprob": -8.25
+        }
+       ]
+      },
+      "row": {
+       "value": "row 4",
+       "selected_value": "row 4",
+       "probability": 0.5840974290072531,
+       "abstained": false,
+       "candidate_probability_mass": 1.0384066588745449,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.1303297528766745,
+         "logprob": -2.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.037340099372770406,
+         "logprob": -3.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0027049077261982937,
+         "logprob": -5.875
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.5840974290072531,
+         "logprob": -0.5
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.2434880339449877,
+         "logprob": -1.375
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0008781549672869395,
+         "logprob": -7.0
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.00011164487539393279,
+         "logprob": -9.0625
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.0006839077761811124,
+         "logprob": -7.25
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.00036606945325394805,
+         "logprob": -7.875
+        }
+       ]
+      },
+      "col": {
+       "value": "column 4",
+       "selected_value": "column 4",
+       "probability": 0.48382557092672046,
+       "abstained": false,
+       "candidate_probability_mass": 0.9763158070298824,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.08407627740209925,
+         "logprob": -2.5
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.07419705438819581,
+         "logprob": -2.625
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.035048206804889626,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.48382557092672046,
+         "logprob": -0.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.014610266274796332,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.00690140111485385,
+         "logprob": -5.0
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0032599910537065087,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.05099483999887763,
+         "logprob": -3.0
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.00016230539746951077,
+         "logprob": -8.75
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.005374816592538045,
+         "logprob": -5.25
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.012893514733443938,
+         "logprob": -4.375
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0032599910537065087,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.010041479370948835,
+         "logprob": -4.625
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.0025388835854324035,
+         "logprob": -6.0
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.07419705438819581,
+         "logprob": -2.625
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.13861834691412553,
+         "logprob": -2.0
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 4407.457,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6826,
+      "completion_tokens": 6,
+      "total_tokens": 6832
+     }
+    }
+   },
+   {
+    "file": "pc_54779155-8627-4cac-8ea6-98277cfe0647.png",
+    "instruction": "access the personal account interface",
+    "box": [
+     0.8104166666666667,
+     0.007407407407407408,
+     0.85,
+     0.08333333333333333
+    ],
+    "target_cell": [
+     1,
+     14
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 16
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 3899.3,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 16"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9536646405987756,
+       "abstained": false,
+       "candidate_probability_mass": 1.0485866387707652,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9536646405987756,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.00028232739109083254,
+         "logprob": -8.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.0419011000129791,
+         "logprob": -3.125
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.001116626492746246,
+         "logprob": -6.75
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0030353055044080764,
+         "logprob": -5.75
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9867187724217361,
+       "abstained": false,
+       "candidate_probability_mass": 1.0134599928059211,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9867187724217361,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.010961455427051764,
+         "logprob": -4.5
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0008997710536454721,
+         "logprob": -7.0
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0007007424011640766,
+         "logprob": -7.25
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0007007424011640766,
+         "logprob": -7.25
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.283454477374573e-05,
+         "logprob": -11.25
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 1.1937986263813497e-06,
+         "logprob": -13.625
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 4.435499987341662e-06,
+         "logprob": -12.3125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.245185100703231e-08,
+         "logprob": -16.75
+        }
+       ]
+      },
+      "col": {
+       "value": "column 16",
+       "selected_value": "column 16",
+       "probability": 0.834666251083153,
+       "abstained": false,
+       "candidate_probability_mass": 1.0573051221843128,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0008624586663030977,
+         "logprob": -7.0
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.00016982818077611797,
+         "logprob": -8.625
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0008624586663030977,
+         "logprob": -7.0
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0009772937035554335,
+         "logprob": -6.875
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 7.079491843665937e-05,
+         "logprob": -9.5
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 6.247629623908096e-05,
+         "logprob": -9.625
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 5.513513791594655e-05,
+         "logprob": -9.75
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0002470985449894795,
+         "logprob": -8.25
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.085675236964331e-05,
+         "logprob": -11.375
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 6.247629623908096e-05,
+         "logprob": -9.625
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0001030059985239352,
+         "logprob": -9.125
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0005927585947504797,
+         "logprob": -7.375
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0011074188483757889,
+         "logprob": -6.75
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.060463020433153124,
+         "logprob": -2.75
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.09968666787891604,
+         "logprob": -2.25
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.834666251083153,
+         "logprob": -0.125
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3899.282,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6850,
+      "completion_tokens": 6,
+      "total_tokens": 6856
+     }
+    }
+   },
+   {
+    "file": "pc_1f371830-d909-41ac-a340-921a594f05b0.png",
+    "instruction": "undo",
+    "box": [
+     0.0020833333333333333,
+     0.0,
+     0.035416666666666666,
+     0.05555555555555555
+    ],
+    "target_cell": [
+     1,
+     1
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 3540.1,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9981475859586185,
+       "abstained": false,
+       "candidate_probability_mass": 1.0018558518474023,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9981475859586185,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.00013958258399772368,
+         "logprob": -8.875
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.256142341049415e-06,
+         "logprob": -13.0
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.0111328471008099e-05,
+         "logprob": -11.5
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0017004639865716537,
+         "logprob": -6.375
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9687910038900717,
+       "abstained": false,
+       "candidate_probability_mass": 1.032214374395109,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9687910038900717,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.029254953400561348,
+         "logprob": -3.5
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0010010494566626848,
+         "logprob": -6.875
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0007323834278429642,
+         "logprob": -7.1875
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.00020983136521791814,
+         "logprob": -8.4375
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.399883863229498e-07,
+         "logprob": -15.75
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 8.055775425437709e-07,
+         "logprob": -14.0
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 7.64310691935817e-06,
+         "logprob": -11.75
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.189786795311426e-06,
+         "logprob": -13.0
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.6314545521121298,
+       "abstained": false,
+       "candidate_probability_mass": 0.960529396270675,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.6314545521121298,
+         "logprob": -0.5
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.26322941992865034,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.03562422810225316,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.01906827522389838,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.007014826433470995,
+         "logprob": -5.0
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0037547660175924584,
+         "logprob": -5.625
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.001565219345513822,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.004254707304462782,
+         "logprob": -5.5
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0005081523224780836,
+         "logprob": -7.625
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.005463152319497201,
+         "logprob": -5.25
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0033135693804552412,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0033135693804552412,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.006190562599706698,
+         "logprob": -5.125
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.002924214714750907,
+         "logprob": -5.875
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0033135693804552412,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.009007215434229778,
+         "logprob": -4.75
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3540.059,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 5658,
+      "completion_tokens": 5,
+      "total_tokens": 5663
+     }
+    }
+   },
+   {
+    "file": "pc_80ab83db-da70-4a1d-b10e-a438a59b2197.png",
+    "instruction": "set the screen timeout.",
+    "box": [
+     0.31145833333333334,
+     0.32407407407407407,
+     0.5010416666666667,
+     0.387037037037037
+    ],
+    "target_cell": [
+     4,
+     7
+    ],
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 4
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 3545.8,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 4",
+      "col": "column 4"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9913075750210478,
+       "abstained": false,
+       "candidate_probability_mass": 1.0087686457745142,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9913075750210478,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0024572058093292716,
+         "logprob": -6.0
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.0004838525122365043,
+         "logprob": -7.625
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.001160701837528063,
+         "logprob": -6.75
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.004590664819858384,
+         "logprob": -5.375
+        }
+       ]
+      },
+      "row": {
+       "value": "row 4",
+       "selected_value": "row 4",
+       "probability": 0.9733354909762085,
+       "abstained": false,
+       "candidate_probability_mass": 1.0273949827895912,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0006100153387422276,
+         "logprob": -7.375
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.002733899076379614,
+         "logprob": -5.875
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.022890656709412316,
+         "logprob": -3.75
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.9733354909762085,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0004192570022155762,
+         "logprob": -7.75
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 2.492993263396719e-06,
+         "logprob": -12.875
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.824931459924011e-06,
+         "logprob": -12.75
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 5.277666780026139e-06,
+         "logprob": -12.125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 8.530553843709533e-08,
+         "logprob": -16.25
+        }
+       ]
+      },
+      "col": {
+       "value": "column 4",
+       "selected_value": "column 4",
+       "probability": 0.4838467631542213,
+       "abstained": false,
+       "candidate_probability_mass": 0.9762730449236312,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.03971656088769215,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.01461090622461575,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.157082045481369,
+         "logprob": -1.875
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.4838467631542213,
+         "logprob": -0.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.02729676648855967,
+         "logprob": -3.625
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.07420030432154157,
+         "logprob": -2.625
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.010041919201598684,
+         "logprob": -4.625
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.157082045481369,
+         "logprob": -1.875
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.00038936746215214734,
+         "logprob": -7.875
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.007820654537744831,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.006090731878126611,
+         "logprob": -5.125
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.002538994792036134,
+         "logprob": -6.0
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.004743466756162973,
+         "logprob": -5.375
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.0009340439852314554,
+         "logprob": -7.0
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.008861962591415612,
+         "logprob": -4.75
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.004743466756162973,
+         "logprob": -5.375
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3545.788,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 5678,
+      "completion_tokens": 5,
+      "total_tokens": 5683
+     }
+    }
+   },
+   {
+    "file": "pc_f9867d85-5680-44ac-9bea-23acf5c9cc71.png",
+    "instruction": "recycle bin",
+    "box": [
+     0.0,
+     0.0,
+     0.08229166666666667,
+     0.15555555555555556
+    ],
+    "target_cell": [
+     1,
+     1
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 3908.2,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999502666390155,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000497358345146,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999502666390155,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 4.0063304811052876e-05,
+         "logprob": -10.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.139731825768146e-08,
+         "logprob": -17.0
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 6.89327236474749e-07,
+         "logprob": -14.1875
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 8.939331618565589e-06,
+         "logprob": -11.625
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9932324391518006,
+       "abstained": false,
+       "candidate_probability_mass": 1.0068136727934287,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9932324391518006,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.006692347532777213,
+         "logprob": -5.0
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 5.7900151046944834e-05,
+         "logprob": -9.75
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 1.4639450787743298e-05,
+         "logprob": -11.125
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.5429867610397176e-06,
+         "logprob": -13.375
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 5.332419559640244e-07,
+         "logprob": -14.4375
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 1.1177358607678377e-07,
+         "logprob": -16.0
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 4.7058437446640276e-07,
+         "logprob": -14.5625
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.512690993007344e-08,
+         "logprob": -18.0
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.999418760792809,
+       "abstained": false,
+       "candidate_probability_mass": 1.0005815772426865,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.999418760792809,
+         "logprob": 0.0
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.00029587265725266405,
+         "logprob": -8.125
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 7.884739242292388e-06,
+         "logprob": -11.75
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 1.75932312986131e-06,
+         "logprob": -13.25
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 1.0670834186024754e-06,
+         "logprob": -13.75
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 1.552597212748042e-06,
+         "logprob": -13.375
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 8.759154094756941e-08,
+         "logprob": -16.25
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 8.759154094756941e-08,
+         "logprob": -16.25
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 3.2223127135137345e-08,
+         "logprob": -17.25
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 1.973905845909579e-07,
+         "logprob": -15.4375
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 6.472188098533716e-07,
+         "logprob": -14.25
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 2.5345452762964156e-07,
+         "logprob": -15.1875
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 8.846432255489372e-07,
+         "logprob": -13.9375
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 4.448265490440751e-07,
+         "logprob": -14.625
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 4.0042009871258515e-05,
+         "logprob": -10.125
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.00023042585715779212,
+         "logprob": -8.375
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3908.224,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6838,
+      "completion_tokens": 6,
+      "total_tokens": 6844
+     }
+    }
+   },
+   {
+    "file": "pc_09e2a811-2e5f-4cfc-9d6c-97acda34edf7.png",
+    "instruction": "gradient option",
+    "box": [
+     0.778125,
+     0.5592592592592592,
+     0.9583333333333334,
+     0.6074074074074074
+    ],
+    "target_cell": [
+     6,
+     14
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 14
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 3770.2,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 14"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.999062370097084,
+       "abstained": false,
+       "candidate_probability_mass": 1.0009385098778416,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.999062370097084,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0008039784683904569,
+         "logprob": -7.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 6.138451356095864e-06,
+         "logprob": -12.0
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 4.218891805424591e-06,
+         "logprob": -12.375
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0001232940913640549,
+         "logprob": -9.0
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.314852191462044,
+       "abstained": false,
+       "candidate_probability_mass": 1.0311265926109558,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.11582764824666072,
+         "logprob": -2.125
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.314852191462044,
+         "logprob": -1.125
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0902066631558186,
+         "logprob": -2.375
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.2452071332623878,
+         "logprob": -1.375
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.033185176831703085,
+         "logprob": -3.375
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.11582764824666072,
+         "logprob": -2.125
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.07960710082750186,
+         "logprob": -2.5
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.005089111692768915,
+         "logprob": -5.25
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.0001973262744542685,
+         "logprob": -8.5
+        }
+       ]
+      },
+      "col": {
+       "value": "column 14",
+       "selected_value": "column 14",
+       "probability": 0.5169773346290641,
+       "abstained": false,
+       "candidate_probability_mass": 1.0353673027136578,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.00022268413053817045,
+         "logprob": -8.375
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.0001530484154757739,
+         "logprob": -8.75
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.00028593208350402176,
+         "logprob": -8.125
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.0011308833278029392,
+         "logprob": -6.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.0009980010339706534,
+         "logprob": -6.875
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0008807328212553252,
+         "logprob": -7.0
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.00032400349810475683,
+         "logprob": -8.0
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0005341914591065613,
+         "logprob": -7.5
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 4.078602121188874e-06,
+         "logprob": -12.375
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00022268413053817045,
+         "logprob": -8.375
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.002712848075425766,
+         "logprob": -5.875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0021127682054953396,
+         "logprob": -6.125
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.31356260382904516,
+         "logprob": -1.125
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.5169773346290641,
+         "logprob": -0.625
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.13071234032782775,
+         "logprob": -2.0
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.029165865430724268,
+         "logprob": -3.5
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3770.204,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6832,
+      "completion_tokens": 6,
+      "total_tokens": 6838
+     }
+    }
+   },
+   {
+    "file": "pc_02a8e358-8282-498b-b82e-c0f2b1b8d26a.png",
+    "instruction": "search for files on disk e:",
+    "box": [
+     0.6395833333333333,
+     0.08333333333333333,
+     0.9989583333333333,
+     0.14444444444444443
+    ],
+    "target_cell": [
+     2,
+     14
+    ],
+    "answer": {
+     "action": "type",
+     "row": 2,
+     "col": 15
+    },
+    "expected_action": "type",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 3592.1,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "type",
+      "row": "row 2",
+      "col": "column 15"
+     },
+     "fields": {
+      "action": {
+       "value": "type",
+       "selected_value": "type",
+       "probability": 0.5918262764404103,
+       "abstained": false,
+       "candidate_probability_mass": 1.0248457762988556,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.16956106710808244,
+         "logprob": -1.75
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.015771636047073323,
+         "logprob": -4.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.5918262764404103,
+         "logprob": -0.5
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.21772071984747368,
+         "logprob": -1.5
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.005120300556960244,
+         "logprob": -5.25
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.998177731918128,
+       "abstained": false,
+       "candidate_probability_mass": 1.0018255948050157,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0006255846343898179,
+         "logprob": -7.375
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.998177731918128,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0011687459642304922,
+         "logprob": -6.75
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 2.4256548630162628e-05,
+         "logprob": -10.625
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 2.5566214161662937e-06,
+         "logprob": -12.875
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 7.797254780483856e-07,
+         "logprob": -14.0625
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 6.813165297162657e-08,
+         "logprob": -16.5
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 2.2339508969496732e-07,
+         "logprob": -15.3125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 5.306098468625198e-08,
+         "logprob": -16.75
+        }
+       ]
+      },
+      "col": {
+       "value": "column 15",
+       "selected_value": "column 15",
+       "probability": 0.31911609481556197,
+       "abstained": false,
+       "candidate_probability_mass": 1.0173490859055152,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.010919552287555735,
+         "logprob": -4.5
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.004551946620575561,
+         "logprob": -5.375
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.010919552287555735,
+         "logprob": -4.5
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.00584481515622489,
+         "logprob": -5.125
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.0013041545418464298,
+         "logprob": -6.625
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.0018975336617218892,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0006980636230782493,
+         "logprob": -7.25
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0031285041099503802,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0018975336617218892,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00963647107137847,
+         "logprob": -4.625
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.023116692374158462,
+         "logprob": -3.75
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.043187667077225836,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.03363458893877061,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.24852786453304837,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.31911609481556197,
+         "logprob": -1.125
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.28161896523962554,
+         "logprob": -1.25
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3592.121,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 5688,
+      "completion_tokens": 5,
+      "total_tokens": 5693
+     }
+    }
+   },
+   {
+    "file": "pc_6a8d5384-ca12-4ae2-b14c-4c9dc08d4896.png",
+    "instruction": "input a url",
+    "box": [
+     0.050520833333333334,
+     0.030555555555555555,
+     0.8583333333333333,
+     0.06296296296296296
+    ],
+    "target_cell": [
+     1,
+     8
+    ],
+    "answer": {
+     "action": "type",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "type",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 3604.0,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "type",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "type",
+       "selected_value": "type",
+       "probability": 0.8592897767790887,
+       "abstained": false,
+       "candidate_probability_mass": 1.0270073337687027,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.0004752597449643348,
+         "logprob": -7.625
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.008424180547350528,
+         "logprob": -4.75
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.8592897767790887,
+         "logprob": -0.125
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.13177635522814313,
+         "logprob": -2.0
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 3.4427700453376725e-05,
+         "logprob": -10.25
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9862284827122696,
+       "abstained": false,
+       "candidate_probability_mass": 1.0139638202801209,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9862284827122696,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.010956008800366564,
+         "logprob": -4.5
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.001680158366332959,
+         "logprob": -6.375
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0006180957208860924,
+         "logprob": -7.375
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.00020066630084930777,
+         "logprob": -8.5
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 4.4774703844899046e-05,
+         "logprob": -10.0
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 1.3655513146835022e-05,
+         "logprob": -11.1875
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 3.077317391364003e-05,
+         "logprob": -10.375
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.00022738470839003548,
+         "logprob": -8.375
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.4387374724314491,
+       "abstained": false,
+       "candidate_probability_mass": 0.950139994581022,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.4387374724314491,
+         "logprob": -0.875
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.052399718622326036,
+         "logprob": -3.0
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.26610772859450016,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.16140249617905258,
+         "logprob": -1.875
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.017011697939621415,
+         "logprob": -4.125
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.019276779204322123,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0037958228856644397,
+         "logprob": -5.625
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.010318116374150622,
+         "logprob": -4.625
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.001087521464774551,
+         "logprob": -6.875
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0012323232654862515,
+         "logprob": -6.75
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.00803575711201039,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.002031757580185824,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0029561898357558253,
+         "logprob": -5.875
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.00024265883860000056,
+         "logprob": -8.375
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.009105705740695321,
+         "logprob": -4.75
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.006258253931405303,
+         "logprob": -5.125
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3603.962,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 5668,
+      "completion_tokens": 5,
+      "total_tokens": 5673
+     }
+    }
+   },
+   {
+    "file": "pc_01c641cb-aa78-4bae-80ea-dda820dd00eb.png",
+    "instruction": "paste option",
+    "box": [
+     0.11354166666666667,
+     0.26666666666666666,
+     0.16666666666666666,
+     0.40185185185185185
+    ],
+    "target_cell": [
+     4,
+     3
+    ],
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 3902.1,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 4",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9988631582697155,
+       "abstained": false,
+       "candidate_probability_mass": 1.001138135610341,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9988631582697155,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0005524556007554815,
+         "logprob": -7.5
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 4.5348317227778876e-05,
+         "logprob": -10.0
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.00010878495782070126,
+         "logprob": -9.125
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.00043025285448055234,
+         "logprob": -7.75
+        }
+       ]
+      },
+      "row": {
+       "value": "row 4",
+       "selected_value": "row 4",
+       "probability": 0.9551888145229653,
+       "abstained": false,
+       "candidate_probability_mass": 1.046913431978801,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0018439481978743007,
+         "logprob": -6.25
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.0006783506325830858,
+         "logprob": -7.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.04196806754151675,
+         "logprob": -3.125
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.9551888145229653,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0003204301498629589,
+         "logprob": -8.0
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.454750629756083e-08,
+         "logprob": -18.0
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.2756128584565327e-07,
+         "logprob": -15.25
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.3802289682901924e-07,
+         "logprob": -15.75
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 8.82350859183326e-09,
+         "logprob": -18.5
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.6459888970838161,
+       "abstained": false,
+       "candidate_probability_mass": 1.0639335782605523,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.05302599772817895,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.23764603446215066,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.6459888970838161,
+         "logprob": -0.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.06008632729801103,
+         "logprob": -2.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.0018144498638569618,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.00024555908624371525,
+         "logprob": -8.25
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0001159938990631773,
+         "logprob": -9.0
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.00021670513301158225,
+         "logprob": -8.375
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.4601477006618074e-06,
+         "logprob": -13.375
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.00014893911457783206,
+         "logprob": -8.75
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 4.8353451033861135e-05,
+         "logprob": -9.875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 2.932785055495031e-05,
+         "logprob": -10.375
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 2.015671725640121e-05,
+         "logprob": -10.75
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 1.569806718343416e-05,
+         "logprob": -11.0
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0004048584887037005,
+         "logprob": -7.75
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.00019124160865690407,
+         "logprob": -8.5
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 3902.083,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6832,
+      "completion_tokens": 6,
+      "total_tokens": 6838
+     }
+    }
+   },
+   {
+    "file": "pc_17b94559-9897-4b8e-ae34-c47ce5b5d46f.png",
+    "instruction": "switch to home",
+    "box": [
+     0.0033444816053511705,
+     0.05825242718446602,
+     0.2525083612040134,
+     0.09816612729234088
+    ],
+    "target_cell": [
+     1,
+     3
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 5399.0,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 1"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999789315985912,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000210688452957,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999789315985912,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 6.144082904596009e-06,
+         "logprob": -12.0
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 8.315112001227308e-07,
+         "logprob": -14.0
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.8738394154339779e-06,
+         "logprob": -13.1875
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.2218967888590084e-05,
+         "logprob": -11.3125
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9791431423582687,
+       "abstained": false,
+       "candidate_probability_mass": 1.021301132326268,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9791431423582687,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.020321467603219595,
+         "logprob": -3.875
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0003722006623096806,
+         "logprob": -7.875
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.00013692497165412602,
+         "logprob": -8.875
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 2.0998124488261264e-05,
+         "logprob": -10.75
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 2.2131860383162315e-06,
+         "logprob": -13.0
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 8.6669610548717e-07,
+         "logprob": -13.9375
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.953129823657546e-06,
+         "logprob": -13.125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 2.3326809224967539e-07,
+         "logprob": -15.25
+        }
+       ]
+      },
+      "col": {
+       "value": "column 1",
+       "selected_value": "column 1",
+       "probability": 0.6487257990620219,
+       "abstained": false,
+       "candidate_probability_mass": 1.0594449608520402,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.6487257990620219,
+         "logprob": -0.375
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.14475029143712703,
+         "logprob": -1.875
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.05325065632329371,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.008166252634929387,
+         "logprob": -4.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.0043710800510192716,
+         "logprob": -5.375
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.008166252634929387,
+         "logprob": -4.75
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.00033706150085329356,
+         "logprob": -7.9375
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.00024659946194048143,
+         "logprob": -8.25
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 4.85583131551531e-05,
+         "logprob": -9.875
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 9.071887225184267e-05,
+         "logprob": -9.25
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0003588000999728684,
+         "logprob": -7.875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0011051821133299033,
+         "logprob": -6.75
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0014190819235842676,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.0009753197918055368,
+         "logprob": -6.875
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.028503022373179993,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.09948532340660608,
+         "logprob": -2.25
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5398.942,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 8998,
+      "completion_tokens": 6,
+      "total_tokens": 9004
+     }
+    }
+   },
+   {
+    "file": "pc_44159aab-93c3-4ef6-8841-67a11225ca3f.png",
+    "instruction": "log in use google",
+    "box": [
+     0.013157894736842105,
+     0.319755600814664,
+     0.9539473684210527,
+     0.43584521384928715
+    ],
+    "target_cell": [
+     4,
+     8
+    ],
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 2
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 6888.6,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 4",
+      "col": "column 2"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999583295245194,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000416722119816,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999583295245194,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 4.006362785295843e-05,
+         "logprob": -10.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.6994660106431813e-07,
+         "logprob": -15.125
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 6.893327947177614e-07,
+         "logprob": -14.1875
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 6.475682319835851e-07,
+         "logprob": -14.25
+        }
+       ]
+      },
+      "row": {
+       "value": "row 4",
+       "selected_value": "row 4",
+       "probability": 0.999976639807571,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000233607381404,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 1.300699380109144e-05,
+         "logprob": -11.25
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 5.4221217058688165e-06,
+         "logprob": -12.125
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 1.5534638778911729e-06,
+         "logprob": -13.375
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.999976639807571,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 3.288683055302803e-06,
+         "logprob": -12.625
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 6.023433126042515e-08,
+         "logprob": -16.625
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 1.5229623969455103e-08,
+         "logprob": -18.0
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.1860843073294672e-08,
+         "logprob": -18.25
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.6051905567493501e-09,
+         "logprob": -20.25
+        }
+       ]
+      },
+      "col": {
+       "value": "column 2",
+       "selected_value": "column 2",
+       "probability": 0.42910383281337217,
+       "abstained": false,
+       "candidate_probability_mass": 0.9714712099992171,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.10849443964680051,
+         "logprob": -2.25
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.42910383281337217,
+         "logprob": -0.875
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.42910383281337217,
+         "logprob": -0.875
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.021363821861191817,
+         "logprob": -3.875
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.005401620084228346,
+         "logprob": -5.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.001987144978006363,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0015475900649477652,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0004719883028374975,
+         "logprob": -7.6875
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.5172039133612988e-05,
+         "logprob": -11.125
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0002862753766966736,
+         "logprob": -8.1875
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0004719883028374975,
+         "logprob": -7.6875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.00016311479278513974,
+         "logprob": -8.75
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.000184833275116797,
+         "logprob": -8.625
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.00019675399718547068,
+         "logprob": -8.5625
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0009386608230574852,
+         "logprob": -7.0
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.00026893082843070366,
+         "logprob": -8.25
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 6888.542,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 11884,
+      "completion_tokens": 6,
+      "total_tokens": 11890
+     }
+    }
+   },
+   {
+    "file": "pc_57bf0c6a-5cdb-43c9-a807-7b1d83f5ab08.png",
+    "instruction": "get start",
+    "box": [
+     0.5863874345549738,
+     0.8383685800604229,
+     0.7120418848167539,
+     0.8836858006042296
+    ],
+    "target_cell": [
+     8,
+     11
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 8
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 4862.2,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 8"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999994271213548,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000005728789734,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999994271213548,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 2.873684711970149e-07,
+         "logprob": -15.0625
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 9.237444370032947e-09,
+         "logprob": -18.5
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.6373761925724203e-07,
+         "logprob": -15.625
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.1253511025026069e-07,
+         "logprob": -16.0
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.3619602412358753,
+       "abstained": false,
+       "candidate_probability_mass": 1.0163531771206598,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.15088747720490708,
+         "logprob": -1.875
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.3619602412358753,
+         "logprob": -1.0
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.033667546953123476,
+         "logprob": -3.375
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.02622031193118585,
+         "logprob": -3.625
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0297115059037529,
+         "logprob": -3.5
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0018993930256573882,
+         "logprob": -6.25
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.09151788109146723,
+         "logprob": -2.375
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.13315773127213426,
+         "logprob": -2.0
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.1709779113818965,
+         "logprob": -1.75
+        }
+       ]
+      },
+      "col": {
+       "value": "column 8",
+       "selected_value": "column 8",
+       "probability": 0.27916499940915257,
+       "abstained": false,
+       "candidate_probability_mass": 1.0262919687875345,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0018809989700185959,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.013898806911498177,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.04281133922865507,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.04281133922865507,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.029423774462537997,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.05497084769203408,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.04851160282066963,
+         "logprob": -3.0
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.27916499940915257,
+         "logprob": -1.25
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.04281133922865507,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.13186820841684882,
+         "logprob": -2.0
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.09063160585827364,
+         "logprob": -2.375
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.029423774462537997,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.013898806911498177,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.05497084769203408,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.10269906397726508,
+         "logprob": -2.25
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.020222644729665964,
+         "logprob": -3.875
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 4862.183,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6863,
+      "completion_tokens": 5,
+      "total_tokens": 6868
+     }
+    }
+   },
+   {
+    "file": "pc_85012b9e-3058-4501-a9c7-6415d31c7699.png",
+    "instruction": "change adapter options",
+    "box": [
+     0.2753743760399334,
+     0.6362660944206009,
+     0.6364392678868552,
+     0.6963519313304721
+    ],
+    "target_cell": [
+     6,
+     8
+    ],
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 6
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 5455.9,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 7",
+      "col": "column 6"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999800597332835,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000199406643386,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999800597332835,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.892512903440622e-05,
+         "logprob": -10.875
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 1.2751651638468261e-07,
+         "logprob": -15.875
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 7.338068864222232e-07,
+         "logprob": -14.125
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.5381427936399032e-07,
+         "logprob": -15.6875
+        }
+       ]
+      },
+      "row": {
+       "value": "row 7",
+       "selected_value": "row 7",
+       "probability": 0.9997536604716256,
+       "abstained": false,
+       "candidate_probability_mass": 1.00024640022649,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 3.119519847964822e-05,
+         "logprob": -10.375
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 1.4735568367903174e-05,
+         "logprob": -11.125
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 7.409509094731437e-06,
+         "logprob": -11.8125
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.00010888194132006453,
+         "logprob": -9.125
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 2.282289475580316e-05,
+         "logprob": -10.6875
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 5.828030345089861e-05,
+         "logprob": -9.75
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.9997536604716256,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 2.901605452409746e-06,
+         "logprob": -12.75
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.1250745285739325e-07,
+         "logprob": -16.0
+        }
+       ]
+      },
+      "col": {
+       "value": "column 6",
+       "selected_value": "column 6",
+       "probability": 0.3236480944490642,
+       "abstained": false,
+       "candidate_probability_mass": 1.0031032869542928,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.018258976046570115,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.03010396218918428,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.2520573893964992,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.11906348012212392,
+         "logprob": -2.125
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.03865425259391936,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.3236480944490642,
+         "logprob": -1.125
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.03010396218918428,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.04963304279366052,
+         "logprob": -3.0
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0002951288605141864,
+         "logprob": -8.125
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.009773325601981143,
+         "logprob": -4.625
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.011074628787203342,
+         "logprob": -4.5
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.008624929571699086,
+         "logprob": -4.75
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.007611473632034724,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.006717101904374964,
+         "logprob": -5.0
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0818310533834778,
+         "logprob": -2.5
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.01254919847850881,
+         "logprob": -4.375
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5455.877,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 8998,
+      "completion_tokens": 6,
+      "total_tokens": 9004
+     }
+    }
+   },
+   {
+    "file": "pc_66906e9c-dc3c-49e9-aaf0-0e7d5efc97db.png",
+    "instruction": "choose the ken burns",
+    "box": [
+     0.07388059701492537,
+     0.36764705882352944,
+     0.20671641791044776,
+     0.49480968858131485
+    ],
+    "target_cell": [
+     4,
+     3
+    ],
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 5755.8,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 5",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999995702856842,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000004297145004,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999995702856842,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.2751900435196822e-07,
+         "logprob": -15.875
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 7.194129938903431e-09,
+         "logprob": -18.75
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 4.1399359397946624e-08,
+         "logprob": -17.0
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 2.5360182203858657e-07,
+         "logprob": -15.1875
+        }
+       ]
+      },
+      "row": {
+       "value": "row 5",
+       "selected_value": "row 5",
+       "probability": 0.9993216006416509,
+       "abstained": false,
+       "candidate_probability_mass": 1.0006788598964673,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 1.6690370367146217e-05,
+         "logprob": -11.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 1.2998473511685245e-05,
+         "logprob": -11.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.00015835382505446956,
+         "logprob": -8.75
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0004877641200233954,
+         "logprob": -7.625
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.9993216006416509,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 7.806190098902146e-07,
+         "logprob": -14.0625
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 6.820972891384019e-08,
+         "logprob": -16.5
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 6.079466961829239e-07,
+         "logprob": -14.3125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.135793957478023e-06,
+         "logprob": -13.6875
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.30244019601498945,
+       "abstained": false,
+       "candidate_probability_mass": 0.9473105778769911,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.20786390419654235,
+         "logprob": -1.625
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.23554066148874295,
+         "logprob": -1.5
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.30244019601498945,
+         "logprob": -1.25
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.16188457136054668,
+         "logprob": -1.875
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.03187696213631814,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.02482580307370209,
+         "logprob": -3.75
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.004314077699441394,
+         "logprob": -5.5
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.003576496030929629,
+         "logprob": -5.6875
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 2.9068026888772676e-05,
+         "logprob": -10.5
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0003769599083085684,
+         "logprob": -7.9375
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.005539385415648529,
+         "logprob": -5.25
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0007496742941835552,
+         "logprob": -7.25
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0011611182609386488,
+         "logprob": -6.8125
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.0002433836093218205,
+         "logprob": -8.375
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.019334354874175678,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0002433836093218205,
+         "logprob": -8.375
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5755.775,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 9724,
+      "completion_tokens": 6,
+      "total_tokens": 9730
+     }
+    }
+   },
+   {
+    "file": "pc_15bd214f-b45f-48f8-8125-21d79373a99e.png",
+    "instruction": "do not disturb mode",
+    "box": [
+     0.7617924528301887,
+     0.10076775431861804,
+     0.97562893081761,
+     0.2236084452975048
+    ],
+    "target_cell": [
+     2,
+     14
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 13
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 5322.6,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 13"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999261184966999,
+       "abstained": false,
+       "candidate_probability_mass": 1.00007388696218,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999261184966999,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.4738110261091019e-05,
+         "logprob": -11.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 1.6372561587069354e-07,
+         "logprob": -15.625
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 6.893105896746392e-07,
+         "logprob": -14.1875
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 5.8290356833478e-05,
+         "logprob": -9.75
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.9998253700928039,
+       "abstained": false,
+       "candidate_probability_mass": 1.000174660408127,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 8.480342344591953e-05,
+         "logprob": -9.375
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.9998253700928039,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 8.480342344591953e-05,
+         "logprob": -9.375
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 3.726002386981079e-06,
+         "logprob": -12.5
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 1.2096558683165079e-06,
+         "logprob": -13.625
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 5.601818021715342e-09,
+         "logprob": -19.0
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 6.347691425668609e-09,
+         "logprob": -18.875
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.522732013476321e-08,
+         "logprob": -18.0
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 6.02252194174618e-08,
+         "logprob": -16.625
+        }
+       ]
+      },
+      "col": {
+       "value": "column 13",
+       "selected_value": "column 13",
+       "probability": 0.5121247359468856,
+       "abstained": false,
+       "candidate_probability_mass": 1.0451778462317904,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0004669973108243336,
+         "logprob": -7.625
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.0014384529852005234,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.0034506693277307544,
+         "logprob": -5.625
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.015464827011441721,
+         "logprob": -4.125
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.012044019386574626,
+         "logprob": -4.375
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.007305067024130855,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0016299807749893312,
+         "logprob": -6.375
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.015464827011441721,
+         "logprob": -4.125
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.002371608033602199,
+         "logprob": -6.0
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.007305067024130855,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.061164577336946545,
+         "logprob": -2.75
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.07853687190160238,
+         "logprob": -2.5
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.5121247359468856,
+         "logprob": -0.625
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.14672619343954094,
+         "logprob": -1.875
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.12948541123842305,
+         "logprob": -2.0
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.005020694246534608,
+         "logprob": -5.25
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5322.545,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 7868,
+      "completion_tokens": 5,
+      "total_tokens": 7873
+     }
+    }
+   },
+   {
+    "file": "pc_9b6669c9-230d-486a-ad4c-256eb9015dcb.png",
+    "instruction": "calculator",
+    "box": [
+     0.6977513227513228,
+     0.5733197556008147,
+     0.7576058201058201,
+     0.6909368635437881
+    ],
+    "target_cell": [
+     6,
+     12
+    ],
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 12
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 5550.7,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 7",
+      "col": "column 12"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999958816235128,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000041183934483,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999958816235128,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 3.500852252538999e-06,
+         "logprob": -12.5625
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.5109888145040997e-08,
+         "logprob": -17.5
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.7429717044294966e-07,
+         "logprob": -15.5625
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 4.1811717598396415e-07,
+         "logprob": -14.6875
+        }
+       ]
+      },
+      "row": {
+       "value": "row 7",
+       "selected_value": "row 7",
+       "probability": 0.9875711749391923,
+       "abstained": false,
+       "candidate_probability_mass": 1.0125852448676147,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.0010204549630611398,
+         "logprob": -6.875
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.005182297910994589,
+         "logprob": -5.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0002580114203973261,
+         "logprob": -8.25
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0007947311243211172,
+         "logprob": -7.125
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.0021603031737529193,
+         "logprob": -6.125
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.002773884182849943,
+         "logprob": -5.875
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.9875711749391923,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.00013810356145608653,
+         "logprob": -8.875
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.00010103872397446593,
+         "logprob": -9.1875
+        }
+       ]
+      },
+      "col": {
+       "value": "column 12",
+       "selected_value": "column 12",
+       "probability": 0.2920685066209244,
+       "abstained": false,
+       "candidate_probability_mass": 0.9809506686458481,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0013525455187859176,
+         "logprob": -6.625
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.001967942117713831,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.007783362061825,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.018671314954112804,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.018671314954112804,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.039527174068037296,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.25774955243547415,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.04479015614929963,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0004391072398883273,
+         "logprob": -7.75
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0020948634797774515,
+         "logprob": -6.1875
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.021157371656976426,
+         "logprob": -3.875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.2920685066209244,
+         "logprob": -1.25
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.03078379411678717,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.12175226755448433,
+         "logprob": -2.125
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.08367902815868702,
+         "logprob": -2.5
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.05751169891311347,
+         "logprob": -2.875
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5550.645,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6463,
+      "completion_tokens": 5,
+      "total_tokens": 6468
+     }
+    }
+   },
+   {
+    "file": "pc_e5c3f9ae-de8d-4457-8bdc-7c0aba699f38.png",
+    "instruction": "select input method",
+    "box": [
+     0.2987249544626594,
+     0.0014326647564469914,
+     0.3670309653916211,
+     0.09598853868194843
+    ],
+    "target_cell": [
+     1,
+     6
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 8
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 4462.6,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 8"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9930869591430213,
+       "abstained": false,
+       "candidate_probability_mass": 1.0069611636658127,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9930869591430213,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.0021723689027086084,
+         "logprob": -6.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.0002594524662208058,
+         "logprob": -8.25
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.002789376885499913,
+         "logprob": -5.875
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.001691842602549433,
+         "logprob": -6.375
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.269438545989138,
+       "abstained": false,
+       "candidate_probability_mass": 1.0633400496146534,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.269438545989138,
+         "logprob": -1.25
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.18518222395136286,
+         "logprob": -1.625
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.23777868227231136,
+         "logprob": -1.375
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.06011986591671643,
+         "logprob": -2.75
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.06812473306211224,
+         "logprob": -2.625
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.019518062807115145,
+         "logprob": -3.875
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.010447266180059825,
+         "logprob": -4.5
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.12727375714444047,
+         "logprob": -2.0
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.022116862676743686,
+         "logprob": -3.75
+        }
+       ]
+      },
+      "col": {
+       "value": "column 8",
+       "selected_value": "column 8",
+       "probability": 0.24075868076397614,
+       "abstained": false,
+       "candidate_probability_mass": 1.0501785231686565,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.005662101466835219,
+         "logprob": -5.125
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.02875452387962124,
+         "logprob": -3.5
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.16547086006493908,
+         "logprob": -1.75
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.047408195149186316,
+         "logprob": -3.0
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.036921539506188275,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.053720522995990685,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.047408195149186316,
+         "logprob": -3.0
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.24075868076397614,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.01744050033842934,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.053720522995990685,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.21246879004456237,
+         "logprob": -1.5
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.013582675320725874,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.013582675320725874,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.006416001518251737,
+         "logprob": -5.0
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.036921539506188275,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.01976267597920267,
+         "logprob": -3.875
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 4462.632,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6268,
+      "completion_tokens": 5,
+      "total_tokens": 6273
+     }
+    }
+   },
+   {
+    "file": "pc_afcc8160-1ef9-4413-8d5e-b3aa88b2a879.png",
+    "instruction": "select the interface",
+    "box": [
+     0.3968609865470852,
+     0.44873817034700314,
+     0.7825112107623319,
+     0.4810725552050473
+    ],
+    "target_cell": [
+     5,
+     10
+    ],
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 8
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 5607.1,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 5",
+      "col": "column 8"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9995083757538092,
+       "abstained": false,
+       "candidate_probability_mass": 1.0004918660594715,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9995083757538092,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.00017947192927519464,
+         "logprob": -8.625
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 3.534011824570721e-05,
+         "logprob": -10.25
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.5682082409479868e-05,
+         "logprob": -11.0625
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0002611301162603732,
+         "logprob": -8.25
+        }
+       ]
+      },
+      "row": {
+       "value": "row 5",
+       "selected_value": "row 5",
+       "probability": 0.46774888779396745,
+       "abstained": false,
+       "candidate_probability_mass": 1.009872102462553,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.22094892967568008,
+         "logprob": -1.5
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.09210521707040872,
+         "logprob": -2.375
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.06330292821320715,
+         "logprob": -2.75
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.15185583052643542,
+         "logprob": -1.875
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.46774888779396745,
+         "logprob": -0.75
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.0024545208948954732,
+         "logprob": -6.0
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.0003321832805208629,
+         "logprob": -8.0
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.00022830600729560307,
+         "logprob": -8.375
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.0010231965375892267,
+         "logprob": -6.875
+        }
+       ]
+      },
+      "col": {
+       "value": "column 8",
+       "selected_value": "column 8",
+       "probability": 0.4341712191929872,
+       "abstained": false,
+       "candidate_probability_mass": 0.9601327799971353,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.006193119827124156,
+         "logprob": -5.125
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.007952123266620207,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.027755637440516293,
+         "logprob": -3.625
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.2984012241109453,
+         "logprob": -1.25
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.06658231292436272,
+         "logprob": -2.75
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.10977567557080885,
+         "logprob": -2.25
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.016834645087541015,
+         "logprob": -4.125
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.4341712191929872,
+         "logprob": -0.875
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.006193119827124156,
+         "logprob": -5.125
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.010210728390974295,
+         "logprob": -4.625
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.007952123266620207,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0007396626837849114,
+         "logprob": -7.25
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0010762028546205036,
+         "logprob": -6.875
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.00012074661385753803,
+         "logprob": -9.0625
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.005465409064772313,
+         "logprob": -5.25
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0005760498773403859,
+         "logprob": -7.5
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5607.109,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 8868,
+      "completion_tokens": 5,
+      "total_tokens": 8873
+     }
+    }
+   },
+   {
+    "file": "pc_ed2173e7-c929-4f52-9777-db36a36e0c3e.png",
+    "instruction": "add an people that allowed notifications from",
+    "box": [
+     0.4017991004497751,
+     0.46629986244841815,
+     0.452023988005997,
+     0.5103163686382394
+    ],
+    "target_cell": [
+     5,
+     7
+    ],
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 15
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 6436.6,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 3",
+      "col": "column 15"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.999886885175515,
+       "abstained": false,
+       "candidate_probability_mass": 1.0001131276208959,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.999886885175515,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 4.006076541386853e-05,
+         "logprob": -10.125
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 3.2883878738697306e-06,
+         "logprob": -12.625
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.1477601456964132e-05,
+         "logprob": -11.375
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 5.828806974021249e-05,
+         "logprob": -9.75
+        }
+       ]
+      },
+      "row": {
+       "value": "row 3",
+       "selected_value": "row 3",
+       "probability": 0.5477725602671795,
+       "abstained": false,
+       "candidate_probability_mass": 0.9771599881854489,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.000823542735943347,
+         "logprob": -7.125
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.03968051117578435,
+         "logprob": -3.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.5477725602671795,
+         "logprob": -0.625
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.03501792820560311,
+         "logprob": -3.375
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.3764782078875142,
+         "logprob": -1.0
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 8.680076576198499e-05,
+         "logprob": -9.375
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 5.906866240127942e-06,
+         "logprob": -12.0625
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 3.618394252518218e-05,
+         "logprob": -10.25
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 9.835815344820923e-05,
+         "logprob": -9.25
+        }
+       ]
+      },
+      "col": {
+       "value": "column 15",
+       "selected_value": "column 15",
+       "probability": 0.23269357252042408,
+       "abstained": false,
+       "candidate_probability_mass": 0.9589012611375208,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.019100651580129104,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.014875602407778613,
+         "logprob": -4.25
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.09700111260707144,
+         "logprob": -2.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.181221936494589,
+         "logprob": -1.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.04043607971244623,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.04043607971244623,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.001776637350316561,
+         "logprob": -6.375
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.02452572210418264,
+         "logprob": -3.75
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.03568471509889759,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.04043607971244623,
+         "logprob": -3.25
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0856031814230001,
+         "logprob": -2.5
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.019100651580129104,
+         "logprob": -4.0
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.03568471509889759,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.04582008117424532,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.23269357252042408,
+         "logprob": -1.5
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0856031814230001,
+         "logprob": -2.5
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 6436.616,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 10088,
+      "completion_tokens": 5,
+      "total_tokens": 10093
+     }
+    }
+   },
+   {
+    "file": "pc_1e16b18c-5d91-4155-9e49-4ad5d9453fc7.png",
+    "instruction": "search in emails",
+    "box": [
+     0.8989690721649485,
+     0.0,
+     1.0,
+     0.0791044776119403
+    ],
+    "target_cell": [
+     1,
+     16
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 16
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 7473.0,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 16"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9643187138619811,
+       "abstained": false,
+       "candidate_probability_mass": 1.037001548995269,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9643187138619811,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.00834299159099916,
+         "logprob": -4.75
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.00022233319498493194,
+         "logprob": -8.375
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 0.009453848015290239,
+         "logprob": -4.625
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.017662113336744625,
+         "logprob": -4.0
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.8891150353200697,
+       "abstained": false,
+       "candidate_probability_mass": 0.9925564944100941,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.8891150353200697,
+         "logprob": -0.125
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.07298300645073566,
+         "logprob": -2.625
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.005286871254920498,
+         "logprob": -5.25
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.004665647506830873,
+         "logprob": -5.375
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.009877175849469842,
+         "logprob": -4.625
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.001179660429794541,
+         "logprob": -6.75
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.00031750129741950047,
+         "logprob": -8.0625
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.0022038958291064094,
+         "logprob": -6.125
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.014371206061652857,
+         "logprob": -4.25
+        }
+       ]
+      },
+      "col": {
+       "value": "column 16",
+       "selected_value": "column 16",
+       "probability": 0.9996590257707618,
+       "abstained": false,
+       "candidate_probability_mass": 1.0003410905323196,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.00010887163477120784,
+         "logprob": -9.125
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 8.395279012970231e-06,
+         "logprob": -11.6875
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 3.0884505517698264e-06,
+         "logprob": -12.6875
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 3.7253824793856833e-06,
+         "logprob": -12.5
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 3.926524245236066e-07,
+         "logprob": -14.75
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 1.5529704644316452e-06,
+         "logprob": -13.375
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 2.5101429697422344e-08,
+         "logprob": -17.5
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 1.4588807404505977e-06,
+         "logprob": -13.4375
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 1.8547587219761752e-07,
+         "logprob": -15.5
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 8.761259836662159e-08,
+         "logprob": -16.25
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 3.926524245236066e-07,
+         "logprob": -14.75
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 7.808825891724292e-07,
+         "logprob": -14.0625
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 1.2094546137861286e-06,
+         "logprob": -13.625
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 7.408807725279689e-06,
+         "logprob": -11.8125
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.00020339899154034642,
+         "logprob": -8.5
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.9996590257707618,
+         "logprob": 0.0
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 7472.929,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 14758,
+      "completion_tokens": 6,
+      "total_tokens": 14764
+     }
+    }
+   },
+   {
+    "file": "pc_1d6fb8dc-8ba5-4c0d-a532-188e5d579686.png",
+    "instruction": "next page",
+    "box": [
+     0.9604208416833667,
+     0.6756548536209553,
+     1.0,
+     0.785824345146379
+    ],
+    "target_cell": [
+     7,
+     16
+    ],
+    "answer": {
+     "action": "click",
+     "row": 9,
+     "col": 16
+    },
+    "expected_action": "click",
+    "cell_in_box": false,
+    "hit": false,
+    "action_ok": true,
+    "ms": 4735.7,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 9",
+      "col": "column 16"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999965143453444,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000034856668054,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999965143453444,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.3709543076941624e-06,
+         "logprob": -13.5
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 2.6995690935646357e-07,
+         "logprob": -15.125
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 4.737891309446706e-07,
+         "logprob": -14.5625
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 1.3709543076941624e-06,
+         "logprob": -13.5
+        }
+       ]
+      },
+      "row": {
+       "value": "row 9",
+       "selected_value": "row 9",
+       "probability": 0.3891641318501047,
+       "abstained": false,
+       "candidate_probability_mass": 0.9453066484378355,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.30308133062816495,
+         "logprob": -1.25
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.04647902740979904,
+         "logprob": -3.125
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.007127789707414252,
+         "logprob": -5.0
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0026221672943511137,
+         "logprob": -6.0
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.052667638009464404,
+         "logprob": -3.0
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 0.01175173850369132,
+         "logprob": -4.5
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 0.16222774598946796,
+         "logprob": -1.875
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 0.024878430607542336,
+         "logprob": -3.75
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 0.3891641318501047,
+         "logprob": -1.0
+        }
+       ]
+      },
+      "col": {
+       "value": "column 16",
+       "selected_value": "column 16",
+       "probability": 0.9950694980294517,
+       "abstained": false,
+       "candidate_probability_mass": 1.0049549322738887,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 2.9167872916204957e-05,
+         "logprob": -10.4375
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 1.0080147152180823e-05,
+         "logprob": -11.5
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 1.0080147152180823e-05,
+         "logprob": -11.5
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 2.133967168862501e-05,
+         "logprob": -10.75
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.00019019842341134812,
+         "logprob": -8.5625
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 2.888010512156391e-06,
+         "logprob": -12.75
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 1.1198031981854982e-07,
+         "logprob": -16.0
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 2.3706233891616258e-07,
+         "logprob": -15.25
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 6.444022480878043e-07,
+         "logprob": -14.25
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 1.062439693309344e-06,
+         "logprob": -13.75
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 1.7691209202280045e-05,
+         "logprob": -10.9375
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 3.104903909772048e-05,
+         "logprob": -10.375
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 1.7516669211952359e-06,
+         "logprob": -13.25
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 6.1139183022126575e-06,
+         "logprob": -12.0
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.004608085979592111,
+         "logprob": -5.375
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.9950694980294517,
+         "logprob": 0.0
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 4735.693,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 7792,
+      "completion_tokens": 6,
+      "total_tokens": 7798
+     }
+    }
+   },
+   {
+    "file": "pc_bf63137d-d442-4bb9-a145-e07cb48abb64.png",
+    "instruction": "open a blank document",
+    "box": [
+     0.1425255338904364,
+     0.12681638044914134,
+     0.24744661095636025,
+     0.3513870541611625
+    ],
+    "target_cell": [
+     3,
+     4
+    ],
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 3
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 5071.9,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 2",
+      "col": "column 3"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9999888929012491,
+       "abstained": false,
+       "candidate_probability_mass": 1.0000111072221198,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9999888929012491,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.0129981082680755e-05,
+         "logprob": -11.5
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 3.224150925896252e-08,
+         "logprob": -17.25
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 1.6373589440813308e-07,
+         "logprob": -15.625
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 7.811402645320242e-07,
+         "logprob": -14.0625
+        }
+       ]
+      },
+      "row": {
+       "value": "row 2",
+       "selected_value": "row 2",
+       "probability": 0.7821478476579063,
+       "abstained": false,
+       "candidate_probability_mass": 0.9957206753217771,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.03436517806623641,
+         "logprob": -3.375
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.7821478476579063,
+         "logprob": -0.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.17452077450765835,
+         "logprob": -1.75
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.008688877732025353,
+         "logprob": -4.75
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 0.00023155074842443535,
+         "logprob": -8.375
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 7.923230904742145e-06,
+         "logprob": -11.75
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 2.765479318871076e-05,
+         "logprob": -10.5
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 8.978196842999834e-06,
+         "logprob": -11.625
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 1.2150668127014442e-06,
+         "logprob": -13.625
+        }
+       ]
+      },
+      "col": {
+       "value": "column 3",
+       "selected_value": "column 3",
+       "probability": 0.5020880594033953,
+       "abstained": false,
+       "candidate_probability_mass": 0.9408041953881614,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.03637113703298077,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.3450797402369184,
+         "logprob": -1.125
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.5020880594033953,
+         "logprob": -0.75
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.09886700087714548,
+         "logprob": -2.375
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.005577694513805116,
+         "logprob": -5.25
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.002634716329728593,
+         "logprob": -6.0
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.0015980362336259315,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.0015980362336259315,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.0001157613564957928,
+         "logprob": -9.125
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.0014102620263928376,
+         "logprob": -6.625
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.0009692579710258283,
+         "logprob": -7.0
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0015980362336259315,
+         "logprob": -6.5
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.0003565700807319477,
+         "logprob": -8.0
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.000314671991800283,
+         "logprob": -8.125
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.0007548588668331161,
+         "logprob": -7.25
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.0006661606118687426,
+         "logprob": -7.375
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 5071.919,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 6873,
+      "completion_tokens": 5,
+      "total_tokens": 6878
+     }
+    }
+   },
+   {
+    "file": "pc_3f805781-f2fe-45dc-8bc5-e62d12f1c359.png",
+    "instruction": "turn on auto save",
+    "box": [
+     0.1654970760233918,
+     0.0,
+     0.22280701754385965,
+     0.03915275994865212
+    ],
+    "target_cell": [
+     1,
+     4
+    ],
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 4
+    },
+    "expected_action": "click",
+    "cell_in_box": true,
+    "hit": true,
+    "action_ok": true,
+    "ms": 6524.8,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "click",
+      "row": "row 1",
+      "col": "column 4"
+     },
+     "fields": {
+      "action": {
+       "value": "click",
+       "selected_value": "click",
+       "probability": 0.9988102069793559,
+       "abstained": false,
+       "candidate_probability_mass": 1.0011912103143623,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.9988102069793559,
+         "logprob": 0.0
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 1.6681829223212537e-05,
+         "logprob": -11.0
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 1.0664336632555294e-06,
+         "logprob": -13.75
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 2.5582413674385176e-06,
+         "logprob": -12.875
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 0.0011694865163903426,
+         "logprob": -6.75
+        }
+       ]
+      },
+      "row": {
+       "value": "row 1",
+       "selected_value": "row 1",
+       "probability": 0.9616209183148237,
+       "abstained": false,
+       "candidate_probability_mass": 1.0399108223981162,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 0.9616209183148237,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.037286089342070346,
+         "logprob": -3.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.0006829185479624406,
+         "logprob": -7.25
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.00032258788030391743,
+         "logprob": -8.0
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 4.601468980863332e-06,
+         "logprob": -12.25
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 1.0267265106180675e-06,
+         "logprob": -13.75
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 6.5636429868039e-08,
+         "logprob": -16.5
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 2.2909365074284795e-07,
+         "logprob": -15.25
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 8.156298926755241e-05,
+         "logprob": -9.375
+        }
+       ]
+      },
+      "col": {
+       "value": "column 4",
+       "selected_value": "column 4",
+       "probability": 0.6924327204713401,
+       "abstained": false,
+       "candidate_probability_mass": 0.9925719257217268,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.0003829737150716421,
+         "logprob": -7.875
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.020909656354232146,
+         "logprob": -3.875
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.2547317622558181,
+         "logprob": -1.375
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.6924327204713401,
+         "logprob": -0.375
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.026848530213040414,
+         "logprob": -3.625
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.004665574970968452,
+         "logprob": -5.375
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 5.462826652780336e-06,
+         "logprob": -12.125
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 4.254453674968667e-06,
+         "logprob": -12.375
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 2.719781240437639e-07,
+         "logprob": -15.125
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 1.5651260404372624e-06,
+         "logprob": -13.375
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 2.009661616241291e-06,
+         "logprob": -13.125
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 4.4841611827607153e-07,
+         "logprob": -14.625
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 5.757776931189324e-07,
+         "logprob": -14.375
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 1.649630710036686e-07,
+         "logprob": -15.625
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 7.01440826912917e-06,
+         "logprob": -11.875
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 7.01440826912917e-06,
+         "logprob": -11.875
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 6524.711,
+     "backend_requests": 6,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 10204,
+      "completion_tokens": 6,
+      "total_tokens": 10210
+     }
+    }
+   },
+   {
+    "file": "pc_18a939a5-8f77-4519-9c7a-d62b11e7b878.png",
+    "instruction": "input the email address",
+    "box": [
+     0.15893470790378006,
+     0.18097281831187412,
+     0.8316151202749141,
+     0.24105865522174535
+    ],
+    "target_cell": [
+     2,
+     8
+    ],
+    "answer": {
+     "action": "type",
+     "row": 3,
+     "col": 4
+    },
+    "expected_action": "type",
+    "cell_in_box": true,
+    "hit": false,
+    "action_ok": true,
+    "ms": 6510.5,
+    "raw": {
+     "model": "/Volumes/LaCie/models/huggingface/hub/models--lmstudio-community--Qwen4-35B-A3B-MLX-4bit/snapshots/6a3a6ed7b4200b658fb10b690d869272e93cb598",
+     "mode": "mlx_vlm_parallel_categorical_scoring",
+     "images": 1,
+     "strategy": "batch",
+     "requested_strategy": "auto",
+     "parsed_json": {
+      "action": "type",
+      "row": "row 3",
+      "col": "column 4"
+     },
+     "fields": {
+      "action": {
+       "value": "type",
+       "selected_value": "type",
+       "probability": 0.9667630929295336,
+       "abstained": false,
+       "candidate_probability_mass": 1.0343795779064655,
+       "candidates": [
+        {
+         "value": "click",
+         "label": "A",
+         "probability": 0.00010528897919223478,
+         "logprob": -9.125
+        },
+        {
+         "value": "drag",
+         "label": "B",
+         "probability": 0.03308081389321496,
+         "logprob": -3.375
+        },
+        {
+         "value": "type",
+         "label": "C",
+         "probability": 0.9667630929295336,
+         "logprob": 0.0
+        },
+        {
+         "value": "plan",
+         "label": "D",
+         "probability": 4.672170129773697e-05,
+         "logprob": -9.9375
+        },
+        {
+         "value": "done",
+         "label": "E",
+         "probability": 4.082496761589565e-06,
+         "logprob": -12.375
+        }
+       ]
+      },
+      "row": {
+       "value": "row 3",
+       "selected_value": "row 3",
+       "probability": 0.9945411461870948,
+       "abstained": false,
+       "candidate_probability_mass": 1.005488816459564,
+       "candidates": [
+        {
+         "value": "row 1",
+         "label": "A",
+         "probability": 5.797644168348953e-05,
+         "logprob": -9.75
+        },
+        {
+         "value": "row 2",
+         "label": "B",
+         "probability": 0.005218872963359723,
+         "logprob": -5.25
+        },
+        {
+         "value": "row 3",
+         "label": "C",
+         "probability": 0.9945411461870948,
+         "logprob": 0.0
+        },
+        {
+         "value": "row 4",
+         "label": "D",
+         "probability": 0.0001575963079069451,
+         "logprob": -8.75
+        },
+        {
+         "value": "row 5",
+         "label": "E",
+         "probability": 2.4168176573952704e-05,
+         "logprob": -10.625
+        },
+        {
+         "value": "row 6",
+         "label": "F",
+         "probability": 7.692200828623147e-08,
+         "logprob": -16.375
+        },
+        {
+         "value": "row 7",
+         "label": "G",
+         "probability": 1.1913913706550114e-07,
+         "logprob": -15.9375
+        },
+        {
+         "value": "row 8",
+         "label": "H",
+         "probability": 1.1796372030380338e-08,
+         "logprob": -18.25
+        },
+        {
+         "value": "row 9",
+         "label": "I",
+         "probability": 3.206586373192541e-08,
+         "logprob": -17.25
+        }
+       ]
+      },
+      "col": {
+       "value": "column 4",
+       "selected_value": "column 4",
+       "probability": 0.3767662872968649,
+       "abstained": false,
+       "candidate_probability_mass": 0.9764128415278823,
+       "candidates": [
+        {
+         "value": "column 1",
+         "label": "A",
+         "probability": 0.03504472376471598,
+         "logprob": -3.375
+        },
+        {
+         "value": "column 2",
+         "label": "B",
+         "probability": 0.06547216350275957,
+         "logprob": -2.75
+        },
+        {
+         "value": "column 3",
+         "label": "C",
+         "probability": 0.13860457122300976,
+         "logprob": -2.0
+        },
+        {
+         "value": "column 4",
+         "label": "D",
+         "probability": 0.3767662872968649,
+         "logprob": -1.0
+        },
+        {
+         "value": "column 5",
+         "label": "E",
+         "probability": 0.2016684611563162,
+         "logprob": -1.625
+        },
+        {
+         "value": "column 6",
+         "label": "F",
+         "probability": 0.04499831603469623,
+         "logprob": -3.125
+        },
+        {
+         "value": "column 7",
+         "label": "G",
+         "probability": 0.02408586292168049,
+         "logprob": -3.75
+        },
+        {
+         "value": "column 8",
+         "label": "H",
+         "probability": 0.05777898149669751,
+         "logprob": -2.875
+        },
+        {
+         "value": "column 9",
+         "label": "I",
+         "probability": 0.007819534825978561,
+         "logprob": -4.875
+        },
+        {
+         "value": "column 10",
+         "label": "J",
+         "probability": 0.012892233394571278,
+         "logprob": -4.375
+        },
+        {
+         "value": "column 11",
+         "label": "K",
+         "probability": 0.00886069379175978,
+         "logprob": -4.75
+        },
+        {
+         "value": "column 12",
+         "label": "L",
+         "probability": 0.0032596670805038566,
+         "logprob": -5.75
+        },
+        {
+         "value": "column 13",
+         "label": "M",
+         "probability": 0.003693686709785803,
+         "logprob": -5.625
+        },
+        {
+         "value": "column 14",
+         "label": "N",
+         "probability": 0.001977088024781558,
+         "logprob": -6.25
+        },
+        {
+         "value": "column 15",
+         "label": "O",
+         "probability": 0.012892233394571278,
+         "logprob": -4.375
+        },
+        {
+         "value": "column 16",
+         "label": "P",
+         "probability": 0.004185495381307278,
+         "logprob": -5.5
+        }
+       ]
+      }
+     },
+     "scores_are_calibrated": false,
+     "abstained_fields": [],
+     "elapsed_ms": 6510.461,
+     "backend_requests": 5,
+     "scored_fields": 3,
+     "max_prompt_tokens": null,
+     "cache_block_tokens": null,
+     "usage": {
+      "prompt_tokens": 10873,
+      "completion_tokens": 5,
+      "total_tokens": 10878
+     }
+    }
+   }
+  ]
+ },
+ "cold": {
+  "n": 20,
+  "median_ms": 7166.6,
+  "p95_ms": 10776.6,
+  "min_ms": 4912.6,
+  "max_ms": 12820.4,
+  "runs": [
+   {
+    "ms": 4912.631375016645,
+    "usage": {
+     "prompt_tokens": 5658,
+     "completion_tokens": 5,
+     "total_tokens": 5663
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 5408.0844999989495,
+    "usage": {
+     "prompt_tokens": 5678,
+     "completion_tokens": 5,
+     "total_tokens": 5683
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 4
+    }
+   },
+   {
+    "ms": 5723.314540984575,
+    "usage": {
+     "prompt_tokens": 6838,
+     "completion_tokens": 6,
+     "total_tokens": 6844
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 5696.279834024608,
+    "usage": {
+     "prompt_tokens": 5663,
+     "completion_tokens": 5,
+     "total_tokens": 5668
+    },
+    "answer": {
+     "action": "click",
+     "row": 6,
+     "col": 13
+    }
+   },
+   {
+    "ms": 5675.227832980454,
+    "usage": {
+     "prompt_tokens": 5688,
+     "completion_tokens": 5,
+     "total_tokens": 5693
+    },
+    "answer": {
+     "action": "type",
+     "row": 2,
+     "col": 16
+    }
+   },
+   {
+    "ms": 6929.754042008426,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "type",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 7403.5264159902,
+    "usage": {
+     "prompt_tokens": 6832,
+     "completion_tokens": 6,
+     "total_tokens": 6838
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 3
+    }
+   },
+   {
+    "ms": 10501.612292020582,
+    "usage": {
+     "prompt_tokens": 8998,
+     "completion_tokens": 6,
+     "total_tokens": 9004
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 1
+    }
+   },
+   {
+    "ms": 12820.406167011242,
+    "usage": {
+     "prompt_tokens": 11884,
+     "completion_tokens": 6,
+     "total_tokens": 11890
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 3
+    }
+   },
+   {
+    "ms": 10041.291208006442,
+    "usage": {
+     "prompt_tokens": 6863,
+     "completion_tokens": 5,
+     "total_tokens": 6868
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 8
+    }
+   },
+   {
+    "ms": 9474.415666016284,
+    "usage": {
+     "prompt_tokens": 7468,
+     "completion_tokens": 5,
+     "total_tokens": 7473
+    },
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 6
+    }
+   },
+   {
+    "ms": 10776.596207986586,
+    "usage": {
+     "prompt_tokens": 9724,
+     "completion_tokens": 6,
+     "total_tokens": 9730
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   },
+   {
+    "ms": 8681.67495803209,
+    "usage": {
+     "prompt_tokens": 7868,
+     "completion_tokens": 5,
+     "total_tokens": 7873
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 14
+    }
+   },
+   {
+    "ms": 6808.1457919906825,
+    "usage": {
+     "prompt_tokens": 6463,
+     "completion_tokens": 5,
+     "total_tokens": 6468
+    },
+    "answer": {
+     "action": "click",
+     "row": 7,
+     "col": 12
+    }
+   },
+   {
+    "ms": 6690.3232500189915,
+    "usage": {
+     "prompt_tokens": 6268,
+     "completion_tokens": 5,
+     "total_tokens": 6273
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 11
+    }
+   },
+   {
+    "ms": 9656.831416010391,
+    "usage": {
+     "prompt_tokens": 8868,
+     "completion_tokens": 5,
+     "total_tokens": 8873
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 4
+    }
+   },
+   {
+    "ms": 10440.424708009232,
+    "usage": {
+     "prompt_tokens": 10088,
+     "completion_tokens": 5,
+     "total_tokens": 10093
+    },
+    "answer": {
+     "action": "click",
+     "row": 3,
+     "col": 3
+    }
+   },
+   {
+    "ms": 9834.495582967065,
+    "usage": {
+     "prompt_tokens": 14758,
+     "completion_tokens": 6,
+     "total_tokens": 14764
+    },
+    "answer": {
+     "action": "click",
+     "row": 1,
+     "col": 16
+    }
+   },
+   {
+    "ms": 6593.446500017308,
+    "usage": {
+     "prompt_tokens": 7792,
+     "completion_tokens": 6,
+     "total_tokens": 7798
+    },
+    "answer": {
+     "action": "click",
+     "row": 9,
+     "col": 16
+    }
+   },
+   {
+    "ms": 6061.576333013363,
+    "usage": {
+     "prompt_tokens": 6873,
+     "completion_tokens": 5,
+     "total_tokens": 6878
+    },
+    "answer": {
+     "action": "click",
+     "row": 2,
+     "col": 3
+    }
+   }
+  ]
+ },
+ "warm": {
+  "n": 20,
+  "median_ms": 2985.4,
+  "p95_ms": 3280.7,
+  "min_ms": 2870.6,
+  "max_ms": 3356.7,
+  "prime_ms": 5718.8,
+  "runs": [
+   {
+    "ms": 3263.505292008631,
+    "usage": {
+     "prompt_tokens": 6826,
+     "completion_tokens": 6,
+     "total_tokens": 6832
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   },
+   {
+    "ms": 3021.077500015963,
+    "usage": {
+     "prompt_tokens": 5678,
+     "completion_tokens": 5,
+     "total_tokens": 5683
+    },
+    "answer": {
+     "action": "plan",
+     "row": 1,
+     "col": 15
+    }
+   },
+   {
+    "ms": 3067.2364159836434,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 1
+    }
+   },
+   {
+    "ms": 3356.693042034749,
+    "usage": {
+     "prompt_tokens": 6832,
+     "completion_tokens": 6,
+     "total_tokens": 6838
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 4
+    }
+   },
+   {
+    "ms": 3047.6002499926835,
+    "usage": {
+     "prompt_tokens": 5688,
+     "completion_tokens": 5,
+     "total_tokens": 5693
+    },
+    "answer": {
+     "action": "plan",
+     "row": 4,
+     "col": 16
+    }
+   },
+   {
+    "ms": 2934.7650830168277,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "type",
+     "row": 4,
+     "col": 2
+    }
+   },
+   {
+    "ms": 2946.0682919598185,
+    "usage": {
+     "prompt_tokens": 5663,
+     "completion_tokens": 5,
+     "total_tokens": 5668
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 2
+    }
+   },
+   {
+    "ms": 3031.7060420056805,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 1
+    }
+   },
+   {
+    "ms": 2963.344916992355,
+    "usage": {
+     "prompt_tokens": 5673,
+     "completion_tokens": 5,
+     "total_tokens": 5678
+    },
+    "answer": {
+     "action": "plan",
+     "row": 4,
+     "col": 2
+    }
+   },
+   {
+    "ms": 2914.572290959768,
+    "usage": {
+     "prompt_tokens": 5663,
+     "completion_tokens": 5,
+     "total_tokens": 5668
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 1
+    }
+   },
+   {
+    "ms": 2943.337332981173,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "plan",
+     "row": 4,
+     "col": 4
+    }
+   },
+   {
+    "ms": 3101.5876249875873,
+    "usage": {
+     "prompt_tokens": 5673,
+     "completion_tokens": 5,
+     "total_tokens": 5678
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 2
+    }
+   },
+   {
+    "ms": 3007.545583008323,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "plan",
+     "row": 5,
+     "col": 1
+    }
+   },
+   {
+    "ms": 2895.2589579857886,
+    "usage": {
+     "prompt_tokens": 5663,
+     "completion_tokens": 5,
+     "total_tokens": 5668
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 4
+    }
+   },
+   {
+    "ms": 2933.7664170307107,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   },
+   {
+    "ms": 3113.606458005961,
+    "usage": {
+     "prompt_tokens": 6838,
+     "completion_tokens": 6,
+     "total_tokens": 6844
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 2
+    }
+   },
+   {
+    "ms": 2870.5734999966808,
+    "usage": {
+     "prompt_tokens": 5688,
+     "completion_tokens": 5,
+     "total_tokens": 5693
+    },
+    "answer": {
+     "action": "plan",
+     "row": 8,
+     "col": 2
+    }
+   },
+   {
+    "ms": 2912.274458038155,
+    "usage": {
+     "prompt_tokens": 5668,
+     "completion_tokens": 5,
+     "total_tokens": 5673
+    },
+    "answer": {
+     "action": "plan",
+     "row": 3,
+     "col": 15
+    }
+   },
+   {
+    "ms": 2954.7334579983726,
+    "usage": {
+     "prompt_tokens": 5663,
+     "completion_tokens": 5,
+     "total_tokens": 5668
+    },
+    "answer": {
+     "action": "click",
+     "row": 4,
+     "col": 4
+    }
+   },
+   {
+    "ms": 3280.740958987735,
+    "usage": {
+     "prompt_tokens": 6844,
+     "completion_tokens": 6,
+     "total_tokens": 6850
+    },
+    "answer": {
+     "action": "click",
+     "row": 5,
+     "col": 4
+    }
+   }
+  ]
+ },
+ "rss_mb_after": 303.1,
+ "footprint_mb_after": 32768.0
+}
