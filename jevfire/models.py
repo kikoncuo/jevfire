@@ -1,7 +1,11 @@
 """Validate the restricted classification contract before calling the GPU."""
 
+import base64
+import binascii
 import math
+import re
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -32,6 +36,36 @@ class DecisionField(BaseModel):
         return [True, False] if self.type == "boolean" else list(self.choices or [])
 
 
+IMAGE_MEDIA_TYPES = ("image/png", "image/jpeg", "image/webp", "image/gif")
+_DATA_URL = re.compile(r"data:(image/[a-z]+);base64,(.+)", re.DOTALL)
+
+
+class ImageInput(BaseModel):
+    """One image the model sees in the scoring pass: an HTTP(S) or base64 data URL."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    url: str = Field(min_length=1, max_length=20_000_000)
+
+    @field_validator("url")
+    @classmethod
+    def validate_url(cls, url):
+        if url.startswith("data:"):
+            match = _DATA_URL.fullmatch(url)
+            if match is None or match.group(1) not in IMAGE_MEDIA_TYPES:
+                raise ValueError(
+                    "Use data:image/<png|jpeg|webp|gif>;base64,<data> for inline images"
+                )
+            try:
+                base64.b64decode(match.group(2), validate=True)
+            except (binascii.Error, ValueError) as exc:
+                raise ValueError("Invalid base64 image data") from exc
+            return url
+        parsed = urlsplit(url)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            raise ValueError("Images must be an HTTP(S) URL or a base64 data URL")
+        return url
+
+
 class DecisionRequest(BaseModel):
     """Accept a bounded flat schema, with optional explicit abstention."""
 
@@ -54,6 +88,7 @@ class DecisionRequest(BaseModel):
         },
     )
     context: str = Field(min_length=1, max_length=100000)
+    images: list[ImageInput] | None = Field(default=None, min_length=1, max_length=8)
     fields: dict[str, DecisionField] = Field(
         alias="schema", min_length=1, max_length=64
     )
