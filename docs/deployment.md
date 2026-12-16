@@ -61,6 +61,7 @@ above 128 requested scores, it also probes all 255 labels before becoming ready.
 | `DECISION_VLLM_API_KEY` | unset | Optional upstream bearer token |
 | `DECISION_CACHE_BLOCK_TOKENS` | `0` | Verified cache boundary; zero disables alignment |
 | `DECISION_MAX_SCORE_TOKENS` | `128` | Candidate-score chunk width; at most 256 |
+| `DECISION_MAX_IMAGES` | `0` | Images accepted per decision request; zero rejects images ([details](image-context.md)) |
 
 The HTTP client ignores proxy environment variables and allows four concurrent
 classifications per sidecar process. Each classification can schedule multiple

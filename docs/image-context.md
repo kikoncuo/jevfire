@@ -1,9 +1,141 @@
 # Use images as decision context
 
-An image can inform JEVfire decisions through a **two-stage pipeline**:
-send the image to a vision model, then pass its text observations as JEVfire's
-`context`. The included [Python example](../examples/image_context.py) runs both
-requests and returns the observation, typed decisions, and separate timings.
+JEVfire can decide on an image in **one pass**: the request carries the image,
+the served vision model sees its pixels, and the labels are scored at the
+answer position of that same forward pass. Nothing is generated before the
+scores, so no description text is written or read.
+
+```text
+image(s) + context + field definition → vision model, 1 token → label logprobs → typed fields
+```
+
+When the decision model has no vision, the **two-stage** mode still works: a
+separate vision model writes a text observation, then JEVfire scores that text.
+It costs an extra generation and loses whatever the observation leaves out. The
+[Python example](../examples/image_context.py) runs either mode.
+
+## Single pass
+
+### Request
+
+Add `images` to an ordinary [decision request](api.md#images): one to eight
+`{"url": ...}` objects, each an HTTP(S) URL or a base64 data URL
+(`data:image/png;base64,...`; PNG, JPEG, WebP or GIF).
+
+```json
+{
+  "context": "Spoken command: click the blue button.",
+  "images": [{"url": "data:image/png;base64,iVBORw0KGgo..."}],
+  "schema": {
+    "action": {"type": "enum", "description": "Which action fits the command?",
+               "choices": ["click", "drag", "type"]},
+    "visible": {"type": "boolean", "description": "Is a blue button visible?"}
+  }
+}
+```
+
+The response has the same shape as a text request, plus `images` (how many the
+model saw). Values still come only from each field's declared choices; missing
+or non-finite label scores still fail with 502 and never become a default.
+
+### What the backend receives
+
+The shared layer ([`build_messages`](../jevfire/core.py)) turns each field into
+one OpenAI-style chat conversation: the system instruction, then a user turn with
+the image parts in request order, then the context and that field's definition
+as text. The images and context form a prefix shared by every field. A backend
+with a chat route that accepts image parts and returns label logprobs can score
+these conversations as they are.
+
+On vLLM the sidecar sends all fields in one call to `/v1/chat/completions/batch`
+(vLLM 0.29), which runs the model's processor on the images:
+
+```json
+{
+  "model": "vision",
+  "messages": [
+    [{"role": "system", "content": "You classify fields ..."},
+     {"role": "user", "content": [
+       {"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}},
+       {"type": "text", "text": "{\"context\": \"Spoken command: ...\"}\nSelected field definition: {...}"}
+     ]}],
+    "... one conversation per field ..."
+  ],
+  "max_tokens": 1,
+  "temperature": 0,
+  "logprobs": true,
+  "top_logprobs": 0,
+  "logprob_token_ids": [32, 33, 34],
+  "return_tokens_as_token_ids": true,
+  "add_generation_prompt": true,
+  "chat_template_kwargs": {"enable_thinking": false}
+}
+```
+
+Each returned choice has exactly one position in `logprobs.content`; its
+`top_logprobs` holds the requested label tokens (`token_id:<id>`), which are
+scored exactly like the text path. More than one position, or any missing
+label, is rejected. Text requests keep using `/v1/completions` with token IDs.
+
+### Deployment
+
+Serve a vision model with image input enabled, and tell the sidecar how many
+images a request may carry:
+
+```bash
+vllm serve Qwen/Qwen2.5-VL-3B-Instruct --served-model-name vision \
+  --limit-mm-per-prompt '{"image": 2}'
+
+DECISION_MODEL=vision DECISION_TOKENIZER=Qwen/Qwen2.5-VL-3B-Instruct \
+DECISION_MAX_IMAGES=2 uvicorn jevfire.app:app --port 8010
+```
+
+`DECISION_MAX_IMAGES` defaults to `0`. With a positive value the sidecar
+scores a small gray test image at startup and refuses to start if the backend
+cannot. Keep it at or below the backend's image limit. Use your installed vLLM
+version's options; a model served with a reasoning parser must still return
+logprobs for the answer position.
+
+### Models without vision
+
+Images are never dropped. A request with images gets **422** and is not scored
+when:
+
+- the sidecar runs with `DECISION_MAX_IMAGES=0` (the default): "Model 'X' is
+  served without image input; this deployment cannot score images...";
+- the request has more images than `DECISION_MAX_IMAGES`;
+- the backend itself says the model is not multimodal or allows zero images
+  (vLLM's `is not a multimodal model` and `At most 0 image(s) may be provided`).
+
+Other backend errors stay 502, as for text.
+
+### Limits
+
+- `aligned_prefill` pads text-token prompts and is refused with images; `auto`
+  resolves to `batch`, and `prefill_then_batch` works.
+- The sidecar cannot count image tokens, so the context-window check happens
+  in the backend; `max_prompt_tokens` is `null` and `usage.prompt_tokens`
+  includes image tokens.
+- Remote URLs are fetched by the backend under its own media policy; send a
+  data URL for screenshots the server cannot reach.
+- No latency or accuracy figure is claimed for the single pass yet. The
+  README's text speedups were measured on text only.
+
+### Run the example
+
+```bash
+python examples/image_context.py --single-pass \
+  --image assets/browser-demo.png --endpoint http://127.0.0.1:8010
+```
+
+It sends one request to JEVfire with the image as a data URL and prints the
+typed decision, its token usage and its timing (`mode`:
+`single_pass_image_decisions`). It stops on abstention or any out-of-schema
+value.
+
+## Two stages: vision to text, then decide
+
+Use this when the decision model has no vision.
 
 ```text
 image + task text → vision chat endpoint → text observation
@@ -11,13 +143,7 @@ image + task text → vision chat endpoint → text observation
                           JEVfire /v1/decisions → typed fields
 ```
 
-This is not native image scoring in the same pass. The current
-[`DecisionRequest`](../jevfire/models.py) accepts `context: str`, and the
-[scorer](../jevfire/core.py) sends text-token prompts to `/v1/completions`.
-Putting an image URL or base64 string inside that context does not make the
-scorer see pixels. Do not send a list of image content parts to `/v1/decisions`.
-
-## Requirements
+### Requirements
 
 - A running JEVfire sidecar and its text-scoring backend; use the
   [normal quickstart](../README.md#quickstart).
@@ -50,7 +176,7 @@ The vision URL and JEVfire's backend can point to the same server **if that
 deployment supports both image chat and JEVfire's required text scoring**;
 the pipeline still makes two stages of inference. A second model is optional.
 
-## Run the complete example
+### Run the two-stage example
 
 From the repository root, after installing the package and starting the services:
 
@@ -107,7 +233,7 @@ Example **response shape**, not a recorded inference result:
 }
 ```
 
-## The HTTP payloads
+### The two-stage HTTP payloads
 
 The first request goes to the **vision server**, not JEVfire:
 
@@ -154,7 +280,7 @@ The second request goes to **JEVfire**, using the returned observation:
 
 The Python helper implements a larger three-field version of this request.
 
-## Cost, guarantees, and browser limits
+### Cost, guarantees, and browser limits
 
 Image encoding/transfer, vision processing, image-token prefill, and generation
 of the observation all add latency. Then JEVfire prefills and scores the text.
@@ -179,24 +305,24 @@ embedding entry point. The model family's vision capability does not establish
 that this demo's compiled text-scoring path supports images. This Python helper
 uses a server and does not change the browser demo's local-only behavior.
 
-Native multimodal JEVfire scoring would need a new input contract, a
-multimodal-aware prompt/processor path, candidate-logit support on that path,
-and verified image/prefix cache behavior. That is future work, not an option
-enabled by adding `image_url` to today's decision request.
-
 ## Verification status
 
-CPU tests mock the HTTP responses and cover file/data-URL encoding, both API
-payloads, typed output validation, and failures before scoring. Run:
+CPU tests mock the HTTP boundaries; they check contracts, not a vision model's
+accuracy. Run:
 
 ```bash
-python -m pytest -q tests/test_image_context.py
+python -m pytest -q tests/test_native_images.py tests/test_image_context.py
 ```
 
-On September 16, 2026, a real request using `assets/browser-demo.png` reached
-the existing Qwen3.8-27B vLLM deployment, but returned HTTP 400:
-`At most 0 image(s) may be provided in one prompt. (parameter=image)`.
-The deployment was not reconfigured. Therefore the complete vision-to-decision
-path has **not** been live-validated on that deployment; the example requires
-a vision-enabled endpoint. The error is distinct from an unsupported JSON
-shape or a failed text-classification request.
+`tests/test_native_images.py` covers the request schema, the vLLM payload (one
+batched chat call carrying every image in every field's conversation,
+`max_tokens: 1`, label token IDs), reading the labels from the single scored
+position, and the 422 paths for deployments without vision. The payload was
+also validated against vLLM 0.29.0's own `BatchChatCompletionRequest` model,
+and a choice built with its logprob classes decodes to the expected label.
+
+The single pass has **not** yet run against a live vision model. On September
+16, 2026, a two-stage request reached the existing Qwen3.8-27B vLLM deployment
+and got HTTP 400: `At most 0 image(s) may be provided in one prompt.` That
+deployment serves no images; with this change the sidecar turns that answer
+into a 422 instead of a decision.

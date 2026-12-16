@@ -316,19 +316,19 @@ shows how to assemble fixed nested JSON after scoring.
 
 ## Images as context
 
-Use the [image context example](examples/image_context.py) to send an image to
-a vision-capable vLLM chat endpoint, then score its text observations with JEVfire:
+When the served model has vision, a decision request can carry images, and the
+labels are scored with the pixels in the same pass, with no description step.
+Start the sidecar with `DECISION_MAX_IMAGES` set, then:
 
 ```bash
-python examples/image_context.py --image assets/browser-demo.png \
-  --vision-url http://127.0.0.1:8020 --vision-model vision \
+python examples/image_context.py --single-pass --image assets/browser-demo.png \
   --endpoint http://127.0.0.1:8010
 ```
 
-This requires a running vision-enabled endpoint. The current decision API
-accepts text, so this is a two-stage integration with extra vision processing
-and observation-generation cost. The browser demo uses symbolic text; it does
-not infer from screenshots. [Image payloads, setup, limits, and verification →](docs/image-context.md)
+A text-only deployment answers 422 instead of ignoring the image. The example
+also keeps the two-stage mode (a vision model writes an observation, JEVfire
+scores that text). The browser demo uses symbolic text; it does not infer from
+screenshots. [Image payloads, setup, limits, and verification →](docs/image-context.md)
 
 ## Quickstart
 

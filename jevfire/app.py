@@ -1,6 +1,9 @@
 """Serve categorical decisions beside vLLM, llama.cpp or an MLX server."""
 
+import base64
 import os
+import struct
+import zlib
 from contextlib import asynccontextmanager
 
 import httpx
@@ -25,6 +28,24 @@ def _setting(name: str, backend: str, vllm_default: str | None = None) -> str:
     if backend == "vllm" and vllm_default is not None:
         return vllm_default
     raise RuntimeError(f"{name} is required with DECISION_BACKEND={backend}")
+
+
+def probe_image_url(size: int = 64) -> str:
+    """A gray PNG large enough for vision processors with a minimum patch size."""
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        body = kind + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
+
+    header = struct.pack(">IIBBBBB", size, size, 8, 0, 0, 0, 0)
+    pixels = zlib.compress((b"\x00" + b"\x80" * size) * size)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", header)
+        + chunk(b"IDAT", pixels)
+        + chunk(b"IEND", b"")
+    )
+    return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
 
 
 @asynccontextmanager
@@ -111,6 +132,7 @@ async def _vllm_engine(client, tokenizer, model):
         entry["max_model_len"],
         max_score_tokens=int(os.environ.get("DECISION_MAX_SCORE_TOKENS", "128")),
         cache_block_tokens=int(os.environ.get("DECISION_CACHE_BLOCK_TOKENS", "0")),
+        max_images=int(os.environ.get("DECISION_MAX_IMAGES", "0")),
     )
     if engine.max_score_tokens > 128:
         # Fail startup against a stock backend rather than advertise a
@@ -119,6 +141,23 @@ async def _vllm_engine(client, tokenizer, model):
             [tokenizer.encode("Choose A.", add_special_tokens=False)],
             [label.token_id for label in engine.labels],
             None,
+        )
+    if engine.max_images > 0:
+        # Prove the served model sees images and returns label scores on
+        # the chat route before advertising image input.
+        await engine.classify(
+            DecisionRequest.model_validate(
+                {
+                    "context": "Startup check.",
+                    "images": [{"url": probe_image_url()}],
+                    "schema": {
+                        "gray": {
+                            "type": "boolean",
+                            "description": "Is the image plain gray?",
+                        }
+                    },
+                }
+            )
         )
     return engine
 
@@ -159,6 +198,7 @@ async def health():
         "model": engine.model,
         "max_choices": len(engine.labels),
         "max_score_tokens": engine.max_score_tokens,
+        "max_images": engine.max_images,
     }
 
 

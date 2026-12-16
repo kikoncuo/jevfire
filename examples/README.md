@@ -29,7 +29,16 @@ checks in your application.
 
 ## Image context
 
-With a vision-capable vLLM endpoint and the JEVfire sidecar running:
+Single pass, when the sidecar serves a vision model with `DECISION_MAX_IMAGES` set:
+
+```bash
+python examples/image_context.py --single-pass --image assets/browser-demo.png \
+  --endpoint http://127.0.0.1:8010
+```
+
+The image goes to `/v1/decisions` and the model scores the labels while seeing
+it; nothing is generated first. Two stages, when the decision model has no
+vision:
 
 ```bash
 python examples/image_context.py --image assets/browser-demo.png \
@@ -37,10 +46,8 @@ python examples/image_context.py --image assets/browser-demo.png \
   --endpoint http://127.0.0.1:8010
 ```
 
-Run from the repository root. `--image` accepts a local PNG/JPEG/WebP/GIF,
-an HTTP(S) URL, or an image base64 data URL. The helper obtains a vision-model
-observation, sends that **text** to `/v1/decisions`, and prints typed scene/text
-classifications and timings. Image bytes go only to the vision endpoint.
-
-This is two-stage inference, not native image scoring in JEVfire or a browser
-feature. See [image setup, exact payloads, costs, and verification](../docs/image-context.md).
+Here a vision model writes an observation and only that **text** goes to
+`/v1/decisions`. Run from the repository root. `--image` accepts a local
+PNG/JPEG/WebP/GIF, an HTTP(S) URL, or an image base64 data URL. Both modes print
+typed scene/text classifications and timings. This is not a browser feature. See
+[image setup, exact payloads, costs, and verification](../docs/image-context.md).

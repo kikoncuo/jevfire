@@ -276,3 +276,22 @@ def test_mac_backends_need_explicit_model(monkeypatch):
 
     with pytest.raises(RuntimeError, match="DECISION_MODEL is required"):
         asyncio.run(start())
+
+
+@pytest.mark.parametrize("backend", ["llamacpp", "mlx"])
+async def test_mac_engines_refuse_image_requests_with_a_clear_error(backend, tmp_path):
+    from jevfire.core import ImageInputError
+
+    if backend == "llamacpp":
+        server = FakeLlamaServer(LabelTokenizer())
+        engine = await llama_engine(server)
+    else:
+        server = FakeMlxServer(LabelTokenizer())
+        engine = await mlx_engine(server, tmp_path)
+    calls = len(getattr(server, "calls", []))
+    image = {"url": "data:image/png;base64,iVBORw0KGgo="}
+    with pytest.raises(
+        ImageInputError, match=f"{engine.mode} backend does not score images"
+    ):
+        await engine.classify(request(images=[image]))
+    assert len(getattr(server, "calls", [])) == calls
