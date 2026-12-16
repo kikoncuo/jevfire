@@ -17,7 +17,7 @@ from typing import Protocol, Sequence
 
 import httpx
 
-from .core import BackendError
+from .core import BackendError, cut_at_query
 
 USAGE_KEYS = ("prompt_tokens", "completion_tokens", "total_tokens")
 
@@ -30,6 +30,10 @@ class ScoringBackend(Protocol):
     sets ``supports_images``; one that cannot raises ``ValueError``, so an image
     is never dropped silently. ``images`` (raw bytes per prompt) is refused by
     every backend: images travel inside the conversations.
+
+    A backend may also define ``async prefill(prompts) -> (usage, calls)``:
+    compute and keep each prompt, already cut where its query goes, without
+    scoring it. ``/v1/prefill`` answers 501 on a backend without it.
     """
 
     mode: str
@@ -97,6 +101,10 @@ class LlamaCppBackend:
     the scores are the model's own next-token logprobs. A first pass asks for
     the top ``top_n`` tokens; a prompt whose labels are not all among them is
     scored again over the whole vocabulary. A label still absent fails.
+
+    Field ``i`` of a request always runs in server slot ``i % slots``, so with
+    ``-np`` at least the number of fields each field keeps its own cached
+    prompt between ``prefill`` and the decision, and fields run side by side.
     """
 
     mode = "llamacpp_parallel_categorical_scoring"
@@ -118,6 +126,7 @@ class LlamaCppBackend:
         self.top_n = top_n
         self.n_vocab = 0
         self.max_model_len = 0
+        self.slots = 1
 
     async def connect(self) -> None:
         response = await self.client.get("/v1/models")
@@ -146,6 +155,7 @@ class LlamaCppBackend:
         modalities = props.json().get("modalities") or {}
         # Newer servers pick a random marker per start and publish it here.
         self.media_marker = props.json().get("media_marker") or LLAMACPP_MEDIA_MARKER
+        self.slots = int(props.json().get("total_slots") or 1)
         # Started with --mmproj: the server reports vision and takes
         # multimodal_data. Rendering image turns needs the chat template.
         self.supports_images = bool(modalities.get("vision")) and (
@@ -153,7 +163,10 @@ class LlamaCppBackend:
         )
 
     def render(self, conversation: list[dict]) -> tuple[str, list[str]]:
-        """Chat conversation -> prompt text with media markers, base64 images."""
+        """Chat conversation -> prompt text with media markers, base64 images.
+
+        A prefill conversation's text stops where its query would start.
+        """
         images = []
         messages = []
         for message in conversation:
@@ -182,7 +195,7 @@ class LlamaCppBackend:
             raise ValueError(
                 "The chat template does not mark images the way llama.cpp expects"
             )
-        return text.replace(_QWEN_IMAGE, self.media_marker), images
+        return cut_at_query(text).replace(_QWEN_IMAGE, self.media_marker), images
 
     async def verify_labels(self, labels) -> None:
         """Check every label against the served model's own tokenizer."""
@@ -207,16 +220,17 @@ class LlamaCppBackend:
                 "The served model tokenizes prompts differently from DECISION_TOKENIZER"
             )
 
-    async def _complete(self, prompt, n_probs: int) -> dict:
+    async def _complete(self, prompt, n_probs: int, slot: int, n_predict=1) -> dict:
         response = await self.client.post(
             "/completion",
             json={
                 "prompt": prompt,
-                "n_predict": 1,
+                "n_predict": n_predict,
                 "temperature": 0,
                 "n_probs": n_probs,
                 "post_sampling_probs": False,
                 "cache_prompt": True,
+                "id_slot": slot,
             },
         )
         if response.is_error:
@@ -225,12 +239,12 @@ class LlamaCppBackend:
             )
         return response.json()
 
-    async def _score_one(self, tokens, token_ids):
+    async def _score_one(self, tokens, token_ids, slot):
         wanted = set(token_ids)
         calls = 0
         usage = dict.fromkeys(USAGE_KEYS, 0)
         for n_probs in (min(self.top_n, self.n_vocab), self.n_vocab):
-            data = await self._complete(tokens, n_probs)
+            data = await self._complete(tokens, n_probs, slot)
             calls += 1
             usage["prompt_tokens"] += int(data.get("tokens_evaluated") or 0)
             usage["completion_tokens"] += int(data.get("tokens_predicted") or 0)
@@ -254,20 +268,41 @@ class LlamaCppBackend:
                 break
         raise BackendError("llama.cpp omitted requested candidate token logprobs")
 
+    def _server_prompts(self, prompts):
+        if not any(map(_is_conversation, prompts)):
+            return prompts
+        if not self.supports_images:
+            raise ValueError(
+                "The llama.cpp backend does not score images: start "
+                "llama-server with --mmproj and set DECISION_TOKENIZER"
+            )
+        return [
+            {"prompt_string": text, "multimodal_data": data}
+            for text, data in map(self.render, prompts)
+        ]
+
+    async def prefill(self, prompts):
+        prompts = self._server_prompts(prompts)
+        results = await asyncio.gather(
+            *(
+                self._complete(prompt, 0, i % self.slots, n_predict=0)
+                for i, prompt in enumerate(prompts)
+            )
+        )
+        usage = dict.fromkeys(USAGE_KEYS, 0)
+        usage["prompt_tokens"] = usage["total_tokens"] = sum(
+            int(data.get("tokens_evaluated") or 0) for data in results
+        )
+        return usage, len(results)
+
     async def score(self, prompts, token_ids, cache_salt, images=()):
         _refuse_unsupported("llama.cpp", cache_salt, images)
-        if any(map(_is_conversation, prompts)):
-            if not self.supports_images:
-                raise ValueError(
-                    "The llama.cpp backend does not score images: start "
-                    "llama-server with --mmproj and set DECISION_TOKENIZER"
-                )
-            prompts = [
-                {"prompt_string": text, "multimodal_data": data}
-                for text, data in map(self.render, prompts)
-            ]
+        prompts = self._server_prompts(prompts)
         results = await asyncio.gather(
-            *(self._score_one(prompt, token_ids) for prompt in prompts)
+            *(
+                self._score_one(prompt, token_ids, i % self.slots)
+                for i, prompt in enumerate(prompts)
+            )
         )
         totals = {key: sum(r[1][key] for r in results) for key in USAGE_KEYS}
         return (

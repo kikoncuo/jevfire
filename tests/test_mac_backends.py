@@ -68,8 +68,9 @@ def request(choices=3, **extra):
 
 
 class FakeLlamaServer:
-    def __init__(self, tokenizer, drop=(), vision=False, media_marker=None):
+    def __init__(self, tokenizer, drop=(), vision=False, media_marker=None, slots=1):
         self.tokenizer = tokenizer
+        self.slots = slots
         self.drop = set(drop)
         self.vision = vision
         self.media_marker = media_marker
@@ -81,7 +82,10 @@ class FakeLlamaServer:
             meta = {"n_vocab": VOCAB, "n_ctx": 4096}
             return httpx.Response(200, json={"data": [{"id": "tiny", "meta": meta}]})
         if path == "/props":
-            props = {"modalities": {"vision": self.vision, "audio": False}}
+            props = {
+                "modalities": {"vision": self.vision, "audio": False},
+                "total_slots": self.slots,
+            }
             if self.media_marker:
                 props["media_marker"] = self.media_marker
             return httpx.Response(200, json=props)
@@ -91,6 +95,9 @@ class FakeLlamaServer:
             return httpx.Response(200, json={"tokens": tokens})
         assert path == "/completion"
         self.calls.append(body)
+        assert 0 <= body["id_slot"] < self.slots
+        if body["n_predict"] == 0:
+            return httpx.Response(200, json={"tokens_evaluated": 1})
         assert body["n_predict"] == 1 and body["post_sampling_probs"] is False
         scores = logprobs(logits_for(str(body["prompt"])))
         ranked = sorted(range(VOCAB), key=lambda t: -scores[t])[: body["n_probs"]]

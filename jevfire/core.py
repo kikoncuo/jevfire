@@ -26,6 +26,10 @@ class ImageInputError(ValueError):
     """Reject images the served model cannot see; never score without them."""
 
 
+class PrefillUnsupportedError(RuntimeError):
+    """The backend cannot compute a prompt prefix without scoring it."""
+
+
 # vLLM's own wording for a text-only model and for an image limit of zero.
 NO_IMAGE_INPUT = re.compile(
     r"is not a multimodal model|At most \d+ image\(s\) may be provided", re.I
@@ -85,20 +89,51 @@ def field_definition(name: str, field, labels: list[Label]) -> str:
     return json.dumps(definition, ensure_ascii=False, separators=(",", ":"))
 
 
-def build_messages(request: DecisionRequest, labels: list[Label]) -> list[list[dict]]:
+# Stands where the query will go in a prefill prompt; rendering cuts there.
+# JSON escapes NUL in user data, so the marker cannot come from a request.
+QUERY_MARKER = "\x00JEVFIRE_QUERY\x00"
+
+
+def late_text(request: DecisionRequest, prefill: bool = False) -> str:
+    """What follows a field's definition: the query, or the marker to cut at.
+
+    The text starts with a newline after the definition's closing brace, which
+    BPE pre-tokenizers keep as the end of one piece. The query's own JSON then
+    starts a new piece, so the prefix tokenizes the same with or without it.
+    """
+    if prefill:
+        if request.query is not None:
+            raise ValueError("Prefill takes the request without its query")
+        return "\n" + QUERY_MARKER
+    if request.query is None:
+        return ""
+    return "\n" + json.dumps({"query": request.query}, ensure_ascii=False)
+
+
+def cut_at_query(text: str) -> str:
+    """A rendered prefill prompt ends where the query would start."""
+    return text.split(QUERY_MARKER, 1)[0]
+
+
+def build_messages(
+    request: DecisionRequest, labels: list[Label], prefill: bool = False
+) -> list[list[dict]]:
     """One chat conversation per field, in OpenAI message format.
 
     Images come first in the user turn, so every field shares the image and
-    context prefix; only the selected field's definition differs at the end.
-    Any backend with a chat route that accepts image parts can score these.
+    context prefix; the selected field's definition and then the query, if
+    any, come at the end. Any backend with a chat route that accepts image
+    parts can score these. With ``prefill`` the query is a marker to cut at.
     """
     images = request.images or []
+    late = late_text(request, prefill)
     conversations = []
     for name, field in request.fields.items():
         text = (
             json.dumps({"context": request.context}, ensure_ascii=False)
             + "\nSelected field definition: "
             + field_definition(name, field, labels)
+            + late
         )
         content = (
             [{"type": "image_url", "image_url": {"url": image.url}} for image in images]
@@ -123,8 +158,12 @@ def build_prompts(
     tokenizer,
     labels: list[Label],
     cache_block_tokens: int = 0,
+    prefill: bool = False,
 ):
     """Share instructions/context; append only the selected field's definition.
+
+    The query, if any, follows the definition. With ``prefill`` each prompt
+    stops where the query would start.
 
     Repeating the entire schema in every field prompt causes quadratic prefill
     work when prefixes are too short for the engine's hybrid cache block size.
@@ -133,6 +172,7 @@ def build_prompts(
     if request.images:
         raise ImageInputError("Text-token prompts cannot carry images")
     system = SYSTEM_PROMPT
+    late = late_text(request, prefill)
     prompts = []
     aligned_parts = None
     if request.strategy == "aligned_prefill":
@@ -172,19 +212,22 @@ def build_prompts(
     if aligned_parts is not None:
         prefix, after = aligned_parts
         for name, field in request.fields.items():
-            tail = (
+            tail = cut_at_query(
                 "Selected field definition: "
                 + field_definition(name, field, labels)
+                + late
                 + after
             )
             prompts.append(prefix + tokenizer.encode(tail, add_special_tokens=False))
         return prompts
-    for messages in build_messages(request, labels):
-        rendered = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-            enable_thinking=False,
+    for messages in build_messages(request, labels, prefill):
+        rendered = cut_at_query(
+            tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
         )
         prompts.append(tokenizer.encode(rendered, add_special_tokens=False))
     return prompts
@@ -368,7 +411,67 @@ class DecisionEngine:
         started = time.perf_counter()
         requested_strategy = request.strategy
         if request.images:
-            return await self._classify_images(request, started)
+            self._check_images(request)
+            prompts = build_messages(request, self.labels)
+            request = self._resolve_strategy(request)
+        else:
+            request = self._resolve_strategy(request)
+            prompts = build_prompts(
+                request, self.tokenizer, self.labels, self.cache_block_tokens
+            )
+            if max(map(len, prompts)) + 1 > self.max_model_len:
+                raise ValueError(
+                    "Request exceeds the model context window "
+                    f"({self.max_model_len} tokens)"
+                )
+        return await self._run(request, requested_strategy, prompts, started)
+
+    async def prefill(self, request: DecisionRequest):
+        """Compute and cache each field's prompt up to where its query goes.
+
+        Send the decision's request without ``query``; once this returns, the
+        same request with ``query`` computes only the query and the end of the
+        chat template on a backend that keeps each field's prefix.
+        """
+        started = time.perf_counter()
+        if request.query is not None:
+            raise ValueError("Prefill takes the request without its query")
+        if self.backend is None or not hasattr(self.backend, "prefill"):
+            raise PrefillUnsupportedError(
+                f"The {self.mode.removesuffix('_parallel_categorical_scoring')} "
+                "backend has no prefill; decisions with a query still work"
+            )
+        if request.images:
+            self._check_images(request)
+        request = self._resolve_strategy(request)
+        if request.images:
+            prompts = build_messages(request, self.labels, prefill=True)
+        else:
+            prompts = build_prompts(
+                request,
+                self.tokenizer,
+                self.labels,
+                self.cache_block_tokens,
+                prefill=True,
+            )
+        usage, calls = await self.backend.prefill(prompts)
+        return {
+            "model": self.model,
+            "fields": list(request.fields),
+            "backend_requests": calls,
+            "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
+            "usage": usage,
+        }
+
+    def _resolve_strategy(self, request: DecisionRequest) -> DecisionRequest:
+        if request.images:
+            if request.strategy == "aligned_prefill":
+                raise ValueError(
+                    "aligned_prefill pads text-token prompts; it cannot carry images"
+                )
+            if request.strategy == "auto":
+                return request.model_copy(update={"strategy": "batch"})
+            return request
         if request.strategy == "auto":
             # Padding to a hybrid cache checkpoint costs more than it saves for
             # small schemas. Use it for many fields or genuinely long contexts.
@@ -382,19 +485,12 @@ class DecisionEngine:
                     >= self.cache_block_tokens
                 )
             )
-            request = request.model_copy(
+            return request.model_copy(
                 update={"strategy": "aligned_prefill" if use_alignment else "batch"}
             )
-        prompts = build_prompts(
-            request, self.tokenizer, self.labels, self.cache_block_tokens
-        )
-        if max(map(len, prompts)) + 1 > self.max_model_len:
-            raise ValueError(
-                f"Request exceeds the model context window ({self.max_model_len} tokens)"
-            )
-        return await self._run(request, requested_strategy, prompts, started)
+        return request
 
-    async def _classify_images(self, request: DecisionRequest, started: float):
+    def _check_images(self, request: DecisionRequest) -> None:
         if self.max_images == 0:
             raise ImageInputError(
                 f"Model {self.model!r} is served without image input; this "
@@ -406,15 +502,6 @@ class DecisionEngine:
                 f"This deployment accepts at most {self.max_images} image(s) per "
                 f"request; got {len(request.images)}"
             )
-        if request.strategy == "aligned_prefill":
-            raise ValueError(
-                "aligned_prefill pads text-token prompts; it cannot carry images"
-            )
-        requested_strategy = request.strategy
-        if request.strategy == "auto":
-            request = request.model_copy(update={"strategy": "batch"})
-        prompts = build_messages(request, self.labels)
-        return await self._run(request, requested_strategy, prompts, started)
 
     async def _run(self, request, requested_strategy, prompts, started):
         count = max(len(field.values) for field in request.fields.values())

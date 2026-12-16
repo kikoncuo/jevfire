@@ -7,6 +7,7 @@ The [racing request](../examples/racing-request.json) is a complete example.
 | Parameter | Default | Contract |
 |:--|:--|:--|
 | `context` | required | Nonempty string, at most 100,000 characters; rendered prompt must fit backend token limit |
+| `query` | unset | Nonempty string, at most 100,000 characters, rendered after each field definition; see [Late query and prefill](#late-query-and-prefill) |
 | `images` | unset | 1–8 images the model sees in the scoring pass; see [Images](#images) |
 | `schema` | required | 1–64 independent fields |
 | `strategy` | `auto` | `auto`, `batch`, `prefill_then_batch`, `aligned_prefill` |
@@ -41,8 +42,8 @@ schemes (`file:`, `ftp:`), other media types and extra keys are rejected with 42
 
 With images, the model scores the labels with the pixels in the same pass:
 there is no text description step. Each field becomes one chat conversation
-whose user turn holds the images, in request order, then the context and the
-field definition. The images and context come first, so all fields share that
+whose user turn holds the images, in request order, then the context, the
+field definition and the query, if any. The images and context come first, so all fields share that
 prefix. The backend runs the model's own processor, generates one token, and
 returns the label logprobs at that position. Field values still come only from
 the declared choices.
@@ -58,6 +59,47 @@ Image requests use `batch` or `prefill_then_batch`; `auto` resolves to `batch`.
 context-window check for image requests happens in the backend, because only
 its processor knows how many tokens an image takes; `max_prompt_tokens` is
 `null` and `usage.prompt_tokens` includes the image tokens.
+
+## Late query and prefill
+
+`context` comes before every field definition. `query` comes after it, as
+`{"query": "..."}` on its own line at the end of the user turn, followed only
+by the chat template's end of turn and answer prefix. A request without
+`query` renders exactly as before.
+
+So everything except the query (system prompt, images, context, the field
+definition) is a prefix that does not depend on it. A client that knows the
+screen and the schema before it knows the words, such as a voice agent while
+the user is still talking, sends that request without `query` to
+`POST /v1/prefill`:
+
+```json
+{"context": "...", "images": [{"url": "data:image/png;base64,..."}],
+ "schema": {"action": {...}, "row": {...}, "col": {...}}}
+```
+
+The sidecar computes each field's prompt up to where its query starts and
+answers once the server holds all of them:
+
+```json
+{"model": "qwen4-35b-a3b", "fields": ["action", "row", "col"],
+ "backend_requests": 3, "elapsed_ms": 4620.3,
+ "usage": {"prompt_tokens": 3396, "completion_tokens": 0, "total_tokens": 3396}}
+```
+
+The decision is then the same request with `query` added, sent to
+`/v1/decisions`. Each field's prefill tokens are an exact prefix of that
+field's decision tokens, so the server computes only the query and the end of
+the template. A prefill request that has `query` is refused with 422. Prefill
+does not score or return a decision.
+
+Only the llama.cpp backend implements prefill; the others answer 501 and their
+decisions with `query` work as usual. With llama.cpp, field `i` always runs in
+server slot `i % slots`: start `llama-server` with `-np` at least the number of
+fields, so each field keeps its own prefix and the fields run side by side.
+With fewer slots, fields that share a slot overwrite each other's prefix. A
+prefix stays only until the next request in that slot with a different
+prefix, so prefill once per screen and schema, right before the decision.
 
 ## Response
 
@@ -105,7 +147,8 @@ combined before normalization. The generated token itself is not used.
 
 | HTTP | Meaning |
 |:--|:--|
-| 422 | Invalid schema, unsupported strategy configuration, overlong prompt, or images sent to a deployment without image input |
+| 422 | Invalid schema, unsupported strategy configuration, overlong prompt, images sent to a deployment without image input, or a prefill request with `query` |
+| 501 | `/v1/prefill` on a backend without prefill |
 | 502 | Backend error or missing/nonfinite requested scores |
 | 503 | `/health` could not reach a healthy backend |
 | 504 | Backend scoring timed out |

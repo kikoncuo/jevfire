@@ -102,7 +102,11 @@ async def run(args) -> dict:
             ms, result = await timed(
                 engine,
                 screen_request(
-                    png_data_url(shot), case["instruction"], args.rows, args.cols
+                    png_data_url(shot),
+                    case["instruction"],
+                    args.rows,
+                    args.cols,
+                    late=False,
                 ),
             )
             x1, y1, x2, y2 = case["box"]
@@ -148,7 +152,11 @@ async def run(args) -> dict:
             ms, result = await timed(
                 engine,
                 screen_request(
-                    png_data_url(shot), case["instruction"], args.rows, args.cols
+                    png_data_url(shot),
+                    case["instruction"],
+                    args.rows,
+                    args.cols,
+                    late=False,
                 ),
             )
             if i >= args.warmup:
@@ -166,13 +174,17 @@ async def run(args) -> dict:
         phrases = [c["instruction"] for c in cases]
         prime_ms, _ = await timed(
             engine,
-            screen_request(url, "(the user is still talking)", args.rows, args.cols),
+            screen_request(
+                url, "(the user is still talking)", args.rows, args.cols, late=False
+            ),
         )
         warm = []
         for i in range(args.warmup + args.n):
             ms, result = await timed(
                 engine,
-                screen_request(url, phrases[i % len(phrases)], args.rows, args.cols),
+                screen_request(
+                    url, phrases[i % len(phrases)], args.rows, args.cols, late=False
+                ),
             )
             if i >= args.warmup:
                 warm.append(

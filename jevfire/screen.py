@@ -2,9 +2,11 @@
 
 The model sees the screenshot with a grid drawn on it (row numbers down the
 left edge, column numbers along the top) and answers three independent
-fields: the action, the row and the column of the target cell. The phrase the
-user said comes after the image in the prompt, so the screenshot and system
-prompt form a prefix the server can keep cached while only the phrase changes.
+fields: the action, the row and the column of the target cell (and, with
+``drag``, the row and column where a drag ends). The phrase the user said is
+the request's ``query``, which goes after each field's definition: screenshot,
+grid text and field definitions form a prefix the server can compute while
+the user is still talking (``/v1/prefill``), and only the phrase is left.
 
 Pillow is needed here only: ``pip install jevfire[screen]``.
 """
@@ -68,17 +70,53 @@ def png_data_url(image) -> str:
 
 
 def screen_request(
-    image_url: str, phrase: str, rows: int, cols: int
+    image_url: str,
+    phrase: str | None,
+    rows: int,
+    cols: int,
+    *,
+    drag: bool = False,
+    late: bool = True,
 ) -> DecisionRequest:
-    """Action, row and column for what the user said about the gridded screen."""
+    """Action, row and column for what the user said about the gridded screen.
+
+    ``phrase=None`` gives the request to prefill before the phrase is known.
+    ``late=False`` is the earlier order, with the phrase at the end of the
+    context, before every field definition.
+    """
     grid = (
         f"The screenshot has a magenta grid of {rows} rows and {cols} columns. "
         "Row numbers are on the left edge, column numbers along the top edge. "
-        "The user is looking at this screen and said:"
     )
+    if late:
+        body = {
+            "context": grid + "The user is looking at this screen; the query "
+            "is what they said.",
+            "query": phrase,
+        }
+    else:
+        if phrase is None:
+            raise ValueError("Without a late query the phrase is part of the context")
+        body = {
+            "context": f"{grid}The user is looking at this screen and said:\n{phrase}"
+        }
+    drop = {
+        "drop_row": {
+            "type": "enum",
+            "description": "For drag only: grid row number of the cell where "
+            "the dragged item is dropped.",
+            "choices": [f"row {i}" for i in range(1, rows + 1)],
+        },
+        "drop_col": {
+            "type": "enum",
+            "description": "For drag only: grid column number of the cell "
+            "where the dragged item is dropped.",
+            "choices": [f"column {i}" for i in range(1, cols + 1)],
+        },
+    }
     return DecisionRequest.model_validate(
         {
-            "context": f"{grid}\n{phrase}",
+            **{k: v for k, v in body.items() if v is not None},
             "images": [{"url": image_url}],
             "schema": {
                 "action": {
@@ -96,6 +134,7 @@ def screen_request(
                     "description": "Grid column number of the cell the action applies to.",
                     "choices": [f"column {i}" for i in range(1, cols + 1)],
                 },
+                **(drop if drag else {}),
             },
         }
     )
