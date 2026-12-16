@@ -171,6 +171,23 @@ async def _vllm_engine(client, tokenizer, model, max_images):
             [label.token_id for label in engine.labels],
             None,
         )
+    if engine.max_images > 0:
+        # Prove the served model sees images and returns label scores on
+        # the chat route before advertising image input.
+        await engine.classify(
+            DecisionRequest.model_validate(
+                {
+                    "context": "Startup check.",
+                    "images": [{"url": probe_image_url()}],
+                    "schema": {
+                        "gray": {
+                            "type": "boolean",
+                            "description": "Is the image plain gray?",
+                        }
+                    },
+                }
+            )
+        )
     return engine
 
 

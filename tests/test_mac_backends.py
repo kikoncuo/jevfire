@@ -450,3 +450,20 @@ async def test_mlxvlm_refuses_text_only_prompts(tmp_path):
     backend = MlxVlmBackend(None, str(tmp_path), ChatTokenizer())
     with pytest.raises(ValueError, match="use the mlx backend"):
         await backend.score([[1, 2]], [1], None)
+
+
+@pytest.mark.parametrize("backend", ["llamacpp", "mlx"])
+async def test_mac_engines_without_image_input_refuse_images_clearly(backend, tmp_path):
+    from jevfire.core import ImageInputError
+
+    if backend == "llamacpp":
+        server = FakeLlamaServer(LabelTokenizer())
+        engine = await llama_engine(server)
+    else:
+        server = FakeMlxServer(LabelTokenizer())
+        engine = await mlx_engine(server, tmp_path)
+    calls = len(getattr(server, "calls", []))
+    image = {"url": "data:image/png;base64,iVBORw0KGgo="}
+    with pytest.raises(ImageInputError, match="served without image input"):
+        await engine.classify(request(images=[image]))
+    assert len(getattr(server, "calls", [])) == calls
