@@ -1,0 +1,1618 @@
+{
+ "rss_mb_loaded": 23015.5,
+ "no_prime": {
+  "n": 20,
+  "median_ms": 7698.9,
+  "p95_ms": 22729.5,
+  "min_ms": 6460.4,
+  "max_ms": 24002.1,
+  "runs": [
+   {
+    "ms": 7286.219417001121,
+    "calls": [
+     {
+      "ms": 3672.6381249609403,
+      "prompt_n": 1126,
+      "tokens_evaluated": 1126,
+      "top": "A"
+     },
+     {
+      "ms": 1741.950416995678,
+      "prompt_n": 1119,
+      "tokens_evaluated": 1119,
+      "top": "D"
+     },
+     {
+      "ms": 1871.6308750445023,
+      "prompt_n": 1168,
+      "tokens_evaluated": 1168,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 6488.900916068815,
+    "calls": [
+     {
+      "ms": 2461.8835410219617,
+      "prompt_n": 1130,
+      "tokens_evaluated": 1130,
+      "top": "D"
+     },
+     {
+      "ms": 1965.3047500178218,
+      "prompt_n": 1123,
+      "tokens_evaluated": 1123,
+      "top": "B"
+     },
+     {
+      "ms": 2061.712625029031,
+      "prompt_n": 1172,
+      "tokens_evaluated": 1172,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 6460.363916994538,
+    "calls": [
+     {
+      "ms": 2210.560416977387,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 2092.582833021879,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "I"
+     },
+     {
+      "ms": 2157.220666995272,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "A"
+     }
+    ]
+   },
+   {
+    "ms": 6500.863208028022,
+    "calls": [
+     {
+      "ms": 2169.453875045292,
+      "prompt_n": 1127,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 2133.8119579595514,
+      "prompt_n": 1120,
+      "tokens_evaluated": 1120,
+      "top": "B"
+     },
+     {
+      "ms": 2197.5973750231788,
+      "prompt_n": 1169,
+      "tokens_evaluated": 1169,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 7199.7025000164285,
+    "calls": [
+     {
+      "ms": 2693.4642920386977,
+      "prompt_n": 1132,
+      "tokens_evaluated": 1132,
+      "top": "C"
+     },
+     {
+      "ms": 2194.9589580181055,
+      "prompt_n": 1125,
+      "tokens_evaluated": 1125,
+      "top": "C"
+     },
+     {
+      "ms": 2311.2792499596253,
+      "prompt_n": 1174,
+      "tokens_evaluated": 1174,
+      "top": "H"
+     }
+    ]
+   },
+   {
+    "ms": 6897.672708961181,
+    "calls": [
+     {
+      "ms": 2327.8066249913536,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "C"
+     },
+     {
+      "ms": 2173.166416992899,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "B"
+     },
+     {
+      "ms": 2396.6996669769287,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 6583.457998931408,
+    "calls": [
+     {
+      "ms": 2252.8153329622,
+      "prompt_n": 1127,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 2124.850874999538,
+      "prompt_n": 1120,
+      "tokens_evaluated": 1120,
+      "top": "E"
+     },
+     {
+      "ms": 2205.79179096967,
+      "prompt_n": 1169,
+      "tokens_evaluated": 1169,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 6753.116085077636,
+    "calls": [
+     {
+      "ms": 2384.0062920353375,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "A"
+     },
+     {
+      "ms": 2148.9492090186104,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "C"
+     },
+     {
+      "ms": 2220.160584023688,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 6982.1893740445375,
+    "calls": [
+     {
+      "ms": 2483.1208329997025,
+      "prompt_n": 1129,
+      "tokens_evaluated": 1129,
+      "top": "D"
+     },
+     {
+      "ms": 2135.859458008781,
+      "prompt_n": 1122,
+      "tokens_evaluated": 1122,
+      "top": "B"
+     },
+     {
+      "ms": 2363.209083036054,
+      "prompt_n": 1171,
+      "tokens_evaluated": 1171,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 7307.498375012074,
+    "calls": [
+     {
+      "ms": 2410.9997909981757,
+      "prompt_n": 1127,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 2442.1553750289604,
+      "prompt_n": 1120,
+      "tokens_evaluated": 1120,
+      "top": "B"
+     },
+     {
+      "ms": 2454.3432089849375,
+      "prompt_n": 1169,
+      "tokens_evaluated": 1169,
+      "top": "A"
+     }
+    ]
+   },
+   {
+    "ms": 8090.22683405783,
+    "calls": [
+     {
+      "ms": 2735.8371670125052,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 2633.9710830361582,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "B"
+     },
+     {
+      "ms": 2720.418584009167,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 8813.774959009606,
+    "calls": [
+     {
+      "ms": 2925.974417012185,
+      "prompt_n": 1129,
+      "tokens_evaluated": 1129,
+      "top": "D"
+     },
+     {
+      "ms": 2978.115667006932,
+      "prompt_n": 1122,
+      "tokens_evaluated": 1122,
+      "top": "B"
+     },
+     {
+      "ms": 2909.6848749904893,
+      "prompt_n": 1171,
+      "tokens_evaluated": 1171,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 10846.260332968086,
+    "calls": [
+     {
+      "ms": 3518.237832991872,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 3406.995499972254,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "I"
+     },
+     {
+      "ms": 3921.02700000396,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "A"
+     }
+    ]
+   },
+   {
+    "ms": 14042.238251073286,
+    "calls": [
+     {
+      "ms": 4032.1679590269923,
+      "prompt_n": 1127,
+      "tokens_evaluated": 1127,
+      "top": "D"
+     },
+     {
+      "ms": 4064.702750009019,
+      "prompt_n": 1120,
+      "tokens_evaluated": 1120,
+      "top": "B"
+     },
+     {
+      "ms": 5945.367542037275,
+      "prompt_n": 1169,
+      "tokens_evaluated": 1169,
+      "top": "P"
+     }
+    ]
+   },
+   {
+    "ms": 22317.43358290987,
+    "calls": [
+     {
+      "ms": 6316.8402089504525,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "A"
+     },
+     {
+      "ms": 7253.029832965694,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "I"
+     },
+     {
+      "ms": 8747.563540993724,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 24002.10016698111,
+    "calls": [
+     {
+      "ms": 9935.656999994535,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "A"
+     },
+     {
+      "ms": 7803.464541968424,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "B"
+     },
+     {
+      "ms": 6262.97862501815,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 22729.461042035837,
+    "calls": [
+     {
+      "ms": 7505.541999998968,
+      "prompt_n": 1132,
+      "tokens_evaluated": 1132,
+      "top": "D"
+     },
+     {
+      "ms": 7737.206874997355,
+      "prompt_n": 1125,
+      "tokens_evaluated": 1125,
+      "top": "H"
+     },
+     {
+      "ms": 7486.712167039514,
+      "prompt_n": 1174,
+      "tokens_evaluated": 1174,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 18454.15929198498,
+    "calls": [
+     {
+      "ms": 6184.778624970932,
+      "prompt_n": 1128,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 6982.527791988105,
+      "prompt_n": 1121,
+      "tokens_evaluated": 1121,
+      "top": "C"
+     },
+     {
+      "ms": 5286.852875025943,
+      "prompt_n": 1170,
+      "tokens_evaluated": 1170,
+      "top": "P"
+     }
+    ]
+   },
+   {
+    "ms": 16737.17637505615,
+    "calls": [
+     {
+      "ms": 5476.401541032828,
+      "prompt_n": 1127,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 5704.410250007641,
+      "prompt_n": 1120,
+      "tokens_evaluated": 1120,
+      "top": "E"
+     },
+     {
+      "ms": 5556.364584015682,
+      "prompt_n": 1169,
+      "tokens_evaluated": 1169,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 18099.55383394845,
+    "calls": [
+     {
+      "ms": 6055.6147919851355,
+      "prompt_n": 1129,
+      "tokens_evaluated": 1129,
+      "top": "A"
+     },
+     {
+      "ms": 6795.415166998282,
+      "prompt_n": 1122,
+      "tokens_evaluated": 1122,
+      "top": "E"
+     },
+     {
+      "ms": 5248.523874965031,
+      "prompt_n": 1171,
+      "tokens_evaluated": 1171,
+      "top": "A"
+     }
+    ]
+   }
+  ]
+ },
+ "split": {
+  "capture": {
+   "n": 20,
+   "median_ms": 5125.1,
+   "p95_ms": 8650.3,
+   "min_ms": 3733.1,
+   "max_ms": 11149.6
+  },
+  "after_key": {
+   "n": 20,
+   "median_ms": 1483.8,
+   "p95_ms": 1952.6,
+   "min_ms": 1296.1,
+   "max_ms": 2267.0
+  },
+  "total": {
+   "n": 20,
+   "median_ms": 6569.7,
+   "p95_ms": 10149.9,
+   "min_ms": 5078.4,
+   "max_ms": 13102.2
+  },
+  "runs": [
+   {
+    "capture": {
+     "ms": 4347.9210420046,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1346.133875893429,
+     "calls": [
+      {
+       "ms": 697.3762499983422,
+       "prompt_n": 100,
+       "tokens_evaluated": 1126,
+       "top": "A"
+      },
+      {
+       "ms": 275.19033395219594,
+       "prompt_n": 93,
+       "tokens_evaluated": 1119,
+       "top": "A"
+      },
+      {
+       "ms": 373.56729194289073,
+       "prompt_n": 142,
+       "tokens_evaluated": 1168,
+       "top": "A"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 4112.386541033629,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1682.5279170298018,
+     "calls": [
+      {
+       "ms": 1103.6391250090674,
+       "prompt_n": 104,
+       "tokens_evaluated": 1130,
+       "top": "A"
+      },
+      {
+       "ms": 252.467832993716,
+       "prompt_n": 97,
+       "tokens_evaluated": 1123,
+       "top": "C"
+      },
+      {
+       "ms": 326.4209590270184,
+       "prompt_n": 146,
+       "tokens_evaluated": 1172,
+       "top": "D"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 4297.138041991275,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1448.4065419528633,
+     "calls": [
+      {
+       "ms": 835.8490829705261,
+       "prompt_n": 102,
+       "tokens_evaluated": 1128,
+       "top": "A"
+      },
+      {
+       "ms": 261.9568749796599,
+       "prompt_n": 95,
+       "tokens_evaluated": 1121,
+       "top": "A"
+      },
+      {
+       "ms": 350.60058400267735,
+       "prompt_n": 144,
+       "tokens_evaluated": 1170,
+       "top": "A"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 3733.0935419886373,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1345.3348750481382,
+     "calls": [
+      {
+       "ms": 685.6737500056624,
+       "prompt_n": 101,
+       "tokens_evaluated": 1127,
+       "top": "A"
+      },
+      {
+       "ms": 275.05916700465605,
+       "prompt_n": 94,
+       "tokens_evaluated": 1120,
+       "top": "F"
+      },
+      {
+       "ms": 384.6019580378197,
+       "prompt_n": 143,
+       "tokens_evaluated": 1169,
+       "top": "M"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 4113.354957953561,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1556.1906669754535,
+     "calls": [
+      {
+       "ms": 984.6742500085384,
+       "prompt_n": 106,
+       "tokens_evaluated": 1132,
+       "top": "A"
+      },
+      {
+       "ms": 249.3357919738628,
+       "prompt_n": 99,
+       "tokens_evaluated": 1125,
+       "top": "B"
+      },
+      {
+       "ms": 322.18062499305233,
+       "prompt_n": 148,
+       "tokens_evaluated": 1174,
+       "top": "column"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 3953.0809589778073,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 2267.0389999984764,
+     "calls": [
+      {
+       "ms": 865.1861670077778,
+       "prompt_n": 102,
+       "tokens_evaluated": 1128,
+       "top": "C"
+      },
+      {
+       "ms": 707.6980830170214,
+       "prompt_n": 95,
+       "tokens_evaluated": 1121,
+       "top": "A"
+      },
+      {
+       "ms": 694.1547499736771,
+       "prompt_n": 144,
+       "tokens_evaluated": 1170,
+       "top": "A"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5396.976582997013,
+     "prompt_n": 1030,
+     "tokens_evaluated": 1030,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1555.9722919715568,
+     "calls": [
+      {
+       "ms": 814.4473329884931,
+       "prompt_n": 101,
+       "tokens_evaluated": 1127,
+       "top": "A"
+      },
+      {
+       "ms": 309.34858397813514,
+       "prompt_n": 94,
+       "tokens_evaluated": 1120,
+       "top": "D"
+      },
+      {
+       "ms": 432.17637500492856,
+       "prompt_n": 143,
+       "tokens_evaluated": 1169,
+       "top": "B"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5863.702333008405,
+     "prompt_n": 1390,
+     "tokens_evaluated": 1390,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1423.3920840197243,
+     "calls": [
+      {
+       "ms": 805.7748340070248,
+       "prompt_n": 102,
+       "tokens_evaluated": 1488,
+       "top": "A"
+      },
+      {
+       "ms": 270.6294159870595,
+       "prompt_n": 95,
+       "tokens_evaluated": 1481,
+       "top": "A"
+      },
+      {
+       "ms": 346.98783402564004,
+       "prompt_n": 144,
+       "tokens_evaluated": 1530,
+       "top": "A"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 8650.29387496179,
+     "prompt_n": 1870,
+     "tokens_evaluated": 1870,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1499.5790829416364,
+     "calls": [
+      {
+       "ms": 959.6226660069078,
+       "prompt_n": 103,
+       "tokens_evaluated": 1969,
+       "top": "A"
+      },
+      {
+       "ms": 237.52724996302277,
+       "prompt_n": 96,
+       "tokens_evaluated": 1962,
+       "top": "D"
+      },
+      {
+       "ms": 302.42916697170585,
+       "prompt_n": 145,
+       "tokens_evaluated": 2011,
+       "top": "A"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 4617.5260420423,
+     "prompt_n": 1270,
+     "tokens_evaluated": 1270,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1296.053042053245,
+     "calls": [
+      {
+       "ms": 720.4007920227014,
+       "prompt_n": 101,
+       "tokens_evaluated": 1367,
+       "top": "A"
+      },
+      {
+       "ms": 247.99350003013387,
+       "prompt_n": 94,
+       "tokens_evaluated": 1360,
+       "top": "B"
+      },
+      {
+       "ms": 327.6587500004098,
+       "prompt_n": 143,
+       "tokens_evaluated": 1409,
+       "top": "J"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5154.4696249766275,
+     "prompt_n": 1390,
+     "tokens_evaluated": 1390,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1424.6454989770427,
+     "calls": [
+      {
+       "ms": 856.7292079678737,
+       "prompt_n": 102,
+       "tokens_evaluated": 1488,
+       "top": "A"
+      },
+      {
+       "ms": 247.99770797835663,
+       "prompt_n": 95,
+       "tokens_evaluated": 1481,
+       "top": "G"
+      },
+      {
+       "ms": 319.91858303081244,
+       "prompt_n": 144,
+       "tokens_evaluated": 1530,
+       "top": "F"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5382.377500005532,
+     "prompt_n": 1510,
+     "tokens_evaluated": 1510,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1421.7010430293158,
+     "calls": [
+      {
+       "ms": 907.1227920358069,
+       "prompt_n": 103,
+       "tokens_evaluated": 1609,
+       "top": "A"
+      },
+      {
+       "ms": 227.19058400252834,
+       "prompt_n": 96,
+       "tokens_evaluated": 1602,
+       "top": "E"
+      },
+      {
+       "ms": 287.3876669909805,
+       "prompt_n": 145,
+       "tokens_evaluated": 1651,
+       "top": "B"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5394.967166997958,
+     "prompt_n": 1470,
+     "tokens_evaluated": 1470,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1468.0700410390273,
+     "calls": [
+      {
+       "ms": 903.9048330159858,
+       "prompt_n": 102,
+       "tokens_evaluated": 1568,
+       "top": "A"
+      },
+      {
+       "ms": 253.01141699310392,
+       "prompt_n": 95,
+       "tokens_evaluated": 1561,
+       "top": "B"
+      },
+      {
+       "ms": 311.15379102993757,
+       "prompt_n": 144,
+       "tokens_evaluated": 1610,
+       "top": "M"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 4207.759499957319,
+     "prompt_n": 1190,
+     "tokens_evaluated": 1190,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1502.855375991203,
+     "calls": [
+      {
+       "ms": 881.0204999754205,
+       "prompt_n": 101,
+       "tokens_evaluated": 1287,
+       "top": "A"
+      },
+      {
+       "ms": 268.7128339894116,
+       "prompt_n": 94,
+       "tokens_evaluated": 1280,
+       "top": "F"
+      },
+      {
+       "ms": 353.12204202637076,
+       "prompt_n": 143,
+       "tokens_evaluated": 1329,
+       "top": "L"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5112.084458000027,
+     "prompt_n": 1150,
+     "tokens_evaluated": 1150,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1582.613417005632,
+     "calls": [
+      {
+       "ms": 939.6615420118906,
+       "prompt_n": 102,
+       "tokens_evaluated": 1248,
+       "top": "A"
+      },
+      {
+       "ms": 293.28995797550306,
+       "prompt_n": 95,
+       "tokens_evaluated": 1241,
+       "top": "H"
+      },
+      {
+       "ms": 349.66191701823846,
+       "prompt_n": 144,
+       "tokens_evaluated": 1290,
+       "top": "K"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 6581.389750004746,
+     "prompt_n": 1670,
+     "tokens_evaluated": 1670,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1531.7408749833703,
+     "calls": [
+      {
+       "ms": 787.4695839709602,
+       "prompt_n": 102,
+       "tokens_evaluated": 1768,
+       "top": "A"
+      },
+      {
+       "ms": 360.37929099984467,
+       "prompt_n": 95,
+       "tokens_evaluated": 1761,
+       "top": "E"
+      },
+      {
+       "ms": 383.8920000125654,
+       "prompt_n": 144,
+       "tokens_evaluated": 1810,
+       "top": "P"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 8356.874708028045,
+     "prompt_n": 1910,
+     "tokens_evaluated": 1910,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1756.9505830178969,
+     "calls": [
+      {
+       "ms": 1200.6040830165148,
+       "prompt_n": 106,
+       "tokens_evaluated": 2012,
+       "top": "A"
+      },
+      {
+       "ms": 247.23429197911173,
+       "prompt_n": 99,
+       "tokens_evaluated": 2005,
+       "top": "C"
+      },
+      {
+       "ms": 309.11220802227035,
+       "prompt_n": 148,
+       "tokens_evaluated": 2054,
+       "top": "E"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 11149.568916996941,
+     "prompt_n": 2256,
+     "tokens_evaluated": 2256,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1952.582750003785,
+     "calls": [
+      {
+       "ms": 1145.5972919939086,
+       "prompt_n": 102,
+       "tokens_evaluated": 2354,
+       "top": "A"
+      },
+      {
+       "ms": 361.0407079686411,
+       "prompt_n": 95,
+       "tokens_evaluated": 2347,
+       "top": "A"
+      },
+      {
+       "ms": 445.94475004123524,
+       "prompt_n": 144,
+       "tokens_evaluated": 2396,
+       "top": "P"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 4860.664750041906,
+     "prompt_n": 1190,
+     "tokens_evaluated": 1190,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1417.0109600527212,
+     "calls": [
+      {
+       "ms": 797.033583978191,
+       "prompt_n": 101,
+       "tokens_evaluated": 1287,
+       "top": "A"
+      },
+      {
+       "ms": 274.9576670466922,
+       "prompt_n": 94,
+       "tokens_evaluated": 1280,
+       "top": "G"
+      },
+      {
+       "ms": 345.01970902783796,
+       "prompt_n": 143,
+       "tokens_evaluated": 1329,
+       "top": "P"
+      }
+     ]
+    }
+   },
+   {
+    "capture": {
+     "ms": 5138.112874992657,
+     "prompt_n": 1270,
+     "tokens_evaluated": 1270,
+     "top": null
+    },
+    "after_key": {
+     "ms": 1422.1102919545956,
+     "calls": [
+      {
+       "ms": 886.2739579635672,
+       "prompt_n": 103,
+       "tokens_evaluated": 1369,
+       "top": "A"
+      },
+      {
+       "ms": 239.72487496212125,
+       "prompt_n": 96,
+       "tokens_evaluated": 1362,
+       "top": "B"
+      },
+      {
+       "ms": 296.1114590289071,
+       "prompt_n": 145,
+       "tokens_evaluated": 1411,
+       "top": "C"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "warm_prime": {
+  "n": 20,
+  "median_ms": 1464.5,
+  "p95_ms": 2054.7,
+  "min_ms": 1047.7,
+  "max_ms": 2159.7,
+  "prime": {
+   "ms": 3467.3471249989234,
+   "prompt_n": 1030,
+   "tokens_evaluated": 1030,
+   "top": null
+  },
+  "runs": [
+   {
+    "ms": 1224.873291037511,
+    "calls": [
+     {
+      "ms": 595.7305830088444,
+      "prompt_n": 100,
+      "tokens_evaluated": 1126,
+      "top": "A"
+     },
+     {
+      "ms": 272.64999999897555,
+      "prompt_n": 93,
+      "tokens_evaluated": 1119,
+      "top": "D"
+     },
+     {
+      "ms": 356.49270802969113,
+      "prompt_n": 142,
+      "tokens_evaluated": 1168,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1596.0643739672378,
+    "calls": [
+     {
+      "ms": 988.7114579905756,
+      "prompt_n": 104,
+      "tokens_evaluated": 1130,
+      "top": "D"
+     },
+     {
+      "ms": 268.36295798420906,
+      "prompt_n": 97,
+      "tokens_evaluated": 1123,
+      "top": "B"
+     },
+     {
+      "ms": 338.9899579924531,
+      "prompt_n": 146,
+      "tokens_evaluated": 1172,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1397.58387504844,
+    "calls": [
+     {
+      "ms": 805.8586660190485,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 257.79408402740955,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "I"
+     },
+     {
+      "ms": 333.93112500198185,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "A"
+     }
+    ]
+   },
+   {
+    "ms": 1422.9452919098549,
+    "calls": [
+     {
+      "ms": 670.6161249894649,
+      "prompt_n": 101,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 299.5631249505095,
+      "prompt_n": 94,
+      "tokens_evaluated": 1120,
+      "top": "B"
+     },
+     {
+      "ms": 452.76604196988046,
+      "prompt_n": 143,
+      "tokens_evaluated": 1169,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1782.4226259835996,
+    "calls": [
+     {
+      "ms": 1030.6670839781873,
+      "prompt_n": 106,
+      "tokens_evaluated": 1132,
+      "top": "C"
+     },
+     {
+      "ms": 333.52749998448417,
+      "prompt_n": 99,
+      "tokens_evaluated": 1125,
+      "top": "C"
+     },
+     {
+      "ms": 418.2280420209281,
+      "prompt_n": 148,
+      "tokens_evaluated": 1174,
+      "top": "H"
+     }
+    ]
+   },
+   {
+    "ms": 1758.0216249334626,
+    "calls": [
+     {
+      "ms": 1201.1064579710364,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "C"
+     },
+     {
+      "ms": 260.7482500025071,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "B"
+     },
+     {
+      "ms": 296.16691695991904,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1673.8455830491148,
+    "calls": [
+     {
+      "ms": 1147.0411670161411,
+      "prompt_n": 101,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 248.97337501170114,
+      "prompt_n": 94,
+      "tokens_evaluated": 1120,
+      "top": "E"
+     },
+     {
+      "ms": 277.83104102127254,
+      "prompt_n": 143,
+      "tokens_evaluated": 1169,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1286.0637489939108,
+    "calls": [
+     {
+      "ms": 744.0165409934707,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "A"
+     },
+     {
+      "ms": 240.213125012815,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "C"
+     },
+     {
+      "ms": 301.83408298762515,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1930.6223330786452,
+    "calls": [
+     {
+      "ms": 1456.5416250261478,
+      "prompt_n": 103,
+      "tokens_evaluated": 1129,
+      "top": "D"
+     },
+     {
+      "ms": 211.36187500087544,
+      "prompt_n": 96,
+      "tokens_evaluated": 1122,
+      "top": "B"
+     },
+     {
+      "ms": 262.7188330516219,
+      "prompt_n": 145,
+      "tokens_evaluated": 1171,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1217.9675840307027,
+    "calls": [
+     {
+      "ms": 642.0557090314105,
+      "prompt_n": 101,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 242.6527080242522,
+      "prompt_n": 94,
+      "tokens_evaluated": 1120,
+      "top": "B"
+     },
+     {
+      "ms": 333.25916697504,
+      "prompt_n": 143,
+      "tokens_evaluated": 1169,
+      "top": "A"
+     }
+    ]
+   },
+   {
+    "ms": 1416.8309569358826,
+    "calls": [
+     {
+      "ms": 776.1338329873979,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 274.26879096310586,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "B"
+     },
+     {
+      "ms": 366.4283329853788,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 2159.709165978711,
+    "calls": [
+     {
+      "ms": 1715.6328749842942,
+      "prompt_n": 103,
+      "tokens_evaluated": 1129,
+      "top": "D"
+     },
+     {
+      "ms": 196.7827079934068,
+      "prompt_n": 96,
+      "tokens_evaluated": 1122,
+      "top": "B"
+     },
+     {
+      "ms": 247.29358300101012,
+      "prompt_n": 145,
+      "tokens_evaluated": 1171,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 2054.6780829899944,
+    "calls": [
+     {
+      "ms": 1617.0994999702089,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 191.80466601392254,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "I"
+     },
+     {
+      "ms": 245.77391700586304,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "A"
+     }
+    ]
+   },
+   {
+    "ms": 1143.5990009340458,
+    "calls": [
+     {
+      "ms": 681.4872499671765,
+      "prompt_n": 101,
+      "tokens_evaluated": 1127,
+      "top": "D"
+     },
+     {
+      "ms": 204.20183398528025,
+      "prompt_n": 94,
+      "tokens_evaluated": 1120,
+      "top": "B"
+     },
+     {
+      "ms": 257.90991698158905,
+      "prompt_n": 143,
+      "tokens_evaluated": 1169,
+      "top": "P"
+     }
+    ]
+   },
+   {
+    "ms": 1506.0677918954752,
+    "calls": [
+     {
+      "ms": 1017.1692919684574,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "A"
+     },
+     {
+      "ms": 208.43499997863546,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "I"
+     },
+     {
+      "ms": 280.4634999483824,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1756.0695419670083,
+    "calls": [
+     {
+      "ms": 327.83933298196644,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "A"
+     },
+     {
+      "ms": 536.4246669923887,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "B"
+     },
+     {
+      "ms": 891.8055419926532,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1825.8727490901947,
+    "calls": [
+     {
+      "ms": 640.7208330347203,
+      "prompt_n": 106,
+      "tokens_evaluated": 1132,
+      "top": "D"
+     },
+     {
+      "ms": 556.3267500256188,
+      "prompt_n": 99,
+      "tokens_evaluated": 1125,
+      "top": "H"
+     },
+     {
+      "ms": 628.8251660298556,
+      "prompt_n": 148,
+      "tokens_evaluated": 1174,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1295.9040409768932,
+    "calls": [
+     {
+      "ms": 515.9745409619063,
+      "prompt_n": 102,
+      "tokens_evaluated": 1128,
+      "top": "D"
+     },
+     {
+      "ms": 379.3722499976866,
+      "prompt_n": 95,
+      "tokens_evaluated": 1121,
+      "top": "C"
+     },
+     {
+      "ms": 400.55725001730025,
+      "prompt_n": 144,
+      "tokens_evaluated": 1170,
+      "top": "P"
+     }
+    ]
+   },
+   {
+    "ms": 1047.7439159876667,
+    "calls": [
+     {
+      "ms": 340.54004098288715,
+      "prompt_n": 101,
+      "tokens_evaluated": 1127,
+      "top": "A"
+     },
+     {
+      "ms": 319.50400001369417,
+      "prompt_n": 94,
+      "tokens_evaluated": 1120,
+      "top": "E"
+     },
+     {
+      "ms": 387.6998749910854,
+      "prompt_n": 143,
+      "tokens_evaluated": 1169,
+      "top": "B"
+     }
+    ]
+   },
+   {
+    "ms": 1061.9447090430185,
+    "calls": [
+     {
+      "ms": 359.14637497626245,
+      "prompt_n": 103,
+      "tokens_evaluated": 1129,
+      "top": "A"
+     },
+     {
+      "ms": 327.2430000361055,
+      "prompt_n": 96,
+      "tokens_evaluated": 1122,
+      "top": "E"
+     },
+     {
+      "ms": 375.55533403065056,
+      "prompt_n": 145,
+      "tokens_evaluated": 1171,
+      "top": "A"
+     }
+    ]
+   }
+  ]
+ },
+ "same_answers": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "rss_mb_after": 23354.1,
+ "footprint_mb_after": 7266.0
+}
