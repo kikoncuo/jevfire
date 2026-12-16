@@ -183,7 +183,11 @@ def decode_choice(choice: dict, field, labels, request: DecisionRequest):
 
 
 class DecisionEngine:
-    """Score independent fields using an already running vLLM server."""
+    """Score independent fields using an already running inference server.
+
+    Without ``backend`` the engine speaks vLLM's native API through ``client``.
+    With one (see ``jevfire.backends``) that backend scores every prompt.
+    """
 
     def __init__(
         self,
@@ -193,6 +197,7 @@ class DecisionEngine:
         max_model_len: int,
         max_score_tokens: int = 128,
         cache_block_tokens: int = 0,
+        backend=None,
     ):
         if not 1 <= max_score_tokens <= 256:
             raise ValueError("max_score_tokens must be between 1 and 256")
@@ -203,6 +208,8 @@ class DecisionEngine:
         self.max_score_tokens = max_score_tokens
         self.cache_block_tokens = cache_block_tokens
         self.labels = make_labels(tokenizer)
+        self.backend = backend
+        self.mode = backend.mode if backend else "vllm_parallel_categorical_scoring"
         self.semaphore = asyncio.Semaphore(4)
 
     async def _score_chunk(self, prompts, token_ids, cache_salt):
@@ -229,6 +236,8 @@ class DecisionEngine:
         return sorted(choices, key=lambda c: c["index"]), data.get("usage", {})
 
     async def _score(self, prompts, token_ids, cache_salt):
+        if self.backend is not None:
+            return await self.backend.score(prompts, token_ids, cache_salt)
         # Stock vLLM 0.29 limits selected-token scores to 128 per request.
         # A verified patched backend can accept 256. Otherwise score the
         # *same* full-label prompt in chunks for larger category sets.
@@ -322,7 +331,7 @@ class DecisionEngine:
         elapsed = (time.perf_counter() - started) * 1000
         return {
             "model": self.model,
-            "mode": "vllm_parallel_categorical_scoring",
+            "mode": self.mode,
             "strategy": request.strategy,
             "requested_strategy": requested_strategy,
             "parsed_json": {name: result["value"] for name, result in fields.items()},
