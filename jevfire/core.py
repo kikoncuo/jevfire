@@ -245,7 +245,11 @@ def chat_choice_scores(choice: dict) -> dict:
 
 
 class DecisionEngine:
-    """Score independent fields using an already running vLLM server."""
+    """Score independent fields using an already running inference server.
+
+    Without ``backend`` the engine speaks vLLM's native API through ``client``.
+    With one (see ``jevfire.backends``) that backend scores every prompt.
+    """
 
     def __init__(
         self,
@@ -256,6 +260,7 @@ class DecisionEngine:
         max_score_tokens: int = 128,
         cache_block_tokens: int = 0,
         max_images: int = 0,
+        backend=None,
     ):
         if not 1 <= max_score_tokens <= 256:
             raise ValueError("max_score_tokens must be between 1 and 256")
@@ -269,6 +274,8 @@ class DecisionEngine:
         self.cache_block_tokens = cache_block_tokens
         self.max_images = max_images
         self.labels = make_labels(tokenizer)
+        self.backend = backend
+        self.mode = backend.mode if backend else "vllm_parallel_categorical_scoring"
         self.semaphore = asyncio.Semaphore(4)
 
     async def _score_chunk(self, prompts, token_ids, cache_salt):
@@ -320,6 +327,8 @@ class DecisionEngine:
         return choices, data.get("usage", {})
 
     async def _score(self, prompts, token_ids, cache_salt):
+        if self.backend is not None:
+            return await self.backend.score(prompts, token_ids, cache_salt)
         # Stock vLLM 0.29 limits selected-token scores to 128 per request.
         # A verified patched backend can accept 256. Otherwise score the
         # *same* full-label prompt in chunks for larger category sets.
@@ -441,7 +450,7 @@ class DecisionEngine:
         images = len(request.images or [])
         return {
             "model": self.model,
-            "mode": "vllm_parallel_categorical_scoring",
+            "mode": self.mode,
             "images": images,
             "strategy": request.strategy,
             "requested_strategy": requested_strategy,
