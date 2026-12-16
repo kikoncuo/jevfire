@@ -9,6 +9,7 @@ Results use the engine's internal shape (one choice per prompt):
 """
 
 import asyncio
+import base64
 import json
 import math
 from pathlib import Path
@@ -24,10 +25,11 @@ USAGE_KEYS = ("prompt_tokens", "completion_tokens", "total_tokens")
 class ScoringBackend(Protocol):
     """What the engine needs from a server that is not vLLM.
 
-    ``images`` is the slot for request images (one sequence per prompt). No Mac
-    backend scores images yet: each raises ``ValueError`` when any are given,
-    so an image is never dropped silently. A backend that learns to score them
-    sets ``supports_images`` and sends them with the prompt it belongs to.
+    ``prompts`` are token-ID lists, or for image requests the chat
+    conversations of ``core.build_messages``. A backend that can score those
+    sets ``supports_images``; one that cannot raises ``ValueError``, so an image
+    is never dropped silently. ``images`` (raw bytes per prompt) is refused by
+    every backend: images travel inside the conversations.
     """
 
     mode: str
@@ -45,6 +47,22 @@ class ScoringBackend(Protocol):
     ) -> tuple[list[dict], dict, int]: ...
 
     async def health(self) -> None: ...
+
+
+# llama-server replaces each marker with that image's embeddings and adds the
+# model's own vision start/end tokens around them.
+LLAMACPP_MEDIA_MARKER = "<__media__>"
+_QWEN_IMAGE = "<|vision_start|><|image_pad|><|vision_end|>"
+
+
+def _image_bytes(url: str) -> bytes:
+    if not url.startswith("data:"):
+        raise ValueError("Mac backends take images as base64 data URLs only")
+    return base64.b64decode(url.split(",", 1)[1], validate=True)
+
+
+def _is_conversation(prompt) -> bool:
+    return bool(prompt) and isinstance(prompt[0], dict)
 
 
 def _refuse_unsupported(name: str, cache_salt, images) -> None:
@@ -82,13 +100,21 @@ class LlamaCppBackend:
     """
 
     mode = "llamacpp_parallel_categorical_scoring"
-    supports_images = False
 
-    def __init__(self, client: httpx.AsyncClient, model: str, top_n: int = 1024):
+    def __init__(
+        self,
+        client: httpx.AsyncClient,
+        model: str,
+        tokenizer=None,
+        top_n: int = 1024,
+    ):
         if top_n < 1:
             raise ValueError("top_n must be positive")
         self.client = client
         self.model = model
+        self.tokenizer = tokenizer
+        self.supports_images = False
+        self.media_marker = LLAMACPP_MEDIA_MARKER
         self.top_n = top_n
         self.n_vocab = 0
         self.max_model_len = 0
@@ -115,6 +141,48 @@ class LlamaCppBackend:
         self.n_vocab = int(meta["n_vocab"])
         # Per-slot context: with -np N each slot holds n_ctx / N tokens.
         self.max_model_len = int(meta["n_ctx"])
+        props = await self.client.get("/props")
+        props.raise_for_status()
+        modalities = props.json().get("modalities") or {}
+        # Newer servers pick a random marker per start and publish it here.
+        self.media_marker = props.json().get("media_marker") or LLAMACPP_MEDIA_MARKER
+        # Started with --mmproj: the server reports vision and takes
+        # multimodal_data. Rendering image turns needs the chat template.
+        self.supports_images = bool(modalities.get("vision")) and (
+            self.tokenizer is not None
+        )
+
+    def render(self, conversation: list[dict]) -> tuple[str, list[str]]:
+        """Chat conversation -> prompt text with media markers, base64 images."""
+        images = []
+        messages = []
+        for message in conversation:
+            content = message["content"]
+            if isinstance(content, list):
+                parts = []
+                for part in content:
+                    if part["type"] == "image_url":
+                        images.append(
+                            base64.b64encode(
+                                _image_bytes(part["image_url"]["url"])
+                            ).decode("ascii")
+                        )
+                        parts.append({"type": "image"})
+                    else:
+                        parts.append(part)
+                content = parts
+            messages.append({**message, "content": content})
+        text = self.tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=False,
+        )
+        if text.count(_QWEN_IMAGE) != len(images):
+            raise ValueError(
+                "The chat template does not mark images the way llama.cpp expects"
+            )
+        return text.replace(_QWEN_IMAGE, self.media_marker), images
 
     async def verify_labels(self, labels) -> None:
         """Check every label against the served model's own tokenizer."""
@@ -139,11 +207,11 @@ class LlamaCppBackend:
                 "The served model tokenizes prompts differently from DECISION_TOKENIZER"
             )
 
-    async def _complete(self, tokens: list[int], n_probs: int) -> dict:
+    async def _complete(self, prompt, n_probs: int) -> dict:
         response = await self.client.post(
             "/completion",
             json={
-                "prompt": tokens,
+                "prompt": prompt,
                 "n_predict": 1,
                 "temperature": 0,
                 "n_probs": n_probs,
@@ -188,8 +256,18 @@ class LlamaCppBackend:
 
     async def score(self, prompts, token_ids, cache_salt, images=()):
         _refuse_unsupported("llama.cpp", cache_salt, images)
+        if any(map(_is_conversation, prompts)):
+            if not self.supports_images:
+                raise ValueError(
+                    "The llama.cpp backend does not score images: start "
+                    "llama-server with --mmproj and set DECISION_TOKENIZER"
+                )
+            prompts = [
+                {"prompt_string": text, "multimodal_data": data}
+                for text, data in map(self.render, prompts)
+            ]
         results = await asyncio.gather(
-            *(self._score_one(tokens, token_ids) for tokens in prompts)
+            *(self._score_one(prompt, token_ids) for prompt in prompts)
         )
         totals = {key: sum(r[1][key] for r in results) for key in USAGE_KEYS}
         return (
@@ -302,9 +380,136 @@ class MlxLmBackend:
 
     async def score(self, prompts, token_ids, cache_salt, images=()):
         _refuse_unsupported("MLX", cache_salt, images)
+        if any(map(_is_conversation, prompts)):
+            raise ValueError("The MLX backend does not score images yet")
         results = await asyncio.gather(
             *(self._score_one(tokens, token_ids) for tokens in prompts)
         )
+        totals = {key: sum(r[1][key] for r in results) for key in USAGE_KEYS}
+        return (
+            [_choice(i, r[0]) for i, r in enumerate(results)],
+            totals,
+            sum(r[2] for r in results),
+        )
+
+    async def health(self) -> None:
+        response = await self.client.get("/health")
+        response.raise_for_status()
+
+
+class MlxVlmBackend:
+    """``mlx_vlm.server``: chat completions with images, top 20 logprobs.
+
+    Scores the chat conversations of ``core.build_messages`` (image requests);
+    text-only requests belong to ``MlxLmBackend``. Like mlx_lm, the server
+    applies ``logit_bias`` before it computes logprobs, so labels outside the
+    top 20 are scored with the same shared-bias anchor as ``MlxLmBackend``.
+    Top logprobs name tokens by text: labels are single tokens whose text is
+    unique, so text maps back to the label's id. Start the server with
+    ``--top-logprobs-k 20``.
+    """
+
+    mode = "mlx_vlm_parallel_categorical_scoring"
+    supports_images = True
+    top_logprobs = 20
+    bias = 30.0
+
+    def __init__(self, client: httpx.AsyncClient, model: str, tokenizer):
+        self.client = client
+        self.model = model
+        self.tokenizer = tokenizer
+        self.max_model_len = 0
+
+    async def connect(self) -> None:
+        config_path = Path(self.model) / "config.json"
+        if not config_path.is_file():
+            raise RuntimeError(
+                "DECISION_MODEL must be the local model folder mlx_vlm.server "
+                "was started with (its --model path)"
+            )
+        config = json.loads(config_path.read_text())
+        if "vision_config" not in config:
+            raise RuntimeError("The MLX model folder has no vision tower")
+        text_config = config.get("text_config", config)
+        self.max_model_len = int(text_config.get("max_position_embeddings", 32768))
+
+    async def verify_labels(self, labels) -> None:
+        self.text_of = {}
+        for label in labels:
+            if self.tokenizer.decode([label.token_id]) != label.text:
+                raise RuntimeError(f"Label {label.text!r} does not round-trip")
+            self.text_of[label.token_id] = label.text
+
+    async def _chat(self, conversation, bias_ids=()):
+        payload = {
+            "model": self.model,
+            "messages": conversation,
+            "max_tokens": 1,
+            "temperature": 0,
+            "logprobs": True,
+            "top_logprobs": self.top_logprobs,
+            "enable_thinking": False,
+        }
+        if bias_ids:
+            payload["logit_bias"] = {str(tid): self.bias for tid in bias_ids}
+        response = await self.client.post("/v1/chat/completions", json=payload)
+        if response.is_error:
+            raise BackendError(f"MLX-VLM scoring returned HTTP {response.status_code}")
+        data = response.json()
+        try:
+            (choice,) = data["choices"]
+            position = choice["logprobs"]["content"][0]
+            top = {
+                entry["token"]: _finite(entry["logprob"])
+                for entry in position["top_logprobs"]
+            }
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            raise BackendError("MLX-VLM returned no usable logprobs") from exc
+        return top, data.get("usage") or {}
+
+    async def _score_one(self, conversation, token_ids):
+        top, usage = await self._chat(conversation)
+        calls, usages = 1, [usage]
+        found = {
+            tid: top[self.text_of[tid]] for tid in token_ids if self.text_of[tid] in top
+        }
+        # The anchor needs a known id and true logprob: the best label seen,
+        # else the top token when its text is exactly one token.
+        if found:
+            anchor = max(found, key=found.__getitem__)
+            anchor_text = self.text_of[anchor]
+        else:
+            anchor_text = max(top, key=top.__getitem__)
+            ids = self.tokenizer.encode(anchor_text, add_special_tokens=False)
+            if len(ids) != 1 or self.tokenizer.decode(ids) != anchor_text:
+                raise BackendError("MLX-VLM top token does not map to one token id")
+            anchor = ids[0]
+        missing = [tid for tid in token_ids if tid not in found]
+        group = self.top_logprobs - 1
+        for start in range(0, len(missing), group):
+            chunk = missing[start : start + group]
+            biased, usage = await self._chat(conversation, [anchor, *chunk])
+            calls += 1
+            usages.append(usage)
+            texts = [anchor_text, *(self.text_of[tid] for tid in chunk)]
+            if not all(text in biased for text in texts):
+                raise BackendError("MLX-VLM omitted requested candidate token logprobs")
+            for tid in chunk:
+                found[tid] = (
+                    top[anchor_text] + biased[self.text_of[tid]] - biased[anchor_text]
+                )
+        totals = {key: sum(u.get(key, 0) or 0 for u in usages) for key in USAGE_KEYS}
+        return {tid: found[tid] for tid in token_ids}, totals, calls
+
+    async def score(self, prompts, token_ids, cache_salt, images=()):
+        _refuse_unsupported("MLX-VLM", cache_salt, images)
+        if not all(map(_is_conversation, prompts)):
+            raise ValueError(
+                "The mlx-vlm backend scores image requests; use the mlx backend for text"
+            )
+        # One at a time: the server keeps one prompt cache, and fields share
+        # the image prefix, so sequential calls reuse it.
+        results = [await self._score_one(c, token_ids) for c in prompts]
         totals = {key: sum(r[1][key] for r in results) for key in USAGE_KEYS}
         return (
             [_choice(i, r[0]) for i, r in enumerate(results)],

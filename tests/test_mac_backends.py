@@ -68,9 +68,11 @@ def request(choices=3, **extra):
 
 
 class FakeLlamaServer:
-    def __init__(self, tokenizer, drop=()):
+    def __init__(self, tokenizer, drop=(), vision=False, media_marker=None):
         self.tokenizer = tokenizer
         self.drop = set(drop)
+        self.vision = vision
+        self.media_marker = media_marker
         self.calls = []
 
     def __call__(self, http_request):
@@ -78,6 +80,11 @@ class FakeLlamaServer:
         if path == "/v1/models":
             meta = {"n_vocab": VOCAB, "n_ctx": 4096}
             return httpx.Response(200, json={"data": [{"id": "tiny", "meta": meta}]})
+        if path == "/props":
+            props = {"modalities": {"vision": self.vision, "audio": False}}
+            if self.media_marker:
+                props["media_marker"] = self.media_marker
+            return httpx.Response(200, json=props)
         body = json.loads(http_request.content)
         if path == "/tokenize":
             tokens = self.tokenizer.encode(body["content"])
@@ -102,17 +109,103 @@ class FakeLlamaServer:
         )
 
 
-async def llama_engine(server, top_n=256):
+async def llama_engine(server, top_n=256, tokenizer=None, max_images=0):
     client = httpx.AsyncClient(
         transport=httpx.MockTransport(server), base_url="http://llama"
     )
-    backend = LlamaCppBackend(client, "tiny", top_n=top_n)
+    backend = LlamaCppBackend(client, "tiny", tokenizer, top_n=top_n)
     await backend.connect()
     engine = DecisionEngine(
-        client, server.tokenizer, "tiny", backend.max_model_len, backend=backend
+        client,
+        server.tokenizer,
+        "tiny",
+        backend.max_model_len,
+        max_images=max_images,
+        backend=backend,
     )
     await backend.verify_labels(engine.labels)
     return engine
+
+
+class ChatTokenizer(LabelTokenizer):
+    """Renders image parts the way Qwen chat templates do."""
+
+    def apply_chat_template(self, messages, **kwargs):
+        assert kwargs["enable_thinking"] is False
+        out = []
+        for message in messages:
+            content = message["content"]
+            if isinstance(content, list):
+                content = "".join(
+                    "<|vision_start|><|image_pad|><|vision_end|>"
+                    if part["type"] == "image"
+                    else part["text"]
+                    for part in content
+                )
+            out.append(f"<{message['role']}>{content}")
+        return "".join(out) + "<assistant>"
+
+
+PNG_A = b"\x89PNG first image"
+PNG_B = b"\x89PNG second image"
+
+
+def data_url(raw):
+    import base64
+
+    return "data:image/png;base64," + base64.b64encode(raw).decode()
+
+
+async def test_llamacpp_scores_each_field_with_its_images_in_place():
+    import base64
+
+    tokenizer = ChatTokenizer()
+    server = FakeLlamaServer(tokenizer, vision=True)
+    engine = await llama_engine(server, tokenizer=tokenizer, max_images=2)
+    result = await engine.classify(
+        request(images=[{"url": data_url(PNG_A)}, {"url": data_url(PNG_B)}])
+    )
+    assert result["images"] == 2
+    assert len(server.calls) == 2
+    for body in server.calls:
+        prompt = body["prompt"]
+        assert [base64.b64decode(d) for d in prompt["multimodal_data"]] == [
+            PNG_A,
+            PNG_B,
+        ]
+        text = prompt["prompt_string"]
+        # Both images sit before the context, each as one media marker.
+        assert text.count("<__media__>") == 2
+        assert text.index("<__media__>") < text.index("synthetic race")
+        assert "<|image_pad|>" not in text
+    assert '"name":"maneuver"' in server.calls[0]["prompt"]["prompt_string"]
+    assert '"name":"boost"' in server.calls[1]["prompt"]["prompt_string"]
+    scores = logprobs(logits_for(str(server.calls[1]["prompt"])))
+    boost = result["fields"]["boost"]["candidates"]
+    assert [c["logprob"] for c in boost] == pytest.approx(
+        [scores[label.token_id] for label in engine.labels[:2]]
+    )
+
+
+async def test_llamacpp_uses_the_media_marker_the_server_publishes():
+    marker = "<__media_WdtfDpJ6PG01__>"
+    tokenizer = ChatTokenizer()
+    server = FakeLlamaServer(tokenizer, vision=True, media_marker=marker)
+    engine = await llama_engine(server, tokenizer=tokenizer, max_images=1)
+    await engine.classify(request(images=[{"url": data_url(PNG_A)}]))
+    for body in server.calls:
+        text = body["prompt"]["prompt_string"]
+        assert text.count(marker) == 1
+        assert "<__media__>" not in text
+
+
+async def test_llamacpp_without_mmproj_refuses_images():
+    tokenizer = ChatTokenizer()
+    server = FakeLlamaServer(tokenizer, vision=False)
+    engine = await llama_engine(server, tokenizer=tokenizer, max_images=1)
+    with pytest.raises(ValueError, match="--mmproj"):
+        await engine.classify(request(images=[{"url": data_url(PNG_A)}]))
+    assert server.calls == []
 
 
 def expected(engine, prompt_tokens, count):
@@ -278,8 +371,89 @@ def test_mac_backends_need_explicit_model(monkeypatch):
         asyncio.run(start())
 
 
+class FakeMlxVlmServer:
+    """mlx_vlm.server chat route: bias before logprobs, top 20 by token text."""
+
+    def __init__(self, tokenizer):
+        self.tokenizer = tokenizer
+        self.calls = []
+
+    def __call__(self, http_request):
+        body = json.loads(http_request.content)
+        assert http_request.url.path == "/v1/chat/completions"
+        assert body["enable_thinking"] is False and body["max_tokens"] == 1
+        self.calls.append(body)
+        logits = logits_for(json.dumps(body["messages"]))
+        for tid, bias in (body.get("logit_bias") or {}).items():
+            logits[int(tid)] += bias
+        scores = logprobs(logits)
+        ranked = sorted(range(VOCAB), key=lambda t: -scores[t])[: body["top_logprobs"]]
+        reverse = {v: k for k, v in self.tokenizer.table.items()}
+        for t in ranked:
+            if t not in reverse:  # give every other token a one-token text
+                reverse[t] = chr(0x4E00 + t)
+                self.tokenizer.table[reverse[t]] = t
+        top = [
+            {"token": reverse[t], "logprob": scores[t], "bytes": None} for t in ranked
+        ]
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"logprobs": {"content": [{"top_logprobs": top}]}}],
+                "usage": {"prompt_tokens": 9, "completion_tokens": 1},
+            },
+        )
+
+
+async def test_mlxvlm_recovers_true_logprobs_for_labels_outside_top_20(tmp_path):
+    from jevfire.backends import MlxVlmBackend
+
+    tokenizer = ChatTokenizer()
+    # Labels A..Z, AA.. are tokens 1..N; every other token id is unnamed.
+    server = FakeMlxVlmServer(tokenizer)
+    folder = tmp_path / "model"
+    folder.mkdir()
+    (folder / "config.json").write_text(
+        json.dumps(
+            {"vision_config": {}, "text_config": {"max_position_embeddings": 4096}}
+        )
+    )
+    client = httpx.AsyncClient(
+        transport=httpx.MockTransport(server), base_url="http://vlm"
+    )
+    backend = MlxVlmBackend(client, str(folder), tokenizer)
+    await backend.connect()
+    engine = DecisionEngine(
+        client,
+        tokenizer,
+        str(folder),
+        backend.max_model_len,
+        max_images=1,
+        backend=backend,
+    )
+    await backend.verify_labels(engine.labels)
+    result = await engine.classify(
+        request(choices=40, images=[{"url": data_url(PNG_A)}])
+    )
+    first = server.calls[0]
+    truth = logprobs(logits_for(json.dumps(first["messages"])))
+    got = [c["logprob"] for c in result["fields"]["maneuver"]["candidates"]]
+    want = [truth[label.token_id] for label in engine.labels[:40]]
+    assert got == pytest.approx(want, abs=1e-9)
+    assert any(call.get("logit_bias") for call in server.calls)
+    assert first["messages"][1]["content"][0]["type"] == "image_url"
+
+
+async def test_mlxvlm_refuses_text_only_prompts(tmp_path):
+    from jevfire.backends import MlxVlmBackend
+
+    backend = MlxVlmBackend(None, str(tmp_path), ChatTokenizer())
+    with pytest.raises(ValueError, match="use the mlx backend"):
+        await backend.score([[1, 2]], [1], None)
+
+
 @pytest.mark.parametrize("backend", ["llamacpp", "mlx"])
-async def test_mac_engines_refuse_image_requests_with_a_clear_error(backend, tmp_path):
+async def test_mac_engines_without_image_input_refuse_images_clearly(backend, tmp_path):
     from jevfire.core import ImageInputError
 
     if backend == "llamacpp":
@@ -290,8 +464,6 @@ async def test_mac_engines_refuse_image_requests_with_a_clear_error(backend, tmp
         engine = await mlx_engine(server, tmp_path)
     calls = len(getattr(server, "calls", []))
     image = {"url": "data:image/png;base64,iVBORw0KGgo="}
-    with pytest.raises(
-        ImageInputError, match=f"{engine.mode} backend does not score images"
-    ):
+    with pytest.raises(ImageInputError, match="served without image input"):
         await engine.classify(request(images=[image]))
     assert len(getattr(server, "calls", [])) == calls

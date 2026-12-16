@@ -12,11 +12,12 @@ from fastapi import FastAPI, HTTPException
 from .core import BackendError, DecisionEngine, build_prompts
 from .models import DecisionRequest
 
-BACKENDS = ("vllm", "llamacpp", "mlx")
+BACKENDS = ("vllm", "llamacpp", "mlx", "mlxvlm")
 DEFAULT_URLS = {
     "vllm": "http://127.0.0.1:8000",
     "llamacpp": "http://127.0.0.1:8080",
     "mlx": "http://127.0.0.1:8080",
+    "mlxvlm": "http://127.0.0.1:8080",
 }
 
 
@@ -53,13 +54,13 @@ async def open_engine():
     """Connect to the configured server, verify model and labels, yield an engine."""
     from transformers import AutoTokenizer
 
-    from .backends import LlamaCppBackend, MlxLmBackend
+    from .backends import LlamaCppBackend, MlxLmBackend, MlxVlmBackend
 
     backend_name = os.environ.get("DECISION_BACKEND", "vllm")
     if backend_name not in BACKENDS:
         raise RuntimeError(f"DECISION_BACKEND must be one of {', '.join(BACKENDS)}")
     model = _setting("DECISION_MODEL", backend_name, "qwen3.8-27b")
-    if backend_name == "mlx":
+    if backend_name in ("mlx", "mlxvlm"):
         # The served folder holds the served tokenizer; nothing else may stand in.
         tokenizer_path = os.environ.get("DECISION_TOKENIZER", model)
         if tokenizer_path != model:
@@ -87,25 +88,43 @@ async def open_engine():
         headers=headers,
         trust_env=False,
     ) as client:
+        max_images = int(os.environ.get("DECISION_MAX_IMAGES", "0"))
         if backend_name == "vllm":
-            engine = await _vllm_engine(client, tokenizer, model)
+            engine = await _vllm_engine(client, tokenizer, model, max_images)
         else:
             if backend_name == "llamacpp":
                 backend = LlamaCppBackend(
                     client,
                     model,
+                    tokenizer,
                     top_n=int(os.environ.get("DECISION_LLAMACPP_TOP_N", "1024")),
                 )
+            elif backend_name == "mlxvlm":
+                backend = MlxVlmBackend(client, model, tokenizer)
             else:
                 backend = MlxLmBackend(client, model, tokenizer)
             await backend.connect()
+            if max_images > 0 and not backend.supports_images:
+                raise RuntimeError(
+                    f"DECISION_MAX_IMAGES is set but the {backend_name} backend "
+                    "cannot score images"
+                )
             engine = DecisionEngine(
-                client, tokenizer, model, backend.max_model_len, backend=backend
+                client,
+                tokenizer,
+                model,
+                backend.max_model_len,
+                max_images=max_images,
+                backend=backend,
             )
             await backend.verify_labels(engine.labels)
             if backend_name == "llamacpp":
                 sample = build_prompts(_SAMPLE, tokenizer, engine.labels)[0]
                 await backend.verify_prompt(sample, tokenizer.decode(sample))
+        if engine.max_images > 0:
+            # Prove the served model sees images and returns label scores
+            # before advertising image input.
+            await engine.classify(_IMAGE_SAMPLE)
         yield engine
 
 
@@ -116,8 +135,18 @@ _SAMPLE = DecisionRequest.model_validate(
     }
 )
 
+_IMAGE_SAMPLE = DecisionRequest.model_validate(
+    {
+        "context": "Startup check.",
+        "images": [{"url": probe_image_url()}],
+        "schema": {
+            "gray": {"type": "boolean", "description": "Is the image plain gray?"}
+        },
+    }
+)
 
-async def _vllm_engine(client, tokenizer, model):
+
+async def _vllm_engine(client, tokenizer, model, max_images):
     response = await client.get("/v1/models")
     response.raise_for_status()
     entry = next(
@@ -132,7 +161,7 @@ async def _vllm_engine(client, tokenizer, model):
         entry["max_model_len"],
         max_score_tokens=int(os.environ.get("DECISION_MAX_SCORE_TOKENS", "128")),
         cache_block_tokens=int(os.environ.get("DECISION_CACHE_BLOCK_TOKENS", "0")),
-        max_images=int(os.environ.get("DECISION_MAX_IMAGES", "0")),
+        max_images=max_images,
     )
     if engine.max_score_tokens > 128:
         # Fail startup against a stock backend rather than advertise a

@@ -21,7 +21,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff==0.16.7"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff==0.16.7", "pillow>=10"]
+screen = ["pillow>=10"]
 
 [project.urls]
 Repository = "https://github.com/kikoncuo/jevfire"

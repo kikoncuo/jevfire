@@ -395,11 +395,6 @@ class DecisionEngine:
         return await self._run(request, requested_strategy, prompts, started)
 
     async def _classify_images(self, request: DecisionRequest, started: float):
-        if self.backend is not None:
-            raise ImageInputError(
-                f"The {self.mode} backend does not score images yet; send the "
-                "request without images or use the vLLM backend with image input."
-            )
         if self.max_images == 0:
             raise ImageInputError(
                 f"Model {self.model!r} is served without image input; this "
