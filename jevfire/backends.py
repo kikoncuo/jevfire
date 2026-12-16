@@ -114,6 +114,7 @@ class LlamaCppBackend:
         self.model = model
         self.tokenizer = tokenizer
         self.supports_images = False
+        self.media_marker = LLAMACPP_MEDIA_MARKER
         self.top_n = top_n
         self.n_vocab = 0
         self.max_model_len = 0
@@ -143,6 +144,8 @@ class LlamaCppBackend:
         props = await self.client.get("/props")
         props.raise_for_status()
         modalities = props.json().get("modalities") or {}
+        # Newer servers pick a random marker per start and publish it here.
+        self.media_marker = props.json().get("media_marker") or LLAMACPP_MEDIA_MARKER
         # Started with --mmproj: the server reports vision and takes
         # multimodal_data. Rendering image turns needs the chat template.
         self.supports_images = bool(modalities.get("vision")) and (
@@ -179,7 +182,7 @@ class LlamaCppBackend:
             raise ValueError(
                 "The chat template does not mark images the way llama.cpp expects"
             )
-        return text.replace(_QWEN_IMAGE, LLAMACPP_MEDIA_MARKER), images
+        return text.replace(_QWEN_IMAGE, self.media_marker), images
 
     async def verify_labels(self, labels) -> None:
         """Check every label against the served model's own tokenizer."""

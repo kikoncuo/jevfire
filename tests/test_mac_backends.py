@@ -68,10 +68,11 @@ def request(choices=3, **extra):
 
 
 class FakeLlamaServer:
-    def __init__(self, tokenizer, drop=(), vision=False):
+    def __init__(self, tokenizer, drop=(), vision=False, media_marker=None):
         self.tokenizer = tokenizer
         self.drop = set(drop)
         self.vision = vision
+        self.media_marker = media_marker
         self.calls = []
 
     def __call__(self, http_request):
@@ -80,8 +81,10 @@ class FakeLlamaServer:
             meta = {"n_vocab": VOCAB, "n_ctx": 4096}
             return httpx.Response(200, json={"data": [{"id": "tiny", "meta": meta}]})
         if path == "/props":
-            modalities = {"vision": self.vision, "audio": False}
-            return httpx.Response(200, json={"modalities": modalities})
+            props = {"modalities": {"vision": self.vision, "audio": False}}
+            if self.media_marker:
+                props["media_marker"] = self.media_marker
+            return httpx.Response(200, json=props)
         body = json.loads(http_request.content)
         if path == "/tokenize":
             tokens = self.tokenizer.encode(body["content"])
@@ -182,6 +185,18 @@ async def test_llamacpp_scores_each_field_with_its_images_in_place():
     assert [c["logprob"] for c in boost] == pytest.approx(
         [scores[label.token_id] for label in engine.labels[:2]]
     )
+
+
+async def test_llamacpp_uses_the_media_marker_the_server_publishes():
+    marker = "<__media_WdtfDpJ6PG01__>"
+    tokenizer = ChatTokenizer()
+    server = FakeLlamaServer(tokenizer, vision=True, media_marker=marker)
+    engine = await llama_engine(server, tokenizer=tokenizer, max_images=1)
+    await engine.classify(request(images=[{"url": data_url(PNG_A)}]))
+    for body in server.calls:
+        text = body["prompt"]["prompt_string"]
+        assert text.count(marker) == 1
+        assert "<__media__>" not in text
 
 
 async def test_llamacpp_without_mmproj_refuses_images():
