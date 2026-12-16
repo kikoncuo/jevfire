@@ -12,7 +12,7 @@ The [racing request](../examples/racing-request.json) is a complete example.
 | `strategy` | `auto` | `auto`, `batch`, `prefill_then_batch`, `aligned_prefill` |
 | `score_temperature` | `1.0` | 0.05–10; rescales label logprobs, not generation temperature |
 | `min_probability` | unset | Relative-score abstention threshold from 0–1 |
-| `cache_salt` | unset | Nonempty string, at most 256 chars; passed to vLLM |
+| `cache_salt` | unset | Nonempty string, at most 256 chars; passed to vLLM. The llama.cpp and MLX backends refuse it (422) |
 
 Boolean field: `{"type":"boolean","description":"Is boost explicitly charged?"}`.
 Enum field: `{"type":"enum","description":"Choose a lane.","choices":["left","hold","right"]}`.
@@ -71,7 +71,8 @@ The response includes:
 | `abstained_fields` | Fields below the requested relative-score threshold |
 | `strategy`, `requested_strategy` | Resolved strategy and caller selection |
 | `images` | Number of images the model saw while scoring |
-| `backend_requests` | Number of native vLLM completion calls |
+| `mode` | Scoring backend, for example `vllm_parallel_categorical_scoring` or `llamacpp_parallel_categorical_scoring` |
+| `backend_requests` | Number of completion calls to the backend |
 | `elapsed_ms` | Service-side elapsed time; client latency includes transport |
 | `usage` | Logical prompt/output token usage, including cached tokens and padding |
 | `max_prompt_tokens`, `cache_block_tokens` | Prompt length and configured cache boundary |

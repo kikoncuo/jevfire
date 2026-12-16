@@ -75,6 +75,111 @@ For tenant-specific cache separation, an application gateway can provide a
 secret, application-controlled `cache_salt`; do not rely on a caller's salt
 as an authentication boundary.
 
+## Run on a Mac (llama.cpp or MLX)
+
+On Apple silicon, JEVfire can score with `llama-server` from llama.cpp or with
+`mlx_lm.server`. Choose the backend with `DECISION_BACKEND` (or `--backend`
+on `python -m jevfire`). The guarantees are the same as on vLLM: every label
+is one token of the served model's tokenizer, every requested label score must
+come back, and the answer is always one of the field's own values.
+
+| Backend | Server | How labels are scored |
+|:--|:--|:--|
+| `llamacpp` | `llama-server` | `/completion` on token IDs with `n_probs`, which reports logprobs from the raw logits. A label outside the top `DECISION_LLAMACPP_TOP_N` (default 1024) is scored again over the whole vocabulary. |
+| `mlx` | `mlx_lm.server` | `/v1/completions` returns at most 10 top logprobs. Labels outside them are scored in further calls that add the same `logit_bias` to up to nine labels and to the unbiased top token; each label's logprob is that token's logprob plus the label's difference to it. |
+
+Neither backend accepts `cache_salt` or images yet: a request with either is
+refused with HTTP 422 rather than served without them.
+
+### llama.cpp
+
+```bash
+brew install llama.cpp
+llama-server -m "$(hf download unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q8_0.gguf)" \
+  --alias qwen3.5-0.8b --host 127.0.0.1 --port 8080 -c 16384 -np 4
+```
+
+`-np 4` gives four slots for fields scored side by side; each slot holds
+`-c / -np` tokens, and that per-slot size is the context limit JEVfire enforces.
+`llama-server` keeps each slot's prompt cache, so a repeated context is reused.
+For a vision model add its projector, for example
+`--mmproj mmproj-F16.gguf` from the same repository. JEVfire does not send
+images to llama.cpp yet; the projector only makes the server ready for it.
+
+```bash
+export DECISION_BACKEND=llamacpp
+export DECISION_BACKEND_URL=http://127.0.0.1:8080
+export DECISION_MODEL=qwen3.5-0.8b          # the --alias
+export DECISION_TOKENIZER=Qwen/Qwen3.5-0.8B # the same model's HF tokenizer
+python -m jevfire --port 8010
+```
+
+At startup JEVfire checks each of the 255 labels with the server's own
+`/tokenize`, and checks that a rendered prompt tokenizes the same on both
+sides. A tokenizer that does not match the GGUF stops the sidecar.
+
+### MLX
+
+```bash
+python -m venv ~/.venvs/mlx && ~/.venvs/mlx/bin/pip install 'mlx-lm>=0.32'
+MODEL="$(hf download mlx-community/Qwen3.5-0.8B-8bit)"
+~/.venvs/mlx/bin/mlx_lm.server --model "$MODEL" --host 127.0.0.1 --port 8081
+```
+
+```bash
+export DECISION_BACKEND=mlx
+export DECISION_BACKEND_URL=http://127.0.0.1:8081
+export DECISION_MODEL="$MODEL"   # the folder the server was started with
+python -m jevfire --port 8010
+```
+
+With `mlx`, `DECISION_MODEL` is the local model folder: JEVfire reads the
+tokenizer and context length from it, and rejects any answer the server
+labels with another model (`mlx_lm.server` loads whatever model a request
+names). Each request also checks that the server counted the same prompt
+tokens JEVfire sent. MLX vision models (`mlx-vlm`) are not wired in.
+
+### One request from the command line
+
+`--request` answers one request file and exits, without starting HTTP:
+
+```bash
+python -m jevfire --backend llamacpp --url http://127.0.0.1:8080 \
+  --model qwen3.5-0.8b --tokenizer Qwen/Qwen3.5-0.8B \
+  --request examples/racing-request.json
+```
+
+### Measured on an M4 Max (48 GB)
+
+Qwen3.5-0.8B, the two-field [racing request](../examples/racing-request.json),
+24 timed requests per row after 2 warm-up requests, one at a time, measured
+around `classify` in the same process (transport to the server included).
+Cold: each request has a new context, so only the fixed system prompt can be
+reused. Warm: the same request repeats, and the server serves the context
+from its cache (llama.cpp evaluated 4 new tokens per field).
+Raw results: [benchmarks/results/mac](../benchmarks/results/mac).
+
+| Backend | Weights | Prefix | Median | p95 |
+|:--|:--|:--|--:|--:|
+| llama.cpp 0.9.0 (build 12110) | Q8_0 GGUF | cold | 71.0 ms | 75.6 ms |
+| llama.cpp 0.9.0 (build 12110) | Q8_0 GGUF | warm | 19.7 ms | 20.5 ms |
+| mlx-lm 0.32.2 | MLX 8-bit | cold | 61.8 ms | 63.4 ms |
+| mlx-lm 0.32.2 | MLX 8-bit | warm | 14.5 ms | 15.3 ms |
+
+Rerun with `python scripts/mac_latency.py examples/racing-request.json` and the
+same `DECISION_*` variables. Many-choice fields cost more calls on MLX (one
+per nine labels outside the top 10).
+
+### Configuration for Mac backends
+
+| Variable | Default | Purpose |
+|:--|:--|:--|
+| `DECISION_BACKEND` | `vllm` | `vllm`, `llamacpp` or `mlx` |
+| `DECISION_BACKEND_URL` | `DECISION_VLLM_URL`, else per backend | Server root |
+| `DECISION_MODEL` | required | llama.cpp alias, or the MLX model folder |
+| `DECISION_TOKENIZER` | required for llama.cpp | The served model's tokenizer; with MLX it must be the model folder |
+| `DECISION_LLAMACPP_TOP_N` | `1024` | First-pass `n_probs`; missing labels trigger a full-vocabulary pass |
+
 ## Cache alignment
 
 The tested hybrid model used **1,568-token cache blocks** and Mamba `align`
