@@ -76,12 +76,54 @@ noise. The medians of `after_key` and `warm_prime` agree within 2%.
 
 ### MLX, lmstudio-community/Qwen4-35B-A3B-MLX-4bit (mlx-vlm 0.8.5)
 
-Not measured at n = 20 yet. The model loads in 7.7 min from the external disk
-and holds 30 GB. With my usual apps open, free memory fell to 15% during the
-first decisions, so I stopped the server. Two decisions on one screenshot took
-7.0 s and 7.9 s (six requests each: top 20 logprobs plus the bias pass for
-labels outside them). mlx-vlm's prefix cache is off unless the server starts
-with `APC_ENABLED=1`, so those two did not reuse the screenshot.
+Server: `APC_ENABLED=1 mlx_vlm.server --port 8082 --model <folder>
+--top-logprobs-k 20`, then reloaded with `apc_memory_reserve_gb: 0` and
+`apc_disk_enabled: false` (through `PATCH /v1/settings`). With the automatic
+reserve, every request failed with "cannot fit the APC prefill memory budget"
+next to the 30 GB of weights. Each decision is six requests (three fields, top
+20 logprobs plus the bias pass for labels outside them). 20 decisions per row
+after 2 warmup decisions. File: `mlxvlm-qwen4-35b-a3b-4bit.json`.
+
+| Measure | median | p95 | range |
+|---|---|---|---|
+| Cold, new screenshot | 7.2 s | 10.8 s | 4.9-12.8 s |
+| Warm, same screenshot, new phrase | **2.99 s** | 3.28 s | 2.87-3.36 s |
+| First request on a screenshot (prime, one decision) | 5.7 s | | one run |
+
+The prefix cache does reuse the screenshot here without any prime trick: the
+server log shows a repeated field request with 1366 of 1367 tokens cached
+(prefill 0.02 s) and a new phrase on a cached screenshot with 1282 of 1409
+cached (0.28 s), against 1.3-1.5 s for a full prefill of about 1400 tokens.
+What is left in the 3 s warm decision is six requests at about 0.5 s each,
+most of it outside the prefill; I infer image decoding and vision preprocessing
+per request plus HTTP, but did not profile it. `usage.prompt_tokens` sums all
+six requests and does not say how many were cached.
+
+Memory: `phys_footprint` of the server 31.7 GB after loading, 32.8 GB after the
+runs (RSS is 0.2-0.3 GB because MLX memory is GPU-wired). Loading took about 8
+min from the external disk. During the run the Mac's free memory went down to
+10% with swap steady at about 10.5 GB.
+
+**Accuracy** on the same 24 screenshots:
+
+| | MLX 4-bit | llama.cpp UD-Q4_K_M |
+|---|---|---|
+| Target cell or next to it | 10 / 24 | 13 / 24 |
+| Answer cell inside the hand-marked box | 16 / 24 | 20 / 24 |
+| Action as expected | 24 / 24 | 24 / 24 |
+
+### Both backends side by side
+
+| | llama.cpp | MLX |
+|---|---|---|
+| Cold decision, median / p95 | 12.7 / 20.9 s | 7.2 / 10.8 s |
+| Warm decision (screenshot cached), median / p95 | 1.46 / 2.05 s (with prime) | 2.99 / 3.28 s |
+| After the key, screenshot sent while talking | 1.48 / 1.95 s | about 3.0 s (warm row) |
+| Memory of the server | 7-24 GB mapped + 2-9.5 GB own | 32 GB |
+| Inside the box | 20 / 24 | 16 / 24 |
+
+Neither is at milliseconds. llama.cpp is faster after the key and more
+accurate, and uses less memory; MLX is faster cold and needs no prime.
 
 ## Run it
 
