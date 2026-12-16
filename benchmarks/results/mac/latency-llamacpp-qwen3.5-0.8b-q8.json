@@ -1,0 +1,28 @@
+{
+  "cold": {
+    "runs": 24,
+    "median_ms": 71.0,
+    "p95_ms": 75.6,
+    "min_ms": 67.6,
+    "max_ms": 202.1,
+    "backend_requests": 2,
+    "last_parsed_json": {
+      "maneuver": "brake",
+      "boost": true
+    }
+  },
+  "warm": {
+    "runs": 24,
+    "median_ms": 19.7,
+    "p95_ms": 20.5,
+    "min_ms": 18.9,
+    "max_ms": 23.5,
+    "backend_requests": 2,
+    "last_parsed_json": {
+      "maneuver": "brake",
+      "boost": true
+    }
+  },
+  "mode": "llamacpp_parallel_categorical_scoring",
+  "model": "qwen3.5-0.8b"
+}

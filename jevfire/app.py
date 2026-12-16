@@ -1,4 +1,4 @@
-"""Serve categorical decisions beside a CUDA vLLM deployment."""
+"""Serve categorical decisions beside vLLM, llama.cpp or an MLX server."""
 
 import os
 from contextlib import asynccontextmanager
@@ -6,16 +6,47 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, HTTPException
 
-from .core import BackendError, DecisionEngine
+from .core import BackendError, DecisionEngine, build_prompts
 from .models import DecisionRequest
+
+BACKENDS = ("vllm", "llamacpp", "mlx")
+DEFAULT_URLS = {
+    "vllm": "http://127.0.0.1:8000",
+    "llamacpp": "http://127.0.0.1:8080",
+    "mlx": "http://127.0.0.1:8080",
+}
+
+
+def _setting(name: str, backend: str, vllm_default: str | None = None) -> str:
+    """vLLM keeps its documented defaults; Mac backends need explicit values."""
+    value = os.environ.get(name)
+    if value:
+        return value
+    if backend == "vllm" and vllm_default is not None:
+        return vllm_default
+    raise RuntimeError(f"{name} is required with DECISION_BACKEND={backend}")
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def open_engine():
+    """Connect to the configured server, verify model and labels, yield an engine."""
     from transformers import AutoTokenizer
 
-    model = os.environ.get("DECISION_MODEL", "qwen3.8-27b")
-    tokenizer_path = os.environ.get("DECISION_TOKENIZER", "Qwen/Qwen3.8-27B-FP8")
+    from .backends import LlamaCppBackend, MlxLmBackend
+
+    backend_name = os.environ.get("DECISION_BACKEND", "vllm")
+    if backend_name not in BACKENDS:
+        raise RuntimeError(f"DECISION_BACKEND must be one of {', '.join(BACKENDS)}")
+    model = _setting("DECISION_MODEL", backend_name, "qwen3.8-27b")
+    if backend_name == "mlx":
+        # The served folder holds the served tokenizer; nothing else may stand in.
+        tokenizer_path = os.environ.get("DECISION_TOKENIZER", model)
+        if tokenizer_path != model:
+            raise RuntimeError("With mlx, DECISION_TOKENIZER must be DECISION_MODEL")
+    else:
+        tokenizer_path = _setting(
+            "DECISION_TOKENIZER", backend_name, "Qwen/Qwen3.8-27B-FP8"
+        )
     tokenizer = AutoTokenizer.from_pretrained(
         tokenizer_path,
         revision=os.environ.get("DECISION_TOKENIZER_REVISION"),
@@ -24,35 +55,78 @@ async def lifespan(app: FastAPI):
     headers = {}
     if os.environ.get("DECISION_VLLM_API_KEY"):
         headers["Authorization"] = "Bearer " + os.environ["DECISION_VLLM_API_KEY"]
+    base_url = (
+        os.environ.get("DECISION_BACKEND_URL")
+        or os.environ.get("DECISION_VLLM_URL")
+        or DEFAULT_URLS[backend_name]
+    )
     async with httpx.AsyncClient(
-        base_url=os.environ.get("DECISION_VLLM_URL", "http://127.0.0.1:8000"),
+        base_url=base_url,
         timeout=httpx.Timeout(120, connect=5),
         headers=headers,
         trust_env=False,
     ) as client:
-        response = await client.get("/v1/models")
-        response.raise_for_status()
-        entry = next(
-            (item for item in response.json()["data"] if item["id"] == model), None
-        )
-        if entry is None:
-            raise RuntimeError(f"Configured model {model!r} is not served by vLLM")
-        app.state.engine = DecisionEngine(
-            client,
-            tokenizer,
-            model,
-            entry["max_model_len"],
-            max_score_tokens=int(os.environ.get("DECISION_MAX_SCORE_TOKENS", "128")),
-            cache_block_tokens=int(os.environ.get("DECISION_CACHE_BLOCK_TOKENS", "0")),
-        )
-        if app.state.engine.max_score_tokens > 128:
-            # Fail startup against a stock backend rather than advertise a
-            # working endpoint that fails on large category sets.
-            await app.state.engine._score(
-                [tokenizer.encode("Choose A.", add_special_tokens=False)],
-                [label.token_id for label in app.state.engine.labels],
-                None,
+        if backend_name == "vllm":
+            engine = await _vllm_engine(client, tokenizer, model)
+        else:
+            if backend_name == "llamacpp":
+                backend = LlamaCppBackend(
+                    client,
+                    model,
+                    top_n=int(os.environ.get("DECISION_LLAMACPP_TOP_N", "1024")),
+                )
+            else:
+                backend = MlxLmBackend(client, model, tokenizer)
+            await backend.connect()
+            engine = DecisionEngine(
+                client, tokenizer, model, backend.max_model_len, backend=backend
             )
+            await backend.verify_labels(engine.labels)
+            if backend_name == "llamacpp":
+                sample = build_prompts(_SAMPLE, tokenizer, engine.labels)[0]
+                await backend.verify_prompt(sample, tokenizer.decode(sample))
+        yield engine
+
+
+_SAMPLE = DecisionRequest.model_validate(
+    {
+        "context": "Startup check.",
+        "schema": {"ok": {"type": "boolean", "description": "Is this a check?"}},
+    }
+)
+
+
+async def _vllm_engine(client, tokenizer, model):
+    response = await client.get("/v1/models")
+    response.raise_for_status()
+    entry = next(
+        (item for item in response.json()["data"] if item["id"] == model), None
+    )
+    if entry is None:
+        raise RuntimeError(f"Configured model {model!r} is not served by vLLM")
+    engine = DecisionEngine(
+        client,
+        tokenizer,
+        model,
+        entry["max_model_len"],
+        max_score_tokens=int(os.environ.get("DECISION_MAX_SCORE_TOKENS", "128")),
+        cache_block_tokens=int(os.environ.get("DECISION_CACHE_BLOCK_TOKENS", "0")),
+    )
+    if engine.max_score_tokens > 128:
+        # Fail startup against a stock backend rather than advertise a
+        # working endpoint that fails on large category sets.
+        await engine._score(
+            [tokenizer.encode("Choose A.", add_special_tokens=False)],
+            [label.token_id for label in engine.labels],
+            None,
+        )
+    return engine
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with open_engine() as engine:
+        app.state.engine = engine
         yield
 
 
@@ -72,12 +146,16 @@ app = FastAPI(
 async def health():
     engine = app.state.engine
     try:
-        response = await engine.client.get("/health")
-        response.raise_for_status()
+        if engine.backend is not None:
+            await engine.backend.health()
+        else:
+            response = await engine.client.get("/health")
+            response.raise_for_status()
     except httpx.HTTPError as exc:
-        raise HTTPException(503, "vLLM backend is unavailable") from exc
+        raise HTTPException(503, "Inference backend is unavailable") from exc
     return {
         "status": "ok",
+        "backend": engine.mode.removesuffix("_parallel_categorical_scoring"),
         "model": engine.model,
         "max_choices": len(engine.labels),
         "max_score_tokens": engine.max_score_tokens,
@@ -91,8 +169,8 @@ async def decisions(request: DecisionRequest):
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     except httpx.TimeoutException as exc:
-        raise HTTPException(504, "vLLM scoring timed out") from exc
+        raise HTTPException(504, "Backend scoring timed out") from exc
     except (BackendError, httpx.HTTPError) as exc:
         raise HTTPException(
-            502, "vLLM scoring failed; no decision was substituted"
+            502, "Backend scoring failed; no decision was substituted"
         ) from exc

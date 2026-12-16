@@ -1,0 +1,28 @@
+{
+  "cold": {
+    "runs": 24,
+    "median_ms": 61.8,
+    "p95_ms": 63.4,
+    "min_ms": 60.7,
+    "max_ms": 64.0,
+    "backend_requests": 2,
+    "last_parsed_json": {
+      "maneuver": "brake",
+      "boost": true
+    }
+  },
+  "warm": {
+    "runs": 24,
+    "median_ms": 14.5,
+    "p95_ms": 15.3,
+    "min_ms": 13.7,
+    "max_ms": 15.4,
+    "backend_requests": 2,
+    "last_parsed_json": {
+      "maneuver": "brake",
+      "boost": true
+    }
+  },
+  "mode": "mlx_lm_parallel_categorical_scoring",
+  "model": "mlx-community/Qwen3.5-0.8B-8bit (snapshot 87e768fb)"
+}
