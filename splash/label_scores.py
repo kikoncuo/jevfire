@@ -16,6 +16,7 @@ Answer: {"option_logits", "prompt_tokens", "cached_tokens", "forward_seconds",
 
 import dataclasses
 
+from server import protocol as wire
 from server import request_fields
 from server.dialects import scoring
 from server.errors import APIError
@@ -49,8 +50,13 @@ def wrap(original):
                 if key in body:
                     chat[key] = body[key]
             job = app.prepare(chat, deadline=deadline)
+            # A score job runs with default greedy sampling, as Splash's judgments.
             job = dataclasses.replace(
-                job, max_new_tokens=0, score_tokens=tuple(label_ids)
+                job,
+                max_new_tokens=0,
+                score_tokens=tuple(label_ids),
+                sampling=wire.SamplingParameters(),
+                seed=0,
             )
         elif "prompt" in body:
             prompt = _ids(body["prompt"], "prompt")
