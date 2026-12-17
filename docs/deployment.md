@@ -87,8 +87,9 @@ come back, and the answer is always one of the field's own values.
 |:--|:--|:--|
 | `llamacpp` | `llama-server` | `/completion` on token IDs with `n_probs`, which reports logprobs from the raw logits. A label outside the top `DECISION_LLAMACPP_TOP_N` (default 1024) is scored again over the whole vocabulary. |
 | `mlx` | `mlx_lm.server` | `/v1/completions` returns at most 10 top logprobs. Labels outside them are scored in further calls that add the same `logit_bias` to up to nine labels and to the unbiased top token; each label's logprob is that token's logprob plus the label's difference to it. |
+| `splash` | [Splash](https://github.com/incoai/splash) started with `splash/serve.py` | A route added to Splash's `/v1/judgments` runs Jevfire's own prompt (chat with images, or token IDs) as a score job of Splash's engine, which returns the raw logits of the label tokens where the prompt ends. Images and `cache_salt` are supported. |
 
-Neither backend accepts `cache_salt` or images yet: a request with either is
+The llama.cpp and MLX backends do not accept `cache_salt`, and `mlx` no images: a request with either is
 refused with HTTP 422 rather than served without them.
 
 ### llama.cpp
@@ -142,6 +143,35 @@ labels with another model (`mlx_lm.server` loads whatever model a request
 names). Each request also checks that the server counted the same prompt
 tokens JEVfire sent. MLX vision models (`mlx-vlm`) are not wired in.
 
+### Splash
+
+Splash's OpenAI routes refuse `logprobs` and `top_logprobs`, so a plain Splash
+server cannot score labels. Its engine can: `splash/serve.py` runs Splash's own
+`splash serve` and adds label scoring to `/v1/judgments` (requests without
+`label_ids` still get Splash's own judgments). Run it with Splash's Python:
+
+```bash
+brew install incoai/tap/splash
+"$(brew --prefix splash)/libexec/python/bin/python3" -s splash/serve.py serve \
+  --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8090 --max-context 32K
+```
+
+```bash
+export DECISION_BACKEND=splash
+export DECISION_BACKEND_URL=http://127.0.0.1:8090
+export DECISION_MODEL=unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M   # the id /v1/models lists
+export DECISION_TOKENIZER=Qwen/Qwen4-35B-A3B
+python -m jevfire --port 8010
+```
+
+Scores are the label logits through a log-softmax over the requested labels.
+For one prompt they differ from full-vocabulary logprobs by a constant, so the
+probabilities JEVfire reports are the same. The first field's prompt runs
+alone and the others follow it together, reusing its cached image and context.
+The route reaches into Splash's server modules, which are not a public API:
+after a Splash upgrade, run `pytest tests/test_splash_backend.py` and one live
+request before relying on it.
+
 ### One request from the command line
 
 `--request` answers one request file and exits, without starting HTTP:
@@ -177,9 +207,9 @@ per nine labels outside the top 10).
 
 | Variable | Default | Purpose |
 |:--|:--|:--|
-| `DECISION_BACKEND` | `vllm` | `vllm`, `llamacpp` or `mlx` |
+| `DECISION_BACKEND` | `vllm` | `vllm`, `llamacpp`, `mlx`, `mlxvlm` or `splash` |
 | `DECISION_BACKEND_URL` | `DECISION_VLLM_URL`, else per backend | Server root |
-| `DECISION_MODEL` | required | llama.cpp alias, or the MLX model folder |
+| `DECISION_MODEL` | required | llama.cpp alias, the MLX model folder, or Splash's model id |
 | `DECISION_TOKENIZER` | required for llama.cpp | The served model's tokenizer; with MLX it must be the model folder |
 | `DECISION_LLAMACPP_TOP_N` | `1024` | First-pass `n_probs`; missing labels trigger a full-vocabulary pass |
 
