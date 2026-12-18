@@ -40,6 +40,11 @@ class HybridLlamaServer:
     only up to the last checkpoint at or before where the two prompts part.
     A checkpoint is written where each processed prompt ends. Every image
     whose marker lies after the reused part is encoded and read again.
+
+    The server reads a prompt in pieces: text, image, text. A prompt whose
+    reused part ends inside a text piece reads that piece in two, and the
+    real model's numbers then move (by up to 0.4 in probability on
+    Qwen4-35B-A3B), so here its scores move too.
     """
 
     def __init__(self, tokenizer, slots=6):
@@ -71,13 +76,18 @@ class HybridLlamaServer:
             # The server tells images apart by their content, as its cache does.
             parts = prompt["prompt_string"].split(MARKER)
             images = iter(prompt["multimodal_data"])
-            text = parts[0] + "".join(MARKER + next(images) + p for p in parts[1:])
+            text, pieces = parts[0], {0}
+            for part in parts[1:]:
+                pieces.add(len(text))
+                text += MARKER + next(images)
+                pieces.add(len(text))
+                text += part
         else:
-            text = str(prompt)
-        self._process(body["id_slot"], text)
+            text, pieces = str(prompt), {0}
+        split = self._process(body["id_slot"], text, pieces)
         if body["n_predict"] == 0:
             return httpx.Response(200, json={"tokens_evaluated": len(text)})
-        scores = logprobs(logits_for(str(prompt)))
+        scores = logprobs(logits_for(str(prompt) + ("split" if split else "")))
         ranked = sorted(range(VOCAB), key=lambda t: -scores[t])[: body["n_probs"]]
         top = [{"id": t, "token": "?", "logprob": scores[t]} for t in ranked]
         return httpx.Response(
@@ -89,7 +99,7 @@ class HybridLlamaServer:
             },
         )
 
-    def _process(self, slot, text):
+    def _process(self, slot, text, pieces):
         cached = self.cached[slot]
         common = len(os.path.commonprefix([cached, text]))
         if common == len(cached):
@@ -104,6 +114,7 @@ class HybridLlamaServer:
         self.checkpoints[slot] = {c for c in self.checkpoints[slot] if c <= reused}
         self.checkpoints[slot].add(len(text))
         self.cached[slot] = text
+        return reused not in pieces | {len(text)}
 
 
 def screen_request(shot=b"\x89PNG shot", query=None):
@@ -178,15 +189,15 @@ async def test_fields_in_one_context_score_exactly_what_separate_prompts_scored(
     ]
 
 
-async def test_the_shared_part_holds_the_images_and_context_but_no_field():
+async def test_the_shared_part_ends_where_the_last_image_ends():
     server = HybridLlamaServer(ChatTokenizer())
     engine = await engine_on(server)
     await engine.classify(screen_request(query="Pulsa guardar"))
     prime, *fields = server.calls
     assert prime["n_predict"] == 0
     shared = prime["prompt"]["prompt_string"]
-    assert MARKER in shared and "A form with a Save button." in shared
-    assert '"name"' not in shared and "Pulsa guardar" not in shared
+    assert shared.endswith(MARKER)
+    assert "A form with a Save button." not in shared and "Pulsa guardar" not in shared
     assert len({json.dumps(c["prompt"]) for c in fields}) == 4
     assert {c["id_slot"] for c in server.calls} == {prime["id_slot"]}
     for call in fields:
@@ -237,6 +248,16 @@ def test_the_shared_part_is_a_token_prefix_with_a_real_qwen_tokenizer():
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(QWEN)
+
+    def server_tokens(text):
+        # llama-server tokenizes the text between images piece by piece.
+        tokens = []
+        for i, piece in enumerate(text.split(MARKER)):
+            tokens += (["image"] if i else []) + tokenizer.encode(
+                piece, add_special_tokens=False
+            )
+        return tokens
+
     backend = LlamaCppBackend(None, "qwen", tokenizer)
     labels = [Label(t, tokenizer.encode(t)[0]) for t in "ABCDEFGHIJ"]
     for query in (None, "Pulsa guardar", "}{\n"):
@@ -246,8 +267,7 @@ def test_the_shared_part_is_a_token_prefix_with_a_real_qwen_tokenizer():
                 backend.render, build_messages(screen_request(query=query), labels)
             )
         ]
-        shared = backend.shared_prefix(prompts)["prompt_string"]
-        cached = tokenizer.encode(shared, add_special_tokens=False)
+        cached = server_tokens(backend.shared_prefix(prompts)["prompt_string"])
         for prompt in prompts:
-            tokens = tokenizer.encode(prompt["prompt_string"], add_special_tokens=False)
+            tokens = server_tokens(prompt["prompt_string"])
             assert tokens[: len(cached)] == cached, query

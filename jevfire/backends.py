@@ -296,18 +296,30 @@ class LlamaCppBackend:
         ]
 
     def shared_prefix(self, prompts):
-        """What every prompt starts with, ended after a newline.
+        """What every prompt starts with, up to the end of its last image.
 
-        A newline ends a piece for BPE pre-tokenizers, so the shared text
-        tokenizes as a prefix of each prompt. Every image must be inside it.
+        llama-server reads a prompt with images in pieces: the text before an
+        image, the image, the text after it. Ending the shared part at the
+        last image keeps those pieces as they are, so each field computes
+        what it would compute alone. A cut inside the text after the image
+        splits that piece in two, and on a hybrid model that moves a field's
+        probabilities by up to 0.4. Without images the text is cut after a
+        newline, which ends a piece for BPE pre-tokenizers.
         """
         if isinstance(prompts[0], dict):
             images = prompts[0]["multimodal_data"]
             if any(p["multimodal_data"] != images for p in prompts):
                 return None
             common = os.path.commonprefix([p["prompt_string"] for p in prompts])
-            text = common[: common.rfind("\n") + 1]
-            if not text or text.count(self.media_marker) != len(images):
+            if common.count(self.media_marker) != len(images):
+                return None
+            if images:
+                text = common[
+                    : common.rfind(self.media_marker) + len(self.media_marker)
+                ]
+            else:
+                text = common[: common.rfind("\n") + 1] or None
+            if not text:
                 return None
             return {"prompt_string": text, "multimodal_data": images}
         return os.path.commonprefix(prompts) or None
