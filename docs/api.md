@@ -144,13 +144,19 @@ slot overwrite each other's prefix. A prefix stays only until the next request
 in that slot with a different prefix, so prefill once per screen and schema,
 right before the decision.
 
-### Shared context on Splash
+### One call per decision on Splash
 
 Splash also resumes a prompt only where it kept a state. The Splash backend
-names the part a decision's fields share (system prompt, images, context), and
-a state is kept where it ends: the first field computes it and the others
-resume there. Prefill computes that shared part once, without scoring; the
-decision then computes each field's definition and the query.
+sends a decision as one call: the part its fields share (system prompt, images,
+context) once, and how each field goes on. Splash computes the shared part once,
+keeps a state where it ends, and then computes the fields together in one pass,
+up to its `--max-concurrent-requests`.
+
+Prefill computes the shared part and also each field's definition, without
+scoring, and keeps a state after each. The decision that follows computes only
+the last few tokens of a definition, the query and the end of the chat template.
+A decision that asks other fields on the same images and context still starts
+after the shared part.
 
 ## Response
 
