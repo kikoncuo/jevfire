@@ -1,29 +1,28 @@
-"""Label scores on Splash's engine, images included: /v1/judgments with "label_ids".
+"""Label scores on Splash's engine: /v1/judgments with "label_ids".
 
 Splash's own /v1/judgments scores options from raw last-position logits, but only for
-its fixed text prompt. Its engine scores any prompt: a job with max_new_tokens 0 and
-score_tokens returns the raw logits of those tokens where the prompt ends. This add-on
-gives that to Jevfire for a whole decision in one call: what its fields share, once,
-and how each field's prompt goes on from there.
+its fixed text prompt. Its engine returns the raw logits of chosen tokens where any
+prompt ends: a job with max_new_tokens 0 and score_tokens. (A prompt with images needs
+the fork that build_fork.sh builds; Splash 1.8.2 refuses it.) This add-on gives that to
+Jevfire for a whole decision in one call: what its fields share, once, and how each
+field's prompt goes on from there.
 
   {"label_ids": [...], "messages": [...], "endings": ["...", ...]}
-      a chat conversation (image parts allowed) whose last text part is the shared
-      context. Each ending is added to that text, and the conversation is prepared
-      exactly as /v1/chat/completions prepares it (template with thinking off, image
-      encoding, prefix cache);
+      a chat conversation whose last text part is the shared context. Each ending is
+      added to that text, and the conversation is prepared as /v1/chat/completions
+      prepares it, with thinking off;
   {"label_ids": [...], "prompt": [ids], "endings": [[ids], ...]}
       the same from token ids, scored as given.
 
-All the prompts go to the engine together, which computes up to --max-concurrent-requests
-of them in one pass.
+All the prompts go to the engine together, which can then compute them in one pass, at
+most --max-concurrent-requests of them.
 
-On a model with recurrent layers, Splash resumes a prompt only where it kept a state: at
-the end of its head (normally the system prompt) and at the end of the prompt. The head
-is moved here to the end of the shared part, so the images and context are read once.
+A model with recurrent layers resumes a prompt only where Splash kept a state. Splash
+keeps one near the end of a prompt and one where its head, normally the system prompt,
+ends. Here the head ends with the shared part, so the images and context are read once.
 
-With "prefill": true nothing is scored. Each prompt stops where its ending does, before
-the template closes the turn, so a state is kept there too: a later call whose endings
-start with these ones computes only what it adds.
+With "prefill": true each prompt stops where its ending does, before the template closes
+the turn, so a state is kept there too, and the logits in the answer mean nothing.
 
 Answer: {"results": [{"option_logits", "prompt_tokens", "cached_tokens",
 "forward_seconds", "total_seconds"}, ...]}, one per ending. Bodies without "label_ids"
@@ -31,14 +30,22 @@ go to Splash's own judgments.
 """
 
 import dataclasses
+import typing
 
 from server import protocol as wire
 from server import request_fields
 from server.dialects import scoring
 from server.errors import APIError
 
-# Any text a prompt does not go on with by itself: shows where an ending stops.
-GOES_ON = "{"
+# Added to an ending to find where it stops in the rendered prompt: the prompts with and
+# without it agree up to there. The template never closes a turn with it.
+BOUNDARY_PROBE = "{"
+
+
+class Prompt(typing.NamedTuple):
+    job: typing.Any
+    ready_tokens: int  # what a prefill computes: the prompt without the template's end
+    shared_tokens: int
 
 
 def _ids(value, what):
@@ -52,7 +59,6 @@ def _ids(value, what):
 
 
 def _shared_length(a, b):
-    """How many leading tokens two prompts have in common."""
     for i, (x, y) in enumerate(zip(a, b)):
         if x != y:
             return i
@@ -60,7 +66,6 @@ def _shared_length(a, b):
 
 
 def _with_ending(messages, ending):
-    """The conversation with more text at the end of its last text part."""
     *before, last = messages
     content = last["content"]
     if isinstance(content, list):
@@ -71,8 +76,7 @@ def _with_ending(messages, ending):
     return [*before, {**last, "content": content}]
 
 
-def _chat_prompts(app, body, endings, prefill, deadline):
-    """(job, where its ending stops) per ending, and where the shared part ends."""
+def _chat_prompts(app, body, endings, deadline):
     chat = {"max_tokens": 1, "temperature": 0, "reasoning_effort": "none"}
     for key in ("model", "cache_salt", "priority"):
         if key in body:
@@ -87,16 +91,16 @@ def _chat_prompts(app, body, endings, prefill, deadline):
             ) from None
         return app.prepare({**chat, "messages": messages}, deadline=deadline)
 
-    prompts = []
-    for ending in endings:
-        job = prepare(ending)
-        end = len(job.prompt_tokens)
-        if prefill:
-            longer = prepare(ending + GOES_ON)
-            end = _shared_length(job.prompt_tokens, longer.prompt_tokens)
-        prompts.append((job, end))
-    shared = _shared_length(prompts[0][0].prompt_tokens, prepare("").prompt_tokens)
-    return prompts, shared
+    def tokens_before_probe(job, ending):
+        probed = prepare(ending + BOUNDARY_PROBE)
+        return _shared_length(job.prompt_tokens, probed.prompt_tokens)
+
+    jobs = [prepare(ending) for ending in endings]
+    shared = tokens_before_probe(prepare(""), "")
+    return [
+        Prompt(job, tokens_before_probe(job, ending), shared)
+        for job, ending in zip(jobs, endings)
+    ]
 
 
 def _token_prompts(app, body, endings, deadline):
@@ -113,8 +117,8 @@ def _token_prompts(app, body, endings, deadline):
             request_fields.priority(body),
             request_fields.cache_salt(body),
         )
-        prompts.append((job, len(tokens)))
-    return prompts, len(shared)
+        prompts.append(Prompt(job, len(tokens), len(shared)))
+    return prompts
 
 
 def _jobs(app, body, deadline):
@@ -122,26 +126,25 @@ def _jobs(app, body, deadline):
     endings = body.get("endings")
     if not isinstance(endings, list) or not endings:
         raise APIError(400, "endings must be a non-empty array")
-    prefill = body.get("prefill") is True
     if "messages" in body:
-        prompts, shared = _chat_prompts(app, body, endings, prefill, deadline)
+        prompts = _chat_prompts(app, body, endings, deadline)
     elif "prompt" in body:
-        prompts, shared = _token_prompts(app, body, endings, deadline)
+        prompts = _token_prompts(app, body, endings, deadline)
     else:
         raise APIError(400, "send messages or prompt with label_ids")
     jobs = []
-    for job, end in prompts:
+    for job, ready_tokens, shared_tokens in prompts:
         # A score job runs with default greedy sampling, as Splash's judgments.
         changes = {
             "max_new_tokens": 0,
             "score_tokens": tuple(label_ids),
             "sampling": wire.SamplingParameters(),
             "seed": 0,
-            "head_tokens": min(shared, end - 1),
+            "head_tokens": min(shared_tokens, ready_tokens - 1),
         }
-        if prefill:
+        if body.get("prefill") is True:
             changes |= {
-                "prompt_tokens": job.prompt_tokens[:end],
+                "prompt_tokens": job.prompt_tokens[:ready_tokens],
                 "generation_prompt_tokens": 0,
             }
         jobs.append(dataclasses.replace(job, **changes))
@@ -149,7 +152,6 @@ def _jobs(app, body, deadline):
 
 
 def _run_together(exchange, jobs):
-    """Every job's result. One that fails ends the others."""
     try:
         for job in jobs:
             exchange.submit(job)

@@ -42,8 +42,6 @@ class FakeSplash:
         assert path == "/v1/judgments"
         body = json.loads(http_request.content)
         self.calls.append(body)
-        if "label_ids" not in body:  # Splash's own judgments refuse our fields
-            return httpx.Response(400, json={"error": {"message": "unsupported"}})
         assert body["model"] == "qwen4"
         ids = body["label_ids"]
         if len(ids) < 2:  # the engine's own minimum

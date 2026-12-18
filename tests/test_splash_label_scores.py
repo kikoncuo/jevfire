@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROUTE = Path(__file__).parent.parent / "splash" / "label_scores.py"
-IMAGE = -7  # an image's placeholder token
+IMAGE_PLACEHOLDER = -7
 
 
 class APIError(Exception):
@@ -28,7 +28,7 @@ class Job:
 
 
 class App:
-    """Renders a conversation one character per token, as Splash would."""
+    """Renders a conversation with one token per character."""
 
     max_context = 1000
 
@@ -44,7 +44,7 @@ class App:
         body = []
         for part in content:
             body += (
-                [IMAGE] * 4
+                [IMAGE_PLACEHOLDER] * 4
                 if part["type"] == "image_url"
                 else [ord(c) for c in part["text"]]
             )
@@ -132,7 +132,7 @@ def conversation(text):
 
 
 def text_of(tokens):
-    return "".join("#" if t == IMAGE else chr(t) for t in tokens)
+    return "".join("#" if t == IMAGE_PLACEHOLDER else chr(t) for t in tokens)
 
 
 SCREEN = "<s>Choose.####screen\n"

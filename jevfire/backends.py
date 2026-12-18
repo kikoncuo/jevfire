@@ -33,8 +33,9 @@ class ScoringBackend(Protocol):
     every backend: images travel inside the conversations.
 
     A backend may also define
-    ``async prefill(prompts, cache_salt) -> (usage, calls)``: compute and keep each prompt, already cut where its query goes, without
-    scoring it. ``/v1/prefill`` answers 501 on a backend without it.
+    ``async prefill(prompts, cache_salt) -> (usage, calls)``: compute and keep
+    each prompt, already cut where its query goes, without scoring it.
+    ``/v1/prefill`` answers 501 on a backend without it.
     """
 
     mode: str
@@ -95,17 +96,12 @@ def _choice(index: int, scores: dict[int, float]) -> dict:
     }
 
 
-def text_before_field(text: str) -> int:
-    """Where a prompt's field definition starts: after its context and newline.
-
-    JSON escapes the newlines of user data, so the first match is the separator
-    itself. 0 without a definition.
-    """
-    return text.find("\n" + FIELD_INTRO) + 1
+def text_before_field(text: str) -> str | None:
+    before, intro, _ = text.partition("\n" + FIELD_INTRO)
+    return before + "\n" if intro else None
 
 
 def tokens_before_field(tokenizer, prompt: list[int]) -> list[int] | None:
-    """A token prompt up to where its field definition starts."""
     intro = tokenizer.encode(FIELD_INTRO.rstrip(), add_special_tokens=False)
     for start in range(1, len(prompt) - len(intro) + 1):
         if prompt[start : start + len(intro)] == intro and tokenizer.decode(
@@ -334,9 +330,8 @@ class LlamaCppBackend:
         newlines of user data: the first match is the separator itself.
         """
         if isinstance(prompt, dict):
-            text = prompt["prompt_string"]
-            cut = text_before_field(text)
-            return {**prompt, "prompt_string": text[:cut]} if cut else None
+            text = text_before_field(prompt["prompt_string"])
+            return {**prompt, "prompt_string": text} if text else None
         if self.tokenizer is None:
             return None
         return tokens_before_field(self.tokenizer, prompt)
@@ -662,21 +657,16 @@ class SplashBackend:
     Splash's OpenAI routes refuse ``logprobs``, but its engine reads the raw
     logits of chosen tokens where a prompt ends (what its /v1/judgments uses).
     ``splash/serve.py`` in this repository starts ``splash serve`` with a route
-    that scores Jevfire's own prompts that way: chat conversations with images
-    (prepared as Splash prepares a chat request, prefix cache included) or
-    token-ID prompts.
+    that scores Jevfire's own prompts that way: token-ID prompts or, on the
+    fork ``splash/build_fork.sh`` builds, chat conversations with images.
 
     The scores are the label logits put through a log-softmax over the
     requested labels: per prompt they differ from full-vocabulary logprobs by a
     constant, so the normalized probabilities are the same.
 
-    A decision is one call: what its prompts share (system prompt, images,
-    context) and how each field goes on. Splash reads the shared part once and
-    then computes the fields together, in one pass when it was started with
-    ``--max-concurrent-requests`` at least the number of fields.
-
-    ``prefill`` computes the shared part and each field's definition and keeps
-    them, so the decision that follows computes only the query.
+    A decision is one call: what its prompts share, once, and how each field
+    goes on. ``prefill`` also computes each field's definition, up to where
+    the query goes.
     """
 
     mode = "splash_engine_label_scoring"
@@ -714,23 +704,19 @@ class SplashBackend:
                 raise RuntimeError(f"Label {label.text!r} does not round-trip")
 
     def _shared_and_endings(self, prompts) -> dict:
-        """The prompts as the route takes them: cut where each field starts."""
         if not _is_conversation(prompts[0]):
             shared = tokens_before_field(self.tokenizer, prompts[0])
-            if shared is None:
-                raise ValueError("A prompt has no field definition")
-            n = len(shared)
-            return {"prompt": shared, "endings": [p[n:] for p in prompts]}
+            return {"prompt": shared, "endings": [p[len(shared) :] for p in prompts]}
         if not self.supports_images:
             raise ValueError("This Splash model was served without image input")
         texts = [cut_at_query(p[-1]["content"][-1]["text"]) for p in prompts]
-        n = text_before_field(texts[0])
+        shared = text_before_field(texts[0])
         *before, user = prompts[0]
         *images, _ = user["content"]
-        content = [*images, {"type": "text", "text": texts[0][:n]}]
+        content = [*images, {"type": "text", "text": shared}]
         return {
             "messages": [*before, {**user, "content": content}],
-            "endings": [text[n:] for text in texts],
+            "endings": [text[len(shared) :] for text in texts],
         }
 
     async def _call(self, prompts: dict, token_ids, cache_salt=None, prefill=False):
