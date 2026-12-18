@@ -75,10 +75,10 @@ For tenant-specific cache separation, an application gateway can provide a
 secret, application-controlled `cache_salt`; do not rely on a caller's salt
 as an authentication boundary.
 
-## Run on a Mac (llama.cpp or MLX)
+## Run on a Mac (llama.cpp, MLX or Splash)
 
-On Apple silicon, JEVfire can score with `llama-server` from llama.cpp or with
-`mlx_lm.server`. Choose the backend with `DECISION_BACKEND` (or `--backend`
+On Apple silicon, JEVfire can score with `llama-server` from llama.cpp, with
+`mlx_lm.server` or with Splash. Choose the backend with `DECISION_BACKEND` (or `--backend`
 on `python -m jevfire`). The guarantees are the same as on vLLM: every label
 is one token of the served model's tokenizer, every requested label score must
 come back, and the answer is always one of the field's own values.
@@ -89,8 +89,9 @@ come back, and the answer is always one of the field's own values.
 | `mlx` | `mlx_lm.server` | `/v1/completions` returns at most 10 top logprobs. Labels outside them are scored in further calls that add the same `logit_bias` to up to nine labels and to the unbiased top token; each label's logprob is that token's logprob plus the label's difference to it. |
 | `splash` | [Splash](https://github.com/incoai/splash) started with `splash/serve.py` | A route added to Splash's `/v1/judgments` runs Jevfire's own prompt (chat with images, or token IDs) as a score job of Splash's engine, which returns the raw logits of the label tokens where the prompt ends. Images and `cache_salt` are supported. |
 
-The llama.cpp and MLX backends do not accept `cache_salt`, and `mlx` no images: a request with either is
-refused with HTTP 422 rather than served without them.
+The llama.cpp and MLX backends do not accept `cache_salt`, and `mlx` takes no
+images: a request with either is refused with HTTP 422 rather than served
+without them.
 
 ### llama.cpp
 
@@ -148,29 +149,52 @@ tokens JEVfire sent. MLX vision models (`mlx-vlm`) are not wired in.
 Splash's OpenAI routes refuse `logprobs` and `top_logprobs`, so a plain Splash
 server cannot score labels. Its engine can: `splash/serve.py` runs Splash's own
 `splash serve` and adds label scoring to `/v1/judgments` (requests without
-`label_ids` still get Splash's own judgments). Run it with Splash's Python:
+`label_ids` still get Splash's own judgments).
+
+Splash 1.8.2 refuses to score a prompt with an image. The fork
+[`score-images`](https://github.com/kikoncuo/splash/tree/score-images)
+([incoai/splash#1325](https://github.com/incoai/splash/pull/1325)) lifts that.
+From the JEVfire repository root, build it once (about a minute; needs Xcode's
+C++ compiler, not its Metal toolchain) and start it:
 
 ```bash
-brew install incoai/tap/splash
-"$(brew --prefix splash)/libexec/python/bin/python3" -s splash/serve.py serve \
-  --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8090 --max-context 32K
+brew install incoai/tap/splash                  # version 1.8.2
+splash/build_fork.sh ~/splash-score-images
+SPLASH_ROOT=~/splash-score-images \
+  ~/splash-score-images/python/bin/python3 -s splash/serve.py serve \
+  --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8090 \
+  --max-context 32K --no-webui
 ```
+
+With the weights already on disk, add
+`--model-dir /path/to/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+--mmproj /path/to/mmproj-BF16.gguf --draft-model /path/to/Qwen4-35B-A3B-DFlash2
+--offline`. For text-only decisions the Homebrew install is enough: leave
+`SPLASH_ROOT` out and use `$(brew --prefix splash)/libexec/python/bin/python3`.
+The 35B model does not fit twice in 48 GB, so stop any `llama-server` that
+holds it first. When `curl http://127.0.0.1:8090/ready` succeeds, start JEVfire:
 
 ```bash
 export DECISION_BACKEND=splash
 export DECISION_BACKEND_URL=http://127.0.0.1:8090
 export DECISION_MODEL=unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M   # the id /v1/models lists
 export DECISION_TOKENIZER=Qwen/Qwen4-35B-A3B
+export DECISION_MAX_IMAGES=1
 python -m jevfire --port 8010
 ```
 
 Scores are the label logits through a log-softmax over the requested labels.
 For one prompt they differ from full-vocabulary logprobs by a constant, so the
-probabilities JEVfire reports are the same. The first field's prompt runs
-alone and the others follow it together, reusing its cached image and context.
+probabilities JEVfire reports are the same.
+
+A decision's fields start with the same images and context, which are read
+once: each request names that shared part, Splash keeps a state where it ends,
+and the fields after the first resume there. `POST /v1/prefill` computes the
+shared part before the query is known
+([details](api.md#shared-context-on-splash)).
+
 The route reaches into Splash's server modules, which are not a public API:
-after a Splash upgrade, run `pytest tests/test_splash_backend.py` and one live
-request before relying on it.
+after a Splash upgrade, make one live request before relying on it.
 
 ### One request from the command line
 

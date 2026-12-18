@@ -13,7 +13,7 @@ The [racing request](../examples/racing-request.json) is a complete example.
 | `strategy` | `auto` | `auto`, `batch`, `prefill_then_batch`, `aligned_prefill` |
 | `score_temperature` | `1.0` | 0.05–10; rescales label logprobs, not generation temperature |
 | `min_probability` | unset | Relative-score abstention threshold from 0–1 |
-| `cache_salt` | unset | Nonempty string, at most 256 chars; passed to vLLM. The llama.cpp and MLX backends refuse it (422) |
+| `cache_salt` | unset | Nonempty string, at most 256 chars; passed to vLLM and Splash. The llama.cpp and MLX backends refuse it (422) |
 
 Boolean field: `{"type":"boolean","description":"Is boost explicitly charged?"}`.
 Enum field: `{"type":"enum","description":"Choose a lane.","choices":["left","hold","right"]}`.
@@ -93,8 +93,9 @@ field's decision tokens, so the server computes only the query and the end of
 the template. A prefill request that has `query` is refused with 422. Prefill
 does not score or return a decision.
 
-Only the llama.cpp backend implements prefill; the others answer 501 and their
-decisions with `query` work as usual.
+The llama.cpp and Splash backends implement prefill; the others answer 501 and
+their decisions with `query` work as usual. Send the same `cache_salt`, if any,
+with both requests.
 
 ### One context per decision on llama.cpp
 
@@ -121,6 +122,14 @@ the query and the end of the template. With fewer slots, fields that share a
 slot overwrite each other's prefix. A prefix stays only until the next request
 in that slot with a different prefix, so prefill once per screen and schema,
 right before the decision.
+
+### Shared context on Splash
+
+Splash also resumes a prompt only where it kept a state. The Splash backend
+names the part a decision's fields share (system prompt, images, context), and
+a state is kept where it ends: the first field computes it and the others
+resume there. Prefill computes that shared part once, without scoring; the
+decision then computes each field's definition and the query.
 
 ## Response
 
