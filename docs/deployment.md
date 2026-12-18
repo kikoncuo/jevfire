@@ -85,7 +85,7 @@ come back, and the answer is always one of the field's own values.
 
 | Backend | Server | How labels are scored |
 |:--|:--|:--|
-| `llamacpp` | `llama-server` | `/completion` on token IDs with `n_probs`, which reports logprobs from the raw logits. A label outside the top `DECISION_LLAMACPP_TOP_N` (default 1024) is scored again over the whole vocabulary. |
+| `llamacpp` | `llama-server` | `/completion` on token IDs with `n_probs`, which reports logprobs from the raw logits. A label outside the top `DECISION_LLAMACPP_TOP_N` (default 1024) is scored again over the whole vocabulary. A decision's fields share one context in one slot, so its images are read once ([details](api.md#one-context-per-decision-on-llamacpp)); `DECISION_LLAMACPP_ONE_CONTEXT=0` runs the fields side by side in separate slots instead. |
 | `mlx` | `mlx_lm.server` | `/v1/completions` returns at most 10 top logprobs. Labels outside them are scored in further calls that add the same `logit_bias` to up to nine labels and to the unbiased top token; each label's logprob is that token's logprob plus the label's difference to it. |
 
 Neither backend accepts `cache_salt` or images yet: a request with either is

@@ -103,6 +103,8 @@ async def open_engine():
                     model,
                     tokenizer,
                     top_n=int(os.environ.get("DECISION_LLAMACPP_TOP_N", "1024")),
+                    one_context=os.environ.get("DECISION_LLAMACPP_ONE_CONTEXT", "1")
+                    != "0",
                 )
             elif backend_name == "mlxvlm":
                 backend = MlxVlmBackend(client, model, tokenizer)

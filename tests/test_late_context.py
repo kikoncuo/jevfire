@@ -131,8 +131,10 @@ def test_aligned_prefill_places_the_query_after_the_definition():
 
 
 async def llama(tokenizer, slots=5, vision=True):
+    """Fields side by side, each prefilled in its own slot."""
     server = FakeLlamaServer(tokenizer, vision=vision, slots=slots)
     engine = await llama_engine(server, tokenizer=tokenizer, max_images=1)
+    engine.backend.one_context = False
     return server, engine
 
 
