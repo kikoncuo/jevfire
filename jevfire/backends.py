@@ -12,14 +12,13 @@ import asyncio
 import base64
 import json
 import math
-import os
 import zlib
 from pathlib import Path
 from typing import Protocol, Sequence
 
 import httpx
 
-from .core import BackendError, cut_at_query
+from .core import FIELD_INTRO, BackendError, cut_at_query
 
 USAGE_KEYS = ("prompt_tokens", "completion_tokens", "total_tokens")
 
@@ -113,6 +112,13 @@ class LlamaCppBackend:
     The slot is picked from the images and context, so a prefill and the
     decision that follows it land in the same one.
 
+    The same question then gets the same scores. llama-server computes the
+    prompts that arrive together in one batch, and the model's numbers depend
+    on how a prompt is split into batches (up to 0.46 in a probability). So
+    decisions take turns, and a prompt is always split at the same place: see
+    ``shared_prefix``. Another client of the same server can still share a
+    batch with a decision.
+
     Without it, field ``i`` runs in slot ``i % slots``: with ``-np`` at least
     the number of fields, fields run side by side and each keeps its own
     cached prompt between ``prefill`` and the decision.
@@ -140,7 +146,8 @@ class LlamaCppBackend:
         self.max_model_len = 0
         self.slots = 1
         self.one_context = one_context
-        self._slot_locks: dict[int, asyncio.Lock] = {}
+        self._one_at_a_time = asyncio.Lock()
+        self._slot_holds: dict[int, str] = {}
 
     async def connect(self) -> None:
         response = await self.client.get("/v1/models")
@@ -234,7 +241,9 @@ class LlamaCppBackend:
                 "The served model tokenizes prompts differently from DECISION_TOKENIZER"
             )
 
-    async def _complete(self, prompt, n_probs: int, slot: int, n_predict=1) -> dict:
+    async def _complete(
+        self, prompt, n_probs: int, slot: int, n_predict=1, cache_prompt=True
+    ) -> dict:
         response = await self.client.post(
             "/completion",
             json={
@@ -243,7 +252,7 @@ class LlamaCppBackend:
                 "temperature": 0,
                 "n_probs": n_probs,
                 "post_sampling_probs": False,
-                "cache_prompt": True,
+                "cache_prompt": cache_prompt,
                 "id_slot": slot,
             },
         )
@@ -295,43 +304,55 @@ class LlamaCppBackend:
             for text, data in map(self.render, prompts)
         ]
 
-    def shared_prefix(self, prompts):
-        """What every prompt starts with, ended after a newline.
+    def shared_prefix(self, prompt):
+        """The part of a prompt before its field's definition: images, context.
 
-        A newline ends a piece for BPE pre-tokenizers, so the shared text
-        tokenizes as a prefix of each prompt. Every image must be inside it.
+        It is cut at a place that depends on this prompt alone, so a field is
+        read in the same pieces whichever fields are asked with it. The cut
+        follows a newline, which ends a piece for BPE pre-tokenizers, so the
+        shared text tokenizes as a prefix of the prompt. JSON escapes the
+        newlines of user data: the first match is the separator itself.
         """
-        if isinstance(prompts[0], dict):
-            images = prompts[0]["multimodal_data"]
-            if any(p["multimodal_data"] != images for p in prompts):
+        if isinstance(prompt, dict):
+            text = prompt["prompt_string"]
+            cut = text.find("\n" + FIELD_INTRO) + 1
+            if not cut:
                 return None
-            common = os.path.commonprefix([p["prompt_string"] for p in prompts])
-            text = common[: common.rfind("\n") + 1]
-            if not text or text.count(self.media_marker) != len(images):
-                return None
-            return {"prompt_string": text, "multimodal_data": images}
-        return os.path.commonprefix(prompts) or None
-
-    def _context_slot(self, prompts, shared) -> int:
-        key = prompts[0]["multimodal_data"] if isinstance(prompts[0], dict) else []
-        key = json.dumps([key, shared], sort_keys=True).encode()
-        return zlib.crc32(key) % self.slots
+            return {**prompt, "prompt_string": text[:cut]}
+        if self.tokenizer is None:
+            return None
+        intro = self.tokenizer.encode(FIELD_INTRO.rstrip(), add_special_tokens=False)
+        for start in range(1, len(prompt) - len(intro) + 1):
+            if prompt[start : start + len(intro)] == intro and self.tokenizer.decode(
+                [prompt[start - 1]]
+            ).endswith("\n"):
+                return prompt[:start]
+        return None
 
     async def _in_one_context(self, prompts, run=None):
         """Send the shared part, then ``run(prompt, slot)`` for each prompt.
 
-        Without ``run`` (a prefill) only the shared part is computed, or the
-        prompt itself when there is just one. A lock per slot keeps another
-        decision from replacing the slot's cache between the two steps.
+        Without ``run`` (a prefill) only the shared part is computed.
+
+        A text prompt on its own is sent whole, always to the same slot, and
+        goes on from whatever part of it is cached there. That is faster than
+        two calls, and its score can move a little with what was cached.
         """
-        shared = self.shared_prefix(prompts) if len(prompts) > 1 else None
-        slot = self._context_slot(prompts, shared)
-        lock = self._slot_locks.setdefault(slot, asyncio.Lock())
-        async with lock:
-            warm = [shared] if shared is not None else []
-            if run is None and not warm:
-                warm = prompts
-            primed = [await self._complete(p, 0, slot, n_predict=0) for p in warm]
+        lone_text = len(prompts) == 1 and not isinstance(prompts[0], dict)
+        shared = None if lone_text else self.shared_prefix(prompts[0])
+        key = json.dumps(shared, sort_keys=True)
+        slot = zlib.crc32(key.encode()) % self.slots
+        async with self._one_at_a_time:
+            # A different shared part may start like the cached one. Going on
+            # from the middle of that one would split the reading elsewhere, so
+            # only the very same part is taken from the cache.
+            same = self._slot_holds.pop(slot, None) == key
+            primed = []
+            if shared is not None:
+                primed = [await self._complete(shared, 0, slot, 0, cache_prompt=same)]
+                self._slot_holds[slot] = key
+            elif run is None:
+                primed = [await self._complete(p, 0, slot, 0) for p in prompts]
             return primed, [await run(p, slot) for p in prompts] if run else []
 
     async def prefill(self, prompts):
