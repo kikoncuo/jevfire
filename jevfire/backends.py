@@ -12,6 +12,8 @@ import asyncio
 import base64
 import json
 import math
+import os
+import zlib
 from pathlib import Path
 from typing import Protocol, Sequence
 
@@ -102,9 +104,18 @@ class LlamaCppBackend:
     the top ``top_n`` tokens; a prompt whose labels are not all among them is
     scored again over the whole vocabulary. A label still absent fails.
 
-    Field ``i`` of a request always runs in server slot ``i % slots``, so with
-    ``-np`` at least the number of fields each field keeps its own cached
-    prompt between ``prefill`` and the decision, and fields run side by side.
+    With ``one_context`` (the default) a decision's fields share one context.
+    Field prompts start alike: system prompt, images, context. On a hybrid
+    model (recurrent layers) llama-server can only go back in a slot's cache
+    to a checkpoint, and it writes them where a prompt ends. So the shared
+    part is sent alone first, then every field is scored after it in the same
+    slot: the images and context are read once per decision, not per field.
+    The slot is picked from the images and context, so a prefill and the
+    decision that follows it land in the same one.
+
+    Without it, field ``i`` runs in slot ``i % slots``: with ``-np`` at least
+    the number of fields, fields run side by side and each keeps its own
+    cached prompt between ``prefill`` and the decision.
     """
 
     mode = "llamacpp_parallel_categorical_scoring"
@@ -115,6 +126,7 @@ class LlamaCppBackend:
         model: str,
         tokenizer=None,
         top_n: int = 1024,
+        one_context: bool = True,
     ):
         if top_n < 1:
             raise ValueError("top_n must be positive")
@@ -127,6 +139,8 @@ class LlamaCppBackend:
         self.n_vocab = 0
         self.max_model_len = 0
         self.slots = 1
+        self.one_context = one_context
+        self._slot_locks: dict[int, asyncio.Lock] = {}
 
     async def connect(self) -> None:
         response = await self.client.get("/v1/models")
@@ -281,14 +295,56 @@ class LlamaCppBackend:
             for text, data in map(self.render, prompts)
         ]
 
+    def shared_prefix(self, prompts):
+        """What every prompt starts with, ended after a newline.
+
+        A newline ends a piece for BPE pre-tokenizers, so the shared text
+        tokenizes as a prefix of each prompt. Every image must be inside it.
+        """
+        if isinstance(prompts[0], dict):
+            images = prompts[0]["multimodal_data"]
+            if any(p["multimodal_data"] != images for p in prompts):
+                return None
+            common = os.path.commonprefix([p["prompt_string"] for p in prompts])
+            text = common[: common.rfind("\n") + 1]
+            if not text or text.count(self.media_marker) != len(images):
+                return None
+            return {"prompt_string": text, "multimodal_data": images}
+        return os.path.commonprefix(prompts) or None
+
+    def _context_slot(self, prompts, shared) -> int:
+        key = prompts[0]["multimodal_data"] if isinstance(prompts[0], dict) else []
+        key = json.dumps([key, shared], sort_keys=True).encode()
+        return zlib.crc32(key) % self.slots
+
+    async def _in_one_context(self, prompts, run=None):
+        """Send the shared part, then ``run(prompt, slot)`` for each prompt.
+
+        Without ``run`` (a prefill) only the shared part is computed, or the
+        prompt itself when there is just one. A lock per slot keeps another
+        decision from replacing the slot's cache between the two steps.
+        """
+        shared = self.shared_prefix(prompts) if len(prompts) > 1 else None
+        slot = self._context_slot(prompts, shared)
+        lock = self._slot_locks.setdefault(slot, asyncio.Lock())
+        async with lock:
+            warm = [shared] if shared is not None else []
+            if run is None and not warm:
+                warm = prompts
+            primed = [await self._complete(p, 0, slot, n_predict=0) for p in warm]
+            return primed, [await run(p, slot) for p in prompts] if run else []
+
     async def prefill(self, prompts):
         prompts = self._server_prompts(prompts)
-        results = await asyncio.gather(
-            *(
-                self._complete(prompt, 0, i % self.slots, n_predict=0)
-                for i, prompt in enumerate(prompts)
+        if self.one_context:
+            results, _ = await self._in_one_context(prompts)
+        else:
+            results = await asyncio.gather(
+                *(
+                    self._complete(prompt, 0, i % self.slots, n_predict=0)
+                    for i, prompt in enumerate(prompts)
+                )
             )
-        )
         usage = dict.fromkeys(USAGE_KEYS, 0)
         usage["prompt_tokens"] = usage["total_tokens"] = sum(
             int(data.get("tokens_evaluated") or 0) for data in results
@@ -298,17 +354,26 @@ class LlamaCppBackend:
     async def score(self, prompts, token_ids, cache_salt, images=()):
         _refuse_unsupported("llama.cpp", cache_salt, images)
         prompts = self._server_prompts(prompts)
-        results = await asyncio.gather(
-            *(
-                self._score_one(prompt, token_ids, i % self.slots)
-                for i, prompt in enumerate(prompts)
+        primed = []
+        if self.one_context:
+            primed, results = await self._in_one_context(
+                prompts, lambda prompt, slot: self._score_one(prompt, token_ids, slot)
             )
-        )
+        else:
+            results = await asyncio.gather(
+                *(
+                    self._score_one(prompt, token_ids, i % self.slots)
+                    for i, prompt in enumerate(prompts)
+                )
+            )
         totals = {key: sum(r[1][key] for r in results) for key in USAGE_KEYS}
+        shared = sum(int(data.get("tokens_evaluated") or 0) for data in primed)
+        totals["prompt_tokens"] += shared
+        totals["total_tokens"] += shared
         return (
             [_choice(i, r[0]) for i, r in enumerate(results)],
             totals,
-            sum(r[2] for r in results),
+            sum(r[2] for r in results) + len(primed),
         )
 
     async def health(self) -> None:

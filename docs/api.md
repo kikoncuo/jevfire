@@ -94,12 +94,33 @@ the template. A prefill request that has `query` is refused with 422. Prefill
 does not score or return a decision.
 
 Only the llama.cpp backend implements prefill; the others answer 501 and their
-decisions with `query` work as usual. With llama.cpp, field `i` always runs in
-server slot `i % slots`: start `llama-server` with `-np` at least the number of
-fields, so each field keeps its own prefix and the fields run side by side.
-With fewer slots, fields that share a slot overwrite each other's prefix. A
-prefix stays only until the next request in that slot with a different
-prefix, so prefill once per screen and schema, right before the decision.
+decisions with `query` work as usual.
+
+### One context per decision on llama.cpp
+
+Every field prompt starts with the same system prompt, images and context. By
+default (`DECISION_LLAMACPP_ONE_CONTEXT=1`) the llama.cpp backend sends that
+shared part once, unscored, to one server slot and then scores each field after
+it in the same slot, one after another. The images are read once per decision
+instead of once per field. On a hybrid model such as Qwen4-35B-A3B this is
+what makes the reuse possible: llama-server can only go back in a slot's cache
+to a checkpoint, and it writes them where a prompt ends, so the shared part
+has to end a request of its own. Fields stay independent: no field sees
+another field's answer, and each field's full prompt is what gets scored.
+
+The slot is chosen from the images and shared text, so a prefill and the
+decision that follows land in the same slot. Prefill then computes only the
+shared part, once; the decision computes each field's definition and the query.
+Decisions on different screens can use different slots at the same time.
+
+With `DECISION_LLAMACPP_ONE_CONTEXT=0`, field `i` runs in server slot
+`i % slots` and fields run side by side: start `llama-server` with `-np` at
+least the number of fields, so each field keeps its own prefix. A prefill then
+computes every field's prompt up to the query, and the decision computes only
+the query and the end of the template. With fewer slots, fields that share a
+slot overwrite each other's prefix. A prefix stays only until the next request
+in that slot with a different prefix, so prefill once per screen and schema,
+right before the decision.
 
 ## Response
 

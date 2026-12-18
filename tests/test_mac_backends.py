@@ -76,6 +76,11 @@ class FakeLlamaServer:
         self.media_marker = media_marker
         self.calls = []
 
+    @property
+    def scored(self):
+        """Scoring calls; a decision first sends its shared context unscored."""
+        return [call for call in self.calls if call["n_predict"] == 1]
+
     def __call__(self, http_request):
         path = http_request.url.path
         if path == "/v1/models":
@@ -173,8 +178,8 @@ async def test_llamacpp_scores_each_field_with_its_images_in_place():
         request(images=[{"url": data_url(PNG_A)}, {"url": data_url(PNG_B)}])
     )
     assert result["images"] == 2
-    assert len(server.calls) == 2
-    for body in server.calls:
+    assert len(server.scored) == 2
+    for body in server.scored:
         prompt = body["prompt"]
         assert [base64.b64decode(d) for d in prompt["multimodal_data"]] == [
             PNG_A,
@@ -185,9 +190,9 @@ async def test_llamacpp_scores_each_field_with_its_images_in_place():
         assert text.count("<__media__>") == 2
         assert text.index("<__media__>") < text.index("synthetic race")
         assert "<|image_pad|>" not in text
-    assert '"name":"maneuver"' in server.calls[0]["prompt"]["prompt_string"]
-    assert '"name":"boost"' in server.calls[1]["prompt"]["prompt_string"]
-    scores = logprobs(logits_for(str(server.calls[1]["prompt"])))
+    assert '"name":"maneuver"' in server.scored[0]["prompt"]["prompt_string"]
+    assert '"name":"boost"' in server.scored[1]["prompt"]["prompt_string"]
+    scores = logprobs(logits_for(str(server.scored[1]["prompt"])))
     boost = result["fields"]["boost"]["candidates"]
     assert [c["logprob"] for c in boost] == pytest.approx(
         [scores[label.token_id] for label in engine.labels[:2]]
@@ -227,7 +232,7 @@ async def test_llamacpp_returns_raw_label_logprobs_from_token_prompts():
     assert result["mode"] == "llamacpp_parallel_categorical_scoring"
     assert all(isinstance(call["prompt"], list) for call in server.calls)
     maneuver = result["fields"]["maneuver"]
-    first_prompt = server.calls[0]["prompt"]
+    first_prompt = server.scored[0]["prompt"]
     assert [c["logprob"] for c in maneuver["candidates"]] == pytest.approx(
         expected(engine, first_prompt, 3)
     )
