@@ -13,6 +13,7 @@ import asyncio
 import json
 import os
 import pathlib
+import zlib
 
 import httpx
 import pytest
@@ -31,6 +32,12 @@ from jevfire.models import DecisionRequest
 
 VOCAB = 500
 MARKER = "<__media__>"
+UBATCH = 40
+IMAGE_UNITS = "\ue000"
+
+
+def image_unit(data):
+    return chr(ord(IMAGE_UNITS) + zlib.crc32(data.encode()) % 6000)
 
 
 class HybridLlamaServer:
@@ -38,20 +45,37 @@ class HybridLlamaServer:
 
     A request reuses its slot's cached prompt when it extends it; otherwise
     only up to the last checkpoint at or before where the two prompts part.
-    A checkpoint is written where each processed prompt ends. Every image
-    whose marker lies after the reused part is encoded and read again.
+    Checkpoints are written where the computed part starts, and 4 and
+    4 + ubatch tokens before the prompt ends (characters here); the prompt is
+    computed in those pieces.
+    Every image that lies after the reused part is encoded and read again.
+
+    With ``split_scores`` the scores also depend on the pieces the prompt was
+    computed in and on the requests served at the same time, as the real
+    model's do.
     """
 
-    def __init__(self, tokenizer, slots=6):
+    def __init__(self, tokenizer, slots=6, split_scores=False):
         self.tokenizer = tokenizer
         self.slots = slots
+        self.split_scores = split_scores
+        self.running = 0
+        self.ends = [set() for _ in range(slots)]
         self.cached = [""] * slots
         self.checkpoints = [set() for _ in range(slots)]
         self.image_reads = 0
         self.computed_chars = 0
         self.calls = []
 
-    def __call__(self, http_request):
+    async def __call__(self, http_request):
+        self.running += 1
+        await asyncio.sleep(0)
+        try:
+            return self._answer(http_request)
+        finally:
+            self.running -= 1
+
+    def _answer(self, http_request):
         path = http_request.url.path
         if path == "/v1/models":
             meta = {"n_vocab": VOCAB, "n_ctx": 4096}
@@ -68,16 +92,22 @@ class HybridLlamaServer:
         self.calls.append(body)
         prompt = body["prompt"]
         if isinstance(prompt, dict):
-            # The server tells images apart by their content, as its cache does.
+            # An image is one unit of the cache, told apart by its content.
             parts = prompt["prompt_string"].split(MARKER)
-            images = iter(prompt["multimodal_data"])
-            text = parts[0] + "".join(MARKER + next(images) + p for p in parts[1:])
+            images = [image_unit(data) for data in prompt["multimodal_data"]]
+            text = parts[0] + "".join(map("".join, zip(images, parts[1:], strict=True)))
         else:
             text = str(prompt)
+        if not body["cache_prompt"]:
+            self.cached[body["id_slot"]] = ""
+            self.checkpoints[body["id_slot"]] = set()
         self._process(body["id_slot"], text)
         if body["n_predict"] == 0:
             return httpx.Response(200, json={"tokens_evaluated": len(text)})
-        scores = logprobs(logits_for(str(prompt)))
+        seen = str(prompt)
+        if self.split_scores:
+            seen += f"{sorted(self.ends[body['id_slot']])} {self.running}"
+        scores = logprobs(logits_for(seen))
         ranked = sorted(range(VOCAB), key=lambda t: -scores[t])[: body["n_probs"]]
         top = [{"id": t, "token": "?", "logprob": scores[t]} for t in ranked]
         return httpx.Response(
@@ -92,17 +122,18 @@ class HybridLlamaServer:
     def _process(self, slot, text):
         cached = self.cached[slot]
         common = len(os.path.commonprefix([cached, text]))
-        if common == len(cached):
+        if common == len(cached) and common < len(text):
             reused = common
         else:
-            reused = max((c for c in self.checkpoints[slot] if c <= common), default=0)
-        start = text.find(MARKER, reused)
-        while start != -1:
-            self.image_reads += 1
-            start = text.find(MARKER, start + 1)
+            before = min(common, len(text) - 1)
+            reused = max((c for c in self.checkpoints[slot] if c <= before), default=0)
+        self.image_reads += sum(c >= IMAGE_UNITS for c in text[reused:])
         self.computed_chars += len(text) - reused
         self.checkpoints[slot] = {c for c in self.checkpoints[slot] if c <= reused}
-        self.checkpoints[slot].add(len(text))
+        stops = {max(len(text) - back, reused) for back in (4 + UBATCH, 4)}
+        self.checkpoints[slot] |= {reused, *stops}
+        self.ends[slot] = {e for e in self.ends[slot] if e <= reused}
+        self.ends[slot] |= {*stops, len(text)}
         self.cached[slot] = text
 
 
@@ -173,9 +204,9 @@ async def test_fields_in_one_context_score_exactly_what_separate_prompts_scored(
         assert got[name] == pytest.approx(want[name])
     # Each field's own prompt still goes to the server whole.
     scored = [c for c in shared.calls if c["n_predict"] == 1]
-    assert [c["prompt"] for c in scored] == [
-        c["prompt"] for c in separate.calls if c["n_predict"] == 1
-    ]
+    assert {json.dumps(c["prompt"]) for c in scored} == {
+        json.dumps(c["prompt"]) for c in separate.calls if c["n_predict"] == 1
+    }
 
 
 async def test_the_shared_part_holds_the_images_and_context_but_no_field():
@@ -226,6 +257,93 @@ async def test_text_only_fields_share_their_context_too():
         assert call["prompt"][: len(prime["prompt"])] == prime["prompt"]
 
 
+def only(request, *names):
+    fields = {name: request.fields[name] for name in names}
+    return request.model_copy(update={"fields": fields})
+
+
+def with_context(request, context):
+    return request.model_copy(update={"context": context})
+
+
+async def ask_again(engine, request):
+    await engine.classify(request)
+    return [await engine.classify(request)]
+
+
+async def ask_after_prefill(engine, request):
+    await engine.prefill(request.model_copy(update={"query": None}))
+    return [await engine.classify(request)]
+
+
+async def ask_in_reverse(engine, request):
+    return [await engine.classify(only(request, *reversed(request.fields)))]
+
+
+async def ask_one_by_one(engine, request):
+    return [await engine.classify(only(request, name)) for name in request.fields]
+
+
+async def ask_after_a_context_that_starts_alike(engine, request):
+    await engine.classify(with_context(request, request.context + " Then more."))
+    return [await engine.classify(request)]
+
+
+async def ask_while_others_ask(engine, request):
+    others = [with_context(request, f"Another form {i}.") for i in range(3)]
+    results = await asyncio.gather(*map(engine.classify, [request, *others]))
+    return results[:1]
+
+
+@pytest.mark.parametrize("images", [True, False], ids=["screenshot", "text"])
+@pytest.mark.parametrize("slots", [1, 2])
+@pytest.mark.parametrize(
+    "ask",
+    [
+        ask_again,
+        ask_after_prefill,
+        ask_in_reverse,
+        ask_one_by_one,
+        ask_after_a_context_that_starts_alike,
+        ask_while_others_ask,
+    ],
+)
+async def test_a_question_scores_the_same_however_it_is_asked(ask, slots, images):
+    if ask is ask_one_by_one and not images:
+        pytest.skip("a text field on its own is sent whole, for speed")
+    request = screen_request(query="Pulsa guardar")
+    if not images:
+        request = request.model_copy(update={"images": None})
+
+    async def fresh_engine():
+        tokenizer = ChatTokenizer() if images else LabelTokenizer()
+        server = HybridLlamaServer(tokenizer, slots=slots, split_scores=True)
+        engine = await engine_on(server)
+        engine.backend.tokenizer = tokenizer
+        return engine
+
+    expected = scores_by_field(await (await fresh_engine()).classify(request))
+    got = {}
+    for result in await ask(await fresh_engine(), request):
+        got |= scores_by_field(result)
+    assert got == expected
+
+
+async def test_a_text_field_on_its_own_takes_one_call_and_finds_its_prefill():
+    server = HybridLlamaServer(LabelTokenizer())
+    engine = await engine_on(server)
+    engine.backend.tokenizer = server.tokenizer
+    request = screen_request().model_copy(update={"images": None})
+    request = only(request, "action")
+    await engine.prefill(request)
+    prefilled = server.computed_chars
+    await engine.classify(request.model_copy(update={"query": "Pulsa guardar"}))
+    # One call per pass: the top labels, then the whole vocabulary.
+    assert all(c["n_predict"] == 1 for c in server.calls[1:])
+    assert len({c["id_slot"] for c in server.calls}) == 1
+    assert server.computed_chars - prefilled < prefilled / 2
+
+
 QWEN = os.environ.get("JEVFIRE_TEST_QWEN_TOKENIZER")
 
 
@@ -246,8 +364,9 @@ def test_the_shared_part_is_a_token_prefix_with_a_real_qwen_tokenizer():
                 backend.render, build_messages(screen_request(query=query), labels)
             )
         ]
-        shared = backend.shared_prefix(prompts)["prompt_string"]
-        cached = tokenizer.encode(shared, add_special_tokens=False)
         for prompt in prompts:
+            shared = backend.shared_prefix(prompt)
+            assert shared == backend.shared_prefix(prompts[0])
+            cached = tokenizer.encode(shared["prompt_string"], add_special_tokens=False)
             tokens = tokenizer.encode(prompt["prompt_string"], add_special_tokens=False)
             assert tokens[: len(cached)] == cached, query

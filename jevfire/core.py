@@ -80,6 +80,10 @@ IMAGE_SYSTEM_PROMPT = SYSTEM_PROMPT + (
 )
 
 
+# Opens a field's definition, after a newline; everything before it is shared.
+FIELD_INTRO = "Selected field definition: "
+
+
 def field_definition(name: str, field, labels: list[Label]) -> str:
     definition = {
         "name": name,
@@ -131,7 +135,8 @@ def build_messages(
     for name, field in request.fields.items():
         text = (
             json.dumps({"context": request.context}, ensure_ascii=False)
-            + "\nSelected field definition: "
+            + "\n"
+            + FIELD_INTRO
             + field_definition(name, field, labels)
             + late
         )
@@ -213,10 +218,7 @@ def build_prompts(
         prefix, after = aligned_parts
         for name, field in request.fields.items():
             tail = cut_at_query(
-                "Selected field definition: "
-                + field_definition(name, field, labels)
-                + late
-                + after
+                FIELD_INTRO + field_definition(name, field, labels) + late + after
             )
             prompts.append(prefix + tokenizer.encode(tail, add_special_tokens=False))
         return prompts

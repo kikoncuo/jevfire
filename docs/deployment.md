@@ -101,12 +101,11 @@ llama-server -m "$(hf download unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q8_0.gguf)
   --alias qwen3.5-0.8b --host 127.0.0.1 --port 8080 -c 16384 -np 4
 ```
 
-`-np 4` gives four slots for fields scored side by side; each slot holds
+`-np 4` gives four slots, so four contexts stay cached; each slot holds
 `-c / -np` tokens, and that per-slot size is the context limit JEVfire enforces.
 `llama-server` keeps each slot's prompt cache, so a repeated context is reused.
-JEVfire sends field `i` of every request to slot `i % slots`, so a field finds
-its own cached prompt there; with `-np` at least the number of fields,
-`POST /v1/prefill` keeps every field's prefix at once.
+A decision uses one slot, picked from its images and context; with
+`DECISION_LLAMACPP_ONE_CONTEXT=0`, field `i` goes to slot `i % slots` instead.
 For a vision model add its projector, for example
 `--mmproj mmproj-F16.gguf` from the same repository. JEVfire does not send
 images to llama.cpp yet; the projector only makes the server ready for it.

@@ -112,7 +112,28 @@ another field's answer, and each field's full prompt is what gets scored.
 The slot is chosen from the images and shared text, so a prefill and the
 decision that follows land in the same slot. Prefill then computes only the
 shared part, once; the decision computes each field's definition and the query.
-Decisions on different screens can use different slots at the same time.
+
+#### The same question gets the same scores
+
+llama-server puts the prompts it receives together in one batch, and it cuts
+each prompt into pieces at points that depend on where the prompt ends and on
+what its slot had cached. The model's numbers depend on both. On one context
+the backend keeps both fixed:
+
+- Decisions take turns: only one request of this sidecar is on the server.
+- Every prompt is cut at the end of its context, also when a screen decision has
+  one field, so a field is computed in the same pieces whichever fields are asked
+  with it.
+- The cached shared part is reused only when it is exactly the same one.
+
+A text-only decision with one field is the exception: its prompt goes whole, in
+one call, and resumes from whatever part of it is cached. Cutting it cost about
+0.2 s of 0.7 s; its probability moved by up to 0.035 in the same test.
+
+Two things stay outside. Another client of the same `llama-server`, such as a
+chat, can still share a batch with a decision. And a stable score is not a
+calibrated one: a small change in the context can still move a field the
+screen does not answer.
 
 With `DECISION_LLAMACPP_ONE_CONTEXT=0`, field `i` runs in server slot
 `i % slots` and fields run side by side: start `llama-server` with `-np` at
