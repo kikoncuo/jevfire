@@ -12,6 +12,7 @@ import asyncio
 import base64
 import json
 import math
+import os
 import zlib
 from pathlib import Path
 from typing import Protocol, Sequence
