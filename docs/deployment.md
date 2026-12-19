@@ -162,8 +162,11 @@ splash/build_fork.sh ~/splash-score-images
 SPLASH_ROOT=~/splash-score-images \
   ~/splash-score-images/python/bin/python3 -s splash/serve.py serve \
   --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8090 \
-  --max-context 32K --no-webui
+  --max-context 32K --max-concurrent-requests 8 --no-webui
 ```
+
+Splash computes up to `--max-concurrent-requests` fields of a decision in one
+pass: 8 is its maximum and 4 its default.
 
 With the weights already on disk, add
 `--model-dir /path/to/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
@@ -186,11 +189,10 @@ Scores are the label logits through a log-softmax over the requested labels.
 For one prompt they differ from full-vocabulary logprobs by a constant, so the
 probabilities JEVfire reports are the same.
 
-A decision's fields start with the same images and context, which are read
-once: each request names that shared part, Splash keeps a state where it ends,
-and the fields after the first resume there. `POST /v1/prefill` computes the
-shared part before the query is known
-([details](api.md#shared-context-on-splash)).
+A decision is one request to Splash: the images and context are read once and the
+fields are computed after them, together when memory allows. `POST /v1/prefill` computes the images,
+the context and each field's definition before the query is known
+([details](api.md#one-call-per-decision-on-splash)).
 
 The route reaches into Splash's server modules, which are not a public API:
 after a Splash upgrade, make one live request before relying on it.

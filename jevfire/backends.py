@@ -12,7 +12,6 @@ import asyncio
 import base64
 import json
 import math
-import os
 import zlib
 from pathlib import Path
 from typing import Protocol, Sequence
@@ -34,8 +33,9 @@ class ScoringBackend(Protocol):
     every backend: images travel inside the conversations.
 
     A backend may also define
-    ``async prefill(prompts, cache_salt) -> (usage, calls)``: compute and keep each prompt, already cut where its query goes, without
-    scoring it. ``/v1/prefill`` answers 501 on a backend without it.
+    ``async prefill(prompts, cache_salt) -> (usage, calls)``: compute and keep
+    each prompt, already cut where its query goes, without scoring it.
+    ``/v1/prefill`` answers 501 on a backend without it.
     """
 
     mode: str
@@ -94,6 +94,21 @@ def _choice(index: int, scores: dict[int, float]) -> dict:
             ]
         },
     }
+
+
+def text_before_field(text: str) -> str | None:
+    before, intro, _ = text.partition("\n" + FIELD_INTRO)
+    return before + "\n" if intro else None
+
+
+def tokens_before_field(tokenizer, prompt: list[int]) -> list[int] | None:
+    intro = tokenizer.encode(FIELD_INTRO.rstrip(), add_special_tokens=False)
+    for start in range(1, len(prompt) - len(intro) + 1):
+        if prompt[start : start + len(intro)] == intro and tokenizer.decode(
+            [prompt[start - 1]]
+        ).endswith("\n"):
+            return prompt[:start]
+    return None
 
 
 class LlamaCppBackend:
@@ -315,20 +330,11 @@ class LlamaCppBackend:
         newlines of user data: the first match is the separator itself.
         """
         if isinstance(prompt, dict):
-            text = prompt["prompt_string"]
-            cut = text.find("\n" + FIELD_INTRO) + 1
-            if not cut:
-                return None
-            return {**prompt, "prompt_string": text[:cut]}
+            text = text_before_field(prompt["prompt_string"])
+            return {**prompt, "prompt_string": text} if text else None
         if self.tokenizer is None:
             return None
-        intro = self.tokenizer.encode(FIELD_INTRO.rstrip(), add_special_tokens=False)
-        for start in range(1, len(prompt) - len(intro) + 1):
-            if prompt[start : start + len(intro)] == intro and self.tokenizer.decode(
-                [prompt[start - 1]]
-            ).endswith("\n"):
-                return prompt[:start]
-        return None
+        return tokens_before_field(self.tokenizer, prompt)
 
     async def _in_one_context(self, prompts, run=None):
         """Send the shared part, then ``run(prompt, slot)`` for each prompt.
@@ -651,19 +657,16 @@ class SplashBackend:
     Splash's OpenAI routes refuse ``logprobs``, but its engine reads the raw
     logits of chosen tokens where a prompt ends (what its /v1/judgments uses).
     ``splash/serve.py`` in this repository starts ``splash serve`` with a route
-    that scores Jevfire's own prompts that way: chat conversations with images
-    (prepared as Splash prepares a chat request, prefix cache included) or
-    token-ID prompts.
+    that scores Jevfire's own prompts that way: token-ID prompts or, on the
+    fork ``splash/build_fork.sh`` builds, chat conversations with images.
 
     The scores are the label logits put through a log-softmax over the
     requested labels: per prompt they differ from full-vocabulary logprobs by a
     constant, so the normalized probabilities are the same.
 
-    A decision's prompts start alike: system prompt, images, context. Each
-    request names that shared part, and the route has the engine keep a state
-    where it ends. The first prompt runs alone, so the images and context are
-    read once and the others resume after them. ``prefill`` computes only the
-    shared part, so a decision that follows it starts there too.
+    A decision is one call: what its prompts share, once, and how each field
+    goes on. ``prefill`` also computes each field's definition, up to where
+    the query goes.
     """
 
     mode = "splash_engine_label_scoring"
@@ -689,7 +692,7 @@ class SplashBackend:
         self.max_model_len = int(entry.get("max_model_len") or 32768)
         self.supports_images = bool(entry.get("vision"))
         try:
-            await self._score_one([0, 0], [0, 1])
+            await self._call({"prompt": [0], "endings": [[0]]}, [0, 1])
         except BackendError as exc:
             raise RuntimeError(
                 "Splash has no label-score route: start it with splash/serve.py"
@@ -700,81 +703,66 @@ class SplashBackend:
             if self.tokenizer.decode([label.token_id]) != label.text:
                 raise RuntimeError(f"Label {label.text!r} does not round-trip")
 
-    @staticmethod
-    def shared_prefix(prompts) -> dict:
-        """The route's name for what every prompt starts with, {} if nothing.
-
-        A prefill prompt ends where its query goes, so a single one is shared
-        whole. A shared text ends after a newline, where a BPE pre-tokenizer
-        also ends a piece.
-        """
+    def _shared_and_endings(self, prompts) -> dict:
         if not _is_conversation(prompts[0]):
-            shared = len(os.path.commonprefix(prompts))
-            return {"shared_tokens": shared} if shared else {}
-        texts = []
-        for conversation in prompts:
-            content = conversation[-1]["content"]
-            texts.append(content if isinstance(content, str) else content[-1]["text"])
-        common = cut_at_query(os.path.commonprefix(texts))
-        common = common[: common.rfind("\n") + 1]
-        return {"shared_text": common} if common else {}
+            shared = tokens_before_field(self.tokenizer, prompts[0])
+            return {"prompt": shared, "endings": [p[len(shared) :] for p in prompts]}
+        if not self.supports_images:
+            raise ValueError("This Splash model was served without image input")
+        texts = [cut_at_query(p[-1]["content"][-1]["text"]) for p in prompts]
+        shared = text_before_field(texts[0])
+        *before, user = prompts[0]
+        *images, _ = user["content"]
+        content = [*images, {"type": "text", "text": shared}]
+        return {
+            "messages": [*before, {**user, "content": content}],
+            "endings": [text[len(shared) :] for text in texts],
+        }
 
-    async def _score_one(self, prompt, token_ids, cache_salt=None, shared=None):
-        body = {"model": self.model, "label_ids": list(token_ids), **(shared or {})}
-        body["messages" if _is_conversation(prompt) else "prompt"] = prompt
+    async def _call(self, prompts: dict, token_ids, cache_salt=None, prefill=False):
+        body = {"model": self.model, "label_ids": list(token_ids), **prompts}
         if cache_salt is not None:
             body["cache_salt"] = cache_salt
+        if prefill:
+            body["prefill"] = True
         response = await self.client.post("/v1/judgments", json=body)
         if response.is_error:
             raise BackendError(f"Splash scoring returned HTTP {response.status_code}")
-        data = response.json()
         try:
-            logits = [_finite(x) for x in data["option_logits"]]
+            results = response.json()["results"]
+            logits = [[_finite(x) for x in r["option_logits"]] for r in results]
+            tokens = sum(int(r["prompt_tokens"]) for r in results)
         except (KeyError, TypeError, ValueError) as exc:
             raise BackendError("Splash returned no usable label logits") from exc
-        if len(logits) != len(token_ids):
+        if [len(row) for row in logits] != [len(token_ids)] * len(prompts["endings"]):
             raise BackendError("Splash omitted a requested label logit")
-        top = max(logits)
-        total = math.log(sum(math.exp(x - top) for x in logits)) + top
-        scores = {tid: x - total for tid, x in zip(token_ids, logits)}
-        return scores, int(data.get("prompt_tokens") or 0)
-
-    def _check_vision(self, prompts) -> None:
-        if any(map(_is_conversation, prompts)) and not self.supports_images:
-            raise ValueError("This Splash model was served without image input")
-
-    async def prefill(self, prompts, cache_salt=None):
-        self._check_vision(prompts)
-        shared = self.shared_prefix(prompts)
-        if not shared:
-            raise ValueError("The prompts have no shared part to prefill")
-        _, tokens = await self._score_one(
-            prompts[0], (0, 1), cache_salt, {**shared, "prefill": True}
-        )
         usage = {
             "prompt_tokens": tokens,
             "completion_tokens": 0,
             "total_tokens": tokens,
         }
+        return logits, usage
+
+    async def prefill(self, prompts, cache_salt=None):
+        _, usage = await self._call(
+            self._shared_and_endings(prompts), (0, 1), cache_salt, prefill=True
+        )
         return usage, 1
 
     async def score(self, prompts, token_ids, cache_salt, images=()):
         if any(images):
             raise ValueError("The Splash backend takes images inside conversations")
-        self._check_vision(prompts)
-        shared = self.shared_prefix(prompts) if len(prompts) > 1 else {}
-        first = await self._score_one(prompts[0], token_ids, cache_salt, shared)
-        rest = await asyncio.gather(
-            *(self._score_one(p, token_ids, cache_salt, shared) for p in prompts[1:])
+        rows, usage = await self._call(
+            self._shared_and_endings(prompts), token_ids, cache_salt
         )
-        results = [first, *rest]
-        tokens = sum(r[1] for r in results)
-        usage = {
-            "prompt_tokens": tokens,
-            "completion_tokens": 0,
-            "total_tokens": tokens,
-        }
-        return [_choice(i, r[0]) for i, r in enumerate(results)], usage, len(results)
+        choices = []
+        for i, logits in enumerate(rows):
+            top = max(logits)
+            total = math.log(sum(math.exp(x - top) for x in logits)) + top
+            choices.append(
+                _choice(i, {tid: x - total for tid, x in zip(token_ids, logits)})
+            )
+        return choices, usage, 1
 
     async def health(self) -> None:
         response = await self.client.get("/health")

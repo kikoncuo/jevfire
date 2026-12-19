@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROUTE = Path(__file__).parent.parent / "splash" / "label_scores.py"
-IMAGE = -7  # an image's placeholder token
+IMAGE_PLACEHOLDER = -7
 
 
 class APIError(Exception):
@@ -28,7 +28,7 @@ class Job:
 
 
 class App:
-    """Renders a conversation one character per token, as Splash would."""
+    """Renders a conversation with one token per character."""
 
     max_context = 1000
 
@@ -44,7 +44,7 @@ class App:
         body = []
         for part in content:
             body += (
-                [IMAGE] * 4
+                [IMAGE_PLACEHOLDER] * 4
                 if part["type"] == "image_url"
                 else [ord(c) for c in part["text"]]
             )
@@ -58,12 +58,19 @@ class App:
 
 
 class Exchange:
-    def __init__(self):
+    def __init__(self, fail_at=None):
         self.app = App()
-        self.job = None
+        self.app.backend = types.SimpleNamespace(cancel=self.cancel)
+        self.fail_at = fail_at
+        self.log = []
 
     def submit(self, job):
-        self.job = job
+        if len(self.log) == self.fail_at:
+            raise APIError("refused")
+        self.log.append(("submit", job))
+
+    def cancel(self, job):
+        self.log.append(("cancel", job))
 
     def send_json(self, status, body):
         self.answer = status, body
@@ -72,8 +79,9 @@ class Exchange:
 @pytest.fixture
 def run(monkeypatch):
     def done(exchange, job):
+        exchange.log.append(("wait", job))
         return types.SimpleNamespace(
-            option_logits=[0.0] * len(job.score_tokens),
+            option_logits=[float(len(job.prompt_tokens))] * len(job.score_tokens),
             prompt_tokens=len(job.prompt_tokens),
             cache=types.SimpleNamespace(matched_tokens=0),
             start_to_first_token_ms=1.0,
@@ -102,11 +110,15 @@ def run(monkeypatch):
     route = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(route)
 
-    def post(**body):
-        exchange = Exchange()
+    def post(exchange=None, **body):
+        exchange = exchange or Exchange()
         route.wrap(None)(exchange, {"label_ids": [1, 2], **body}, None)
-        assert exchange.answer[0] == 200
-        return exchange.job
+        status, answer = exchange.answer
+        assert status == 200
+        jobs = [job for step, job in exchange.log if step == "submit"]
+        want = [[float(len(job.prompt_tokens))] * 2 for job in jobs]
+        assert [r["option_logits"] for r in answer["results"]] == want
+        return jobs
 
     return post
 
@@ -120,47 +132,87 @@ def conversation(text):
 
 
 def text_of(tokens):
-    return "".join("#" if t == IMAGE else chr(t) for t in tokens)
+    return "".join("#" if t == IMAGE_PLACEHOLDER else chr(t) for t in tokens)
 
 
-def test_a_state_is_kept_where_the_shared_text_ends(run):
-    job = run(messages=conversation("screen\nfield"), shared_text="screen\n")
-    assert text_of(job.prompt_tokens[: job.head_tokens]) == "<s>Choose.####screen\n"
-    assert text_of(job.prompt_tokens).endswith("field<end><answer>")
+SCREEN = "<s>Choose.####screen\n"
 
 
-def test_prefill_stops_where_the_shared_text_ends(run):
-    job = run(
-        messages=conversation("screen\nfield"), shared_text="screen\n", prefill=True
+def test_each_ending_goes_on_from_the_shared_conversation(run):
+    jobs = run(messages=conversation("screen\n"), endings=["row", "column"])
+    assert [text_of(job.prompt_tokens) for job in jobs] == [
+        SCREEN + "row<end><answer>",
+        SCREEN + "column<end><answer>",
+    ]
+    for job in jobs:
+        assert job.max_new_tokens == 0 and job.score_tokens == (1, 2)
+
+
+@pytest.mark.parametrize("endings", [["row", "column"], ["row"], ["row", "rows"]])
+def test_a_state_is_kept_where_the_shared_part_ends(run, endings):
+    for job in run(messages=conversation("screen\n"), endings=endings):
+        assert text_of(job.prompt_tokens[: job.head_tokens]) == SCREEN
+
+
+def test_prefill_stops_each_prompt_where_its_ending_does(run):
+    jobs = run(
+        messages=conversation("screen\n"), endings=["row\n", "column\n"], prefill=True
     )
-    assert text_of(job.prompt_tokens) == "<s>Choose.####screen\n"
-    # The engine keeps its state before the answer prefix: there is none here.
-    assert job.generation_prompt_tokens == 0
-    assert job.head_tokens < len(job.prompt_tokens)
+    assert [text_of(job.prompt_tokens) for job in jobs] == [
+        SCREEN + "row\n",
+        SCREEN + "column\n",
+    ]
+    for job in jobs:
+        assert text_of(job.prompt_tokens[: job.head_tokens]) == SCREEN
+        # The engine keeps its state before the answer prefix: none is here.
+        assert job.generation_prompt_tokens == 0
 
 
-def test_without_a_shared_part_the_head_stays_the_system_prompt(run):
-    job = run(messages=conversation("screen\nfield"))
-    assert text_of(job.prompt_tokens[: job.head_tokens]) == "<s>Choose."
+def test_text_content_takes_endings_too(run):
+    messages = [
+        {"role": "system", "content": "Choose."},
+        {"role": "user", "content": "state\n"},
+    ]
+    (job,) = run(messages=messages, endings=["row"])
+    assert text_of(job.prompt_tokens) == "<s>Choose.state\nrow<end><answer>"
 
 
-def test_token_prompts_share_a_length(run):
-    assert run(prompt=[5, 6, 7, 8], shared_tokens=3).head_tokens == 3
-    job = run(prompt=[5, 6, 7, 8], shared_tokens=3, prefill=True)
-    assert job.prompt_tokens == [5, 6, 7]
+def test_token_prompts_take_token_endings(run):
+    jobs = run(prompt=[5, 6, 7], endings=[[8], [9, 10]])
+    assert [job.prompt_tokens for job in jobs] == [[5, 6, 7, 8], [5, 6, 7, 9, 10]]
+    assert [job.head_tokens for job in jobs] == [3, 3]
+
+
+def test_every_field_is_submitted_before_any_is_waited_for(run):
+    exchange = Exchange()
+    run(exchange, prompt=[5], endings=[[6], [7], [8]])
+    assert [step for step, _ in exchange.log] == ["submit"] * 3 + ["wait"] * 3
+
+
+def test_a_field_that_fails_ends_the_others(run):
+    exchange = Exchange(fail_at=2)
+    with pytest.raises(APIError, match="refused"):
+        run(exchange, prompt=[5], endings=[[6], [7], [8]])
+    submitted = [job for step, job in exchange.log if step == "submit"]
+    cancelled = [job for step, job in exchange.log if step == "cancel"]
+    assert len(submitted) == 2
+    assert all(any(job is c for c in cancelled) for job in submitted)
 
 
 @pytest.mark.parametrize(
     "body",
     [
-        {"messages": conversation("screen"), "shared_text": "other"},
-        {"messages": conversation("screen"), "shared_text": ""},
-        {"messages": conversation("screen"), "prefill": True},
-        {"prompt": [5, 6], "shared_tokens": 3},
-        {"prompt": [5, 6], "shared_tokens": True},
-        {"prompt": [5, 6], "prefill": True},
+        {"messages": conversation("screen")},
+        {"messages": conversation("screen"), "endings": []},
+        {"messages": conversation("screen"), "endings": [[5]]},
+        {"messages": [], "endings": ["row"]},
+        {"prompt": [5, 6], "endings": ["row"]},
+        {"prompt": [5, 6], "endings": [[]]},
+        {"prompt": [5, True], "endings": [[7]]},
+        {"prompt": [5] * 1000, "endings": [[7]]},
+        {"endings": ["row"]},
     ],
 )
-def test_a_shared_part_the_prompt_does_not_have_is_refused(run, body):
+def test_a_request_without_a_prompt_for_each_ending_is_refused(run, body):
     with pytest.raises(APIError):
         run(**body)

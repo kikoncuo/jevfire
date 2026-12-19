@@ -15,7 +15,12 @@ from test_mac_backends import (
 )
 
 from jevfire.backends import SplashBackend
-from jevfire.core import BackendError, DecisionEngine
+from jevfire.core import (
+    BackendError,
+    DecisionEngine,
+    build_messages,
+    build_prompts,
+)
 
 
 class FakeSplash:
@@ -37,24 +42,37 @@ class FakeSplash:
         assert path == "/v1/judgments"
         body = json.loads(http_request.content)
         self.calls.append(body)
-        if "label_ids" not in body:  # Splash's own judgments refuse our fields
-            return httpx.Response(400, json={"error": {"message": "unsupported"}})
         assert body["model"] == "qwen4"
-        key = json.dumps(body.get("messages", body.get("prompt")))
-        logits = logits_for(key)
         ids = body["label_ids"]
         if len(ids) < 2:  # the engine's own minimum
             return httpx.Response(400, json={"error": {"message": "too few"}})
         if self.drop_one and len(ids) > 2:
             ids = ids[:-1]
-        return httpx.Response(
-            200,
-            json={
-                "option_logits": [logits[t] for t in ids],
-                "prompt_tokens": 10,
-                "cached_tokens": 0,
+        results = []
+        for prompt in full_prompts(body):
+            logits = logits_for(json.dumps(prompt))
+            results.append(
+                {"option_logits": [logits[t] for t in ids], "prompt_tokens": 10}
+            )
+        return httpx.Response(200, json={"results": results})
+
+
+def full_prompts(body):
+    """Each field's whole prompt, as the route puts it together."""
+    if "prompt" in body:
+        return [body["prompt"] + ending for ending in body["endings"]]
+    *before, user = body["messages"]
+    *images, text = user["content"]
+    return [
+        [
+            *before,
+            {
+                **user,
+                "content": [*images, {**text, "text": text["text"] + ending}],
             },
-        )
+        ]
+        for ending in body["endings"]
+    ]
 
 
 async def splash_engine(server, max_images=1):
@@ -80,15 +98,16 @@ async def test_splash_scores_each_field_with_its_image_from_raw_logits():
     server = FakeSplash()
     engine = await splash_engine(server)
     server.calls.clear()  # the start-up probe
-    result = await engine.classify(request(images=[{"url": data_url(PNG_A)}]))
-    assert len(server.calls) == 2
-    for body in server.calls:
-        user = body["messages"][1]["content"]
-        assert user[0]["type"] == "image_url"
-        url = user[0]["image_url"]["url"]
-        assert base64.b64decode(url.split(",", 1)[1]) == PNG_A
+    asked = request(images=[{"url": data_url(PNG_A)}], query="Go left")
+    result = await engine.classify(asked)
+    (call,) = server.calls
+    # Splash gets the very conversations Jevfire builds for every backend.
+    prompts = full_prompts(call)
+    assert prompts == build_messages(asked, engine.labels)
+    url = prompts[0][1]["content"][0]["image_url"]["url"]
+    assert base64.b64decode(url.split(",", 1)[1]) == PNG_A
     # Probabilities equal llama.cpp's full-vocabulary ones for the same logits.
-    full = logprobs(logits_for(json.dumps(server.calls[0]["messages"])))
+    full = logprobs(logits_for(json.dumps(prompts[0])))
     ids = [label.token_id for label in engine.labels[:3]]
     want = [2.718281828 ** full[t] for t in ids]
     want = [w / sum(want) for w in want]
@@ -100,10 +119,10 @@ async def test_splash_scores_text_requests_from_token_prompts():
     server = FakeSplash()
     engine = await splash_engine(server)
     server.calls.clear()
-    result = await engine.classify(request())
-    assert len(server.calls) == 2 and all(
-        isinstance(body["prompt"][0], int) for body in server.calls
-    )
+    asked = request(query="Go left")
+    result = await engine.classify(asked)
+    (call,) = server.calls
+    assert full_prompts(call) == build_prompts(asked, engine.tokenizer, engine.labels)
     assert set(result["fields"]) == {"maneuver", "boost"}
 
 
@@ -140,52 +159,43 @@ def screen(**updates):
     return request(images=[{"url": data_url(PNG_A)}], **updates)
 
 
-async def test_a_decision_names_the_part_its_fields_share():
+@pytest.mark.parametrize("fields", [2, 1])
+async def test_a_decision_is_one_call_that_sends_the_screen_once(fields):
     server = FakeSplash()
     engine = await splash_engine(server)
     server.calls.clear()
-    await engine.classify(screen(query="Go left"))
-    shared = {body["shared_text"] for body in server.calls}
-    assert len(server.calls) == 2 and len(shared) == 1
-    (shared,) = shared
+    result = await engine.classify(screen(schema=schema(fields), query="Go left"))
+    (call,) = server.calls
+    assert result["backend_requests"] == 1 and len(call["endings"]) == fields
+    shared = call["messages"][1]["content"][-1]["text"]
     assert shared.endswith("\n") and "Selected field" not in shared
-    for body in server.calls:
-        assert body["messages"][1]["content"][-1]["text"].startswith(shared)
+    assert all(e.startswith("Selected field definition: ") for e in call["endings"])
 
 
-@pytest.mark.parametrize("fields", [2, 1])
-async def test_prefill_computes_what_the_decision_then_starts_with(fields):
-    schema = {
+def schema(fields):
+    return {
         name: {"type": "boolean", "description": f"Is it {name}?"}
         for name in ["red", "blue"][:fields]
     }
+
+
+@pytest.mark.parametrize("build", [screen, request])
+@pytest.mark.parametrize("fields", [2, 1])
+async def test_after_a_prefill_a_decision_only_adds_to_each_field(build, fields):
     server = FakeSplash()
     engine = await splash_engine(server)
     server.calls.clear()
-    salt = {"cache_salt": "one-user"}
-    prefilled = await engine.prefill(screen(schema=schema, **salt))
-    assert prefilled["backend_requests"] == len(server.calls) == 1
-    (early,) = server.calls
-    assert early["prefill"] is True and early["cache_salt"] == "one-user"
-    server.calls.clear()
-    await engine.classify(screen(schema=schema, query="Go left", **salt))
-    for body in server.calls:
-        assert "prefill" not in body and body["cache_salt"] == "one-user"
-        user = body["messages"][1]["content"]
-        assert user[0] == early["messages"][1]["content"][0]
-        assert user[-1]["text"].startswith(early["shared_text"])
-        assert "JEVFIRE_QUERY" not in early["shared_text"]
-
-
-async def test_text_prompts_share_their_leading_tokens():
-    server = FakeSplash()
-    engine = await splash_engine(server)
-    server.calls.clear()
-    await engine.prefill(request())
-    await engine.classify(request(query="Go left"))
-    early, *late = server.calls
-    n = early["shared_tokens"]
-    assert early["prefill"] is True and n > 0
-    for body in late:
-        assert body["shared_tokens"] == n
-        assert body["prompt"][:n] == early["prompt"][:n]
+    asked = {"schema": schema(fields)}
+    if build is screen:
+        asked["cache_salt"] = "one-user"
+    prefilled = await engine.prefill(build(**asked))
+    await engine.classify(build(query="Go left", **asked))
+    early, late = server.calls
+    assert prefilled["backend_requests"] == 1
+    assert early["prefill"] is True and "prefill" not in late
+    assert early.get("cache_salt") == late.get("cache_salt") == asked.get("cache_salt")
+    assert "JEVFIRE_QUERY" not in json.dumps(early)
+    for part in ("messages", "prompt"):
+        assert early.get(part) == late.get(part)
+    for ready, whole in zip(early["endings"], late["endings"], strict=True):
+        assert whole[: len(ready)] == ready and len(whole) > len(ready)
