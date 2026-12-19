@@ -14,8 +14,8 @@ field's prompt goes on from there.
   {"label_ids": [...], "prompt": [ids], "endings": [[ids], ...]}
       the same from token ids, scored as given.
 
-All the prompts go to the engine together, which can then compute them in one pass, at
-most --max-concurrent-requests of them.
+All the prompts go to the engine together. It computes them in one pass when it has memory
+for a state per prompt, at most --max-concurrent-requests of them, and otherwise in turn.
 
 A model with recurrent layers resumes a prompt only where Splash kept a state. Splash
 keeps one near the end of a prompt and one where its head, normally the system prompt,

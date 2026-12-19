@@ -190,7 +190,7 @@ For one prompt they differ from full-vocabulary logprobs by a constant, so the
 probabilities JEVfire reports are the same.
 
 A decision is one request to Splash: the images and context are read once and the
-fields are computed together after them. `POST /v1/prefill` computes the images,
+fields are computed after them, together when memory allows. `POST /v1/prefill` computes the images,
 the context and each field's definition before the query is known
 ([details](api.md#one-call-per-decision-on-splash)).
 

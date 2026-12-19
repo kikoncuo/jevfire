@@ -149,8 +149,10 @@ right before the decision.
 Splash also resumes a prompt only where it kept a state. The Splash backend
 sends a decision as one call: the part its fields share (system prompt, images,
 context) once, and how each field goes on. Splash computes the shared part once,
-keeps a state where it ends, and then computes the fields together in one pass,
-up to its `--max-concurrent-requests`.
+keeps a state where it ends, and then computes the fields together, up to its
+`--max-concurrent-requests`. Each field computed at once needs memory for its own
+state (about 135 MiB on Qwen4-35B-A3B). When that is short, Splash computes the
+fields in turn, still within the one call.
 
 Prefill computes the shared part and also each field's definition, without
 scoring, and keeps a state after each. The decision that follows computes only
