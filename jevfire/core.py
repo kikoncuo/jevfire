@@ -456,7 +456,7 @@ class DecisionEngine:
                 self.cache_block_tokens,
                 prefill=True,
             )
-        usage, calls = await self.backend.prefill(prompts)
+        usage, calls = await self.backend.prefill(prompts, request.cache_salt)
         return {
             "model": self.model,
             "fields": list(request.fields),

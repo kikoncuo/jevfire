@@ -17,12 +17,13 @@ from .core import (
 )
 from .models import DecisionRequest
 
-BACKENDS = ("vllm", "llamacpp", "mlx", "mlxvlm")
+BACKENDS = ("vllm", "llamacpp", "mlx", "mlxvlm", "splash")
 DEFAULT_URLS = {
     "vllm": "http://127.0.0.1:8000",
     "llamacpp": "http://127.0.0.1:8080",
     "mlx": "http://127.0.0.1:8080",
     "mlxvlm": "http://127.0.0.1:8080",
+    "splash": "http://127.0.0.1:8000",
 }
 
 
@@ -59,7 +60,7 @@ async def open_engine():
     """Connect to the configured server, verify model and labels, yield an engine."""
     from transformers import AutoTokenizer
 
-    from .backends import LlamaCppBackend, MlxLmBackend, MlxVlmBackend
+    from .backends import LlamaCppBackend, MlxLmBackend, MlxVlmBackend, SplashBackend
 
     backend_name = os.environ.get("DECISION_BACKEND", "vllm")
     if backend_name not in BACKENDS:
@@ -108,6 +109,8 @@ async def open_engine():
                 )
             elif backend_name == "mlxvlm":
                 backend = MlxVlmBackend(client, model, tokenizer)
+            elif backend_name == "splash":
+                backend = SplashBackend(client, model, tokenizer)
             else:
                 backend = MlxLmBackend(client, model, tokenizer)
             await backend.connect()
